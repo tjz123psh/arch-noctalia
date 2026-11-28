@@ -2,7 +2,7 @@
 # test-08-link-backup.sh — 08 步 ~/bin 链接层的数据安全（沙箱，零系统副作用）：
 #   1) 既有**真实文件**被软链替换前，内容进 overwritten/<时间戳>/ 并写 MANIFEST.tsv；
 #   2) 既有**软链**（含指向不存在路径的）被替换前，把它原本指向哪记进 <名字>.symlink；
-#   3) 第二遍幂等（unchanged）。
+#   3) 第二遍幂等（unchanged）；备份拿不到时拒绝替换（原文件不动、步骤失败）。
 # 背景：2026-10-31 审计指出 08 以前只备份真实文件、且从不写 MANIFEST，旧软链被 ln -sfn
 # 静默替换后无从追溯。
 set -Eeuo pipefail
@@ -72,6 +72,25 @@ ts_got="$(bash -c 'source "$1/lib/common.sh"; an_unique_backup_run_ts "$2" 20260
   exit 1
 }
 
+# 07c) 备份目录不可写 → 必须拒绝替换，原文件保持原样（P1-06 的 08 半边，此前只有代码路径没有回归）。
+fb="$sandbox/fb"; fhome="$fb/home"; frepo="$fb/repo"; fro="$fb/ro-state"
+mkdir -p "$fhome/bin" "$fhome/scripts/desktop" "$frepo/manifests" "$frepo/steps" "$fro"
+ln -sfn "$ROOT/lib" "$frepo/lib"; cp "$ROOT/steps/08-scripts.sh" "$frepo/steps/"
+printf '#!/bin/sh\necho fb\n' > "$fhome/scripts/desktop/fb-one"
+printf '#!/bin/sh\necho USER FILE\n' > "$fhome/bin/fb-one"
+chmod +x "$fhome/scripts/desktop/fb-one"; chmod 755 "$fhome/bin/fb-one"
+printf 'fb-one\tscripts/desktop/fb-one\n' > "$frepo/manifests/bin-links.tsv"
+chmod 500 "$fro"
+rc=0
+outfb="$(env HOME="$fhome" AN_RUN=1 AN_ROOT_DIR="$frepo" AN_STATE_DIR="$fro" \
+        bash "$frepo/steps/08-scripts.sh" 2>&1)" || rc=$?
+chmod 700 "$fro"
+(( rc != 0 )) || { echo "[FAIL] an unwritable backup dir did not fail stage 08"; exit 1; }
+grep -q 'backup dir not writable' <<<"$outfb" \
+  || { echo "[FAIL] missing the backup-dir warning: $(tail -2 <<<"$outfb")"; exit 1; }
+[[ ! -L "$fhome/bin/fb-one" ]] || { echo "[FAIL] 08 replaced a file it could not back up"; exit 1; }
+grep -q 'USER FILE' "$fhome/bin/fb-one" || { echo "[FAIL] the unbacked-up file was modified"; exit 1; }
+
 # 幂等
 if ! out2="$(run08 2>&1)"; then
   printf '%s\n' "$out2"
@@ -81,4 +100,4 @@ fi
 grep -qF 'links: 2 checked, 0 linked, 2 unchanged, 0 replaced, 0 failed' <<<"$out2" ||
   { echo "[FAIL] second run is not idempotent: $(grep 'links:' <<<"$out2" | tail -1)"; exit 1; }
 
-echo "ok: 08 records replaced symlinks and real files (MANIFEST.tsv), re-run idempotent, backup timestamps never collide"
+echo "ok: 08 records replaced symlinks and real files (MANIFEST.tsv), re-run idempotent, backup timestamps never collide, unwritable backup dir refuses to replace"
