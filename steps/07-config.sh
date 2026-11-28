@@ -202,7 +202,7 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
   # 存在但读不出内容（$HOME 内 root 属主/权限 000 等）：不再走"覆盖 + 备份失败"的弯路，
   # 直接说清楚是权限问题。t_md5 对 0 字节文件也会返回 md5，空值只表示读不到。
   if (( exists == 1 )) && [[ "$ftype" == "regular file" && -z "$actual_md5" ]]; then
-    warn "cannot read ${target} (root-owned or permission denied); fix ownership/permissions and re-run"
+    warn "cannot read ${target} (root-owned or permission denied); fix it first, e.g. sudo chown $(id -un) -- \"${target}\" - the installer never reads or overwrites it as root by design"
     failed=$((failed + 1))
     continue
   fi
