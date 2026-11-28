@@ -224,9 +224,16 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
     mode_skipped=$((mode_skipped + 1))
   fi
 
+  # 清单 mode 是「最松的允许值」：目标已经被用户收得更紧（600/700）就保留，别在重跑时放宽回去。
+  # 反过来（磁盘比清单松）仍然照清单收紧——权限只会往严的方向走。
+  install_mode="$mode"
+  if (( exists == 1 )) && (( mode_enforced == 1 )) && an_mode_not_looser "$(t_perms "$target")" "$mode"; then
+    install_mode="$(t_perms "$target")"
+  fi
+
   # 幂等跳过：常规文件且内容一致；支持权限位的文件系统上还要求权限位一致。
   if [[ "$ftype" == "regular file" && -n "$actual_md5" && "$actual_md5" == "$md5" ]]; then
-    if (( mode_enforced == 0 )) || [[ "$(t_perms "$target")" == "$mode" ]]; then
+    if (( mode_enforced == 0 )) || [[ "$(t_perms "$target")" == "$install_mode" ]]; then
       unchanged=$((unchanged + 1))
       continue
     fi
@@ -252,13 +259,13 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
   fi
 
   if [[ "$target" == "$HOME"/* ]]; then
-    if ! install -D -m "$mode" "$src" "$target"; then
+    if ! install -D -m "$install_mode" "$src" "$target"; then
       warn "install failed: ${target}"
       failed=$((failed + 1))
       continue
     fi
   else
-    if ! as_root install -D -m "$mode" "$src" "$target"; then
+    if ! as_root install -D -m "$install_mode" "$src" "$target"; then
       warn "install failed (sudo): ${target}"
       failed=$((failed + 1))
       continue
@@ -273,7 +280,7 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
   fi
   if (( mode_enforced == 1 )); then
     actual_mode="$(t_perms "$target")"
-    if [[ "$actual_mode" != "$mode" ]]; then
+    if [[ "$actual_mode" != "$install_mode" ]]; then
       warn "post-install verify failed (mode): ${target}"
       failed=$((failed + 1))
       continue

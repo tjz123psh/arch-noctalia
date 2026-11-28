@@ -249,6 +249,14 @@ load_runtime_targets() {
   done < "${AN_ROOT_DIR}/manifests/runtime-regenerated.tsv"
 }
 
+# 权限位比较：$1 是否不比 $2 松（$1 没有 $2 缺少的位）。
+# 清单 mode 是「最松的允许值」：用户把受管文件收紧到 600/700 时，重跑要保留原样，不能放宽回 644/755。
+# 用法：an_mode_not_looser 600 644 → 0（更严）；an_mode_not_looser 666 644 → 1（更松）。
+an_mode_not_looser() {
+  local disk="$1" want="$2"
+  (( (8#$disk & ~8#$want & 07777) == 0 ))
+}
+
 # --- 覆盖备份目录名 ---
 # 同一秒内跑两次（07 重跑、07/08 连跑）要落到不同目录，否则第二次的 cp 会把第一次的备份覆盖掉。
 # 参数 1 = state 目录，参数 2 = 基准时间戳（默认 date +%Y%m%d-%H%M%S）。

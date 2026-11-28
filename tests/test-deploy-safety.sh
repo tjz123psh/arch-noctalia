@@ -23,11 +23,13 @@ printf 'note repo seed content\n' > "$repo/payload/fixtures/note.md"
 printf 'fresh repo seed content\n' > "$repo/payload/fixtures/fresh.md"
 printf 'same content, wrong mode\n' > "$repo/payload/fixtures/mode.txt"
 printf '#!/bin/sh\necho tool\n' > "$repo/payload/fixtures/tool.sh"
+printf 'tight permissions, same content\n' > "$repo/payload/fixtures/strict.txt"
 m_conf="$(md5sum "$repo/payload/fixtures/conf.txt" | awk '{print $1}')"
 m_note="$(md5sum "$repo/payload/fixtures/note.md" | awk '{print $1}')"
 m_fresh="$(md5sum "$repo/payload/fixtures/fresh.md" | awk '{print $1}')"
 m_mode="$(md5sum "$repo/payload/fixtures/mode.txt" | awk '{print $1}')"
 m_tool="$(md5sum "$repo/payload/fixtures/tool.sh" | awk '{print $1}')"
+m_strict="$(md5sum "$repo/payload/fixtures/strict.txt" | awk '{print $1}')"
 
 {
   printf 'payload/fixtures/conf.txt\t%s/.cache/an-conf.txt\t644\t%s\n' "$home" "$m_conf"
@@ -35,6 +37,7 @@ m_tool="$(md5sum "$repo/payload/fixtures/tool.sh" | awk '{print $1}')"
   printf 'payload/fixtures/fresh.md\t%s/.cache/an-fresh.md\t644\t%s\n' "$home" "$m_fresh"
   printf 'payload/fixtures/mode.txt\t%s/.cache/an-mode.txt\t644\t%s\n' "$home" "$m_mode"
   printf 'payload/fixtures/tool.sh\t%s/.cache/an-dangling\t644\t%s\n' "$home" "$m_tool"
+  printf 'payload/fixtures/strict.txt\t%s/.cache/an-strict.txt\t644\t%s\n' "$home" "$m_strict"
 } > "$repo/manifests/files.tsv"
 {
   echo "# schema=1"
@@ -47,7 +50,9 @@ m_tool="$(md5sum "$repo/payload/fixtures/tool.sh" | awk '{print $1}')"
 printf 'USER EDIT\n' > "$home/.cache/an-note.md"
 printf 'USER MODIFIED\n' > "$home/.cache/an-conf.txt"
 printf 'same content, wrong mode\n' > "$home/.cache/an-mode.txt"
-chmod 600 "$home/.cache/an-mode.txt"
+chmod 666 "$home/.cache/an-mode.txt"   # 比清单更松：必须收紧回 644
+printf 'tight permissions, same content\n' > "$home/.cache/an-strict.txt"
+chmod 600 "$home/.cache/an-strict.txt"   # 比清单更严：必须原样保留
 # 目标是软链（指向 $HOME 内的真实文件）：07 会解析到真实文件，链接本身保留。
 printf 'OLD LINK TARGET\n' > "$home/.cache/an-link-real"
 ln -s "$home/.cache/an-link-real" "$home/.cache/an-dangling"
@@ -95,6 +100,13 @@ if [[ -z "$manifest_tsv" ]] || ! grep -qF "$home/.cache/an-mode.txt" "$manifest_
   exit 1
 fi
 
+# 5b) 比清单更严的权限（用户自己 chmod 600）：保留，且不产生备份（文件没被动过）。
+[[ "$(stat -c '%a' "$home/.cache/an-strict.txt")" == "600" ]] || { echo "[FAIL] a stricter user mode was loosened to the manifest mode"; exit 1; }
+if find "$home/.local/state/arch-noctalia/overwritten" -name an-strict.txt | grep -q .; then
+  echo "[FAIL] a stricter-mode file was treated as a change (and backed up)"
+  exit 1
+fi
+
 # 6) 目标是软链：realpath 先解析到真实文件（链接保留），内容与备份都落在真实文件上。
 #    （审计曾假设「悬空软链会被 install 换成普通文件」，实测不成立：realpath -m 先解析链接。）
 [[ -L "$home/.cache/an-dangling" ]] || { echo "[FAIL] managed symlink was replaced instead of followed"; exit 1; }
@@ -114,7 +126,7 @@ if ! out2="$(run07 2>&1)"; then
   echo "[FAIL] second run exited non-zero"
   exit 1
 fi
-printf '%s\n' "$out2" | grep -q 'files: 5 checked, 0 deployed, 3 unchanged, 2 kept (seed/runtime), 0 failed' || {
+printf '%s\n' "$out2" | grep -q 'files: 6 checked, 0 deployed, 4 unchanged, 2 kept (seed/runtime), 0 failed' || {
   echo "[FAIL] second run is not idempotent:"
   printf '%s\n' "$out2" | grep 'files:'
   exit 1

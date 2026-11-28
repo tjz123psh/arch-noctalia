@@ -144,10 +144,15 @@ if out="$(run12 2>&1)"; then bad "machine-local target as a directory was accept
 grep -q 'not a regular file (machine-local): .*an-test-machine-local.conf' <<<"$out" \
   || bad "missing the not-a-regular-file warning for machine-local"
 
-# 6) mode 漂移：内容对了但权限位不对，12 必须报出来
-reset_fixture; chmod 600 "$normal"
-if out="$(run12 2>&1)"; then bad "mode drift was accepted"; fi
+# 6) mode 漂移：内容对了但权限比清单更松（666 vs 644），12 必须报出来
+reset_fixture; chmod 666 "$normal"
+if out="$(run12 2>&1)"; then bad "mode drift (looser than the manifest) was accepted"; fi
 grep -q 'mode mismatch' <<<"$out" || bad "missing the mode-mismatch warning"
+
+# 6b) 比清单更严的权限（600）：07 会保留、12 不能报错
+reset_fixture; chmod 600 "$normal"
+if ! out="$(run12 2>&1)"; then bad "a stricter user mode was reported as an install failure"; fi
+grep -q 'stricter permissions than the manifest' <<<"$out" || bad "the stricter-permissions note is missing"
 
 # 7) cursor-track 构建产物不可执行：09 的编译产物缺失不能被放过
 reset_fixture; chmod -x "$home/bin/cursor-track"

@@ -38,6 +38,7 @@ seeded=0
 runtime=0
 machine_local=0
 kept_user=0
+stricter_modes=0
 while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; do
   if [[ -z "$raw_target" || "$raw_target" == "#"* ]]; then
     continue
@@ -129,10 +130,18 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
     fi
   fi
   # 内容对了还要看权限位（只有支持 Unix 权限位的文件系统才核；vfat/ESP 由挂载选项决定）。
-  if fs_has_unix_perms "$(fs_of_target "$target")" && [[ "$(t_perms "$target")" != "$mode" ]]; then
-    bad=$((bad + 1))
-    warn "mode mismatch (on disk $(t_perms "$target"), manifest ${mode}): ${target}"
-    continue
+  if fs_has_unix_perms "$(fs_of_target "$target")"; then
+    disk_mode="$(t_perms "$target")"
+    if [[ "$disk_mode" != "$mode" ]]; then
+      if an_mode_not_looser "$disk_mode" "$mode"; then
+        # 用户自己把权限收得更紧（600/700）：07 会保留这份更严的权限，自检也不能报成漂移。
+        stricter_modes=$((stricter_modes + 1))
+      else
+        bad=$((bad + 1))
+        warn "mode mismatch (on disk ${disk_mode}, manifest ${mode}): ${target}"
+        continue
+      fi
+    fi
   fi
   okc=$((okc + 1))
 done < "$FILES"
@@ -148,6 +157,9 @@ if (( runtime > 0 )); then
 fi
 if (( machine_local > 0 )); then
   info "machine-local files (kept on re-run): existence checked, content skipped: ${machine_local}"
+fi
+if (( stricter_modes > 0 )); then
+  info "files with stricter permissions than the manifest (kept, never loosened): ${stricter_modes}"
 fi
 
 info "Stage 12 verify: checking packages against packages.tsv"
