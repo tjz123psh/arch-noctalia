@@ -164,9 +164,20 @@ if out="$(run12 2>&1)"; then bad "a missing explicit AUR package was accepted"; 
 grep -q 'aur package missing: an-test-aur' <<<"$out" || bad "missing the AUR-package warning"
 rm -f "$repo/manifests/aur.tsv" "$state/steps.done" "$tmp/pacman-missing"
 
+# 9) 07 --keep-user-edits 保留的文件：名单内的目标不许再被 12 当成 md5 不符（否则保留完一跑自检就红）
+reset_fixture
+printf 'EDITED\n' > "$normal"
+printf 'payload/test/normal.conf\t/home/pang/an-test-normal.conf\n' > "$state/kept-user-edits.tsv"
+if ! out="$(run12 2>&1)"; then bad "a kept user edit was reported as an install failure"; fi
+grep -q 'files: 0 checked, 0 ok, 0 mismatched, 0 missing' <<<"$out" \
+  || bad "the kept user edit leaked into the content-checked counters: $(grep '^files:' <<<"$out" | tail -1)"
+grep -q 'kept from your own edits (--keep-user-edits)' <<<"$out" \
+  || bad "the kept-user-edits note is missing from stage 12"
+rm -f "$state/kept-user-edits.tsv"
+
 reset_fixture
 if (( fails > 0 )); then
   echo "test-12-verify-sandbox: FAIL (${fails} problem(s))"
   exit 1
 fi
-echo "ok: 12-verify accepts healthy runtime/machine-local files and flags type/drift/missing/mode/cursor-track/AUR (sandbox only)"
+echo "ok: 12-verify accepts healthy runtime/machine-local files and flags type/drift/missing/mode/cursor-track/AUR and kept user edits (sandbox only)"

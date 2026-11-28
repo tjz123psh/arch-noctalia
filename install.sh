@@ -19,6 +19,7 @@ MACHINE_OVERRIDE=""
 FROM_STAGE=""
 REDO_STAGE=""
 SKIP_AUR=0
+KEEP_USER_EDITS=0
 # 步骤输出默认静音（只留 warn/error）；--verbose 关掉静音，排错时用。
 QUIET=1
 
@@ -37,6 +38,8 @@ Options:
   --from NN         resume: skip stages before NN (done stages are still skipped)
   --redo NN         repair: clear the done-record of stages >= NN and re-run them
   --no-aur          skip stage 05 (AUR packages); finish it later: ./install.sh
+  --keep-user-edits stage 07 keeps files whose content differs from the repo (default: restore baseline,
+                    old content backed up first); the kept list is honoured by stage 12
   --verbose         show every step's full output (default: quiet — warnings only)
   -h, --help        this help
 EOF
@@ -52,6 +55,7 @@ while [[ $# -gt 0 ]]; do
     --from) FROM_STAGE="${2:?--from needs a value}"; shift 2 ;;
     --redo) REDO_STAGE="${2:?--redo needs a value}"; shift 2 ;;
     --no-aur) SKIP_AUR=1; shift ;;
+    --keep-user-edits) KEEP_USER_EDITS=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) die "unknown option: $1 (see --help)" ;;
   esac
@@ -145,6 +149,8 @@ else
   AN_STAGE07_DONE=0
 fi
 export AN_STAGE07_DONE
+# --keep-user-edits 只影响 07 的覆盖判定；12 靠 07 写下的名单避免把保留的文件报成安装失败。
+export AN_KEEP_USER_EDITS="$KEEP_USER_EDITS"
 
 # --redo NN：视同 --from NN，并先把 >= NN 的完成记录清掉（强制重跑；用于"重跑修复"场景）。
 START_LABEL="--from"

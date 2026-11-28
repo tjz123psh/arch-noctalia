@@ -216,6 +216,23 @@ load_machine_local_targets() {
   done < "${AN_ROOT_DIR}/manifests/machine-local.tsv"
 }
 
+
+# 07 用 --keep-user-edits 保留的文件（<state>/kept-user-edits.tsv，两列：repo 路径、目标路径）。
+# 12-verify 用同一份名单，把「用户明确保留的改动」从安装失败里摘出来（否则保留完一跑自检就红）。
+# 键 = files.tsv 的 repo 路径列。
+# shellcheck disable=SC2034  # AN_KEPT_USER 由 steps/12-verify.sh 消费
+load_kept_user_targets() {
+  declare -gA AN_KEPT_USER=()
+  local p _target
+  [[ -f "${AN_STATE_DIR}/kept-user-edits.tsv" ]] || return 0
+  while IFS=$'\t' read -r p _target || [[ -n "$p" ]]; do
+    if [[ -z "$p" || "$p" == "#"* ]]; then
+      continue
+    fi
+    AN_KEPT_USER["$p"]=1
+  done < "${AN_STATE_DIR}/kept-user-edits.tsv"
+}
+
 # 运行时重写名单：这些文件由桌面/程序在安装后自行改写（Noctalia 主题产物、登录背景同步 hook 等），
 # 12-verify 对它们只核对「存在」、不核对内容（否则机器用过一段时间后自检必然报失败）。
 # 键 = files.tsv 的 repo 路径列。

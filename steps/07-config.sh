@@ -79,6 +79,13 @@ load_seed_targets
 load_runtime_targets
 load_machine_local_targets
 
+# --keep-user-edits 保留过的文件记在这里（repo 路径 + 目标路径）：12-verify 读它，
+# 否则「保留用户改动」之后跑自检，会立刻把保留的文件报成安装失败。
+# 每次 07 都重写这份名单——不开开关时清空：普通重跑就是「恢复基线」，旧名单必须跟着失效。
+KEPT_USER_FILE="${AN_STATE_DIR}/kept-user-edits.tsv"
+mkdir -p "${AN_STATE_DIR}" 2>/dev/null || true
+: > "$KEPT_USER_FILE" 2>/dev/null || true
+
 # 覆盖前备份：把将被覆盖文件的旧内容存到 ${AN_STATE_DIR}/overwritten/<时间戳>/（用户可读、可恢复）。
 # 备份是覆盖的**前置条件**：拿不到副本就返回 1，调用方计 failed 并跳过这个文件。
 # 宁可这一次不更新某个文件，也不做「没有副本的覆盖」。
@@ -121,6 +128,7 @@ checked=0
 deployed=0
 unchanged=0
 kept=0
+kept_user=0
 failed=0
 mode_skipped=0
 while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; do
@@ -196,6 +204,17 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
   if (( exists == 1 )) && [[ "$ftype" == "regular file" && -z "$actual_md5" ]]; then
     warn "cannot read ${target} (root-owned or permission denied); fix ownership/permissions and re-run"
     failed=$((failed + 1))
+    continue
+  fi
+
+  # --keep-user-edits：内容与清单不同 = 你改过这份文件 → 保留你的版本、不覆盖也不备份（没覆盖就不需要副本）。
+  # 只影响内容；只差权限位时仍按清单收敛（那是清单的 mode 语义，和这个开关无关）。
+  if (( exists == 1 )) && [[ "${AN_KEEP_USER_EDITS:-0}" == "1" ]] && [[ "$actual_md5" != "$md5" ]]; then
+    info "kept (user edit): ${target}"
+    kept_user=$((kept_user + 1))
+    if ! printf "%s\t%s\n" "$repo_path" "$target" >> "$KEPT_USER_FILE"; then
+      warn "could not record the kept file for stage 12: ${KEPT_USER_FILE}"
+    fi
     continue
   fi
   target_fs="$(fs_of_target "$target")"
@@ -283,7 +302,11 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
   deployed=$((deployed + 1))
 done < "$MANIFEST"
 
-summary "$(printf 'files: %d checked, %d deployed, %d unchanged, %d kept (seed/runtime), %d failed' "$checked" "$deployed" "$unchanged" "$kept" "$failed")"
+kept_user_note=""
+if (( kept_user > 0 )); then
+  kept_user_note=", ${kept_user} kept (user edits)"
+fi
+summary "$(printf 'files: %d checked, %d deployed, %d unchanged, %d kept (seed/runtime)%s, %d failed' "$checked" "$deployed" "$unchanged" "$kept" "$kept_user_note" "$failed")"
 if (( mode_skipped > 0 )); then
   info "note: ${mode_skipped} file(s) on a filesystem without Unix permission bits (vfat/msdos/exfat) - permission is governed by the mount options; mode checks skipped"
 fi

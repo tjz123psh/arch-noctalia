@@ -27,6 +27,7 @@ PACKAGES="${AN_ROOT_DIR}/manifests/packages.tsv"
 load_seed_targets
 load_runtime_targets
 load_machine_local_targets
+load_kept_user_targets
 
 info "Stage 12 verify: checking deployed files against files.tsv"
 checked=0
@@ -36,6 +37,7 @@ miss=0
 seeded=0
 runtime=0
 machine_local=0
+kept_user=0
 while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; do
   if [[ -z "$raw_target" || "$raw_target" == "#"* ]]; then
     continue
@@ -86,6 +88,21 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
     fi
     continue
   fi
+
+  # 07 --keep-user-edits 保留的文件：用户明确要求「别覆盖我改过的」，自检不能再报成安装失败。
+  # 名单由 07 写在 <state>/kept-user-edits.tsv（只在该次运行保留过时才有内容）。
+  if [[ -n "${AN_KEPT_USER[$repo_path]:-}" ]]; then
+    if [[ -z "$ftype" ]]; then
+      miss=$((miss + 1))
+      warn "missing (kept user edit): ${target}"
+    elif [[ "$ftype" != "regular file" ]]; then
+      bad=$((bad + 1))
+      warn "not a regular file (kept user edit): ${target}"
+    else
+      kept_user=$((kept_user + 1))
+    fi
+    continue
+  fi
   checked=$((checked + 1))
   if [[ -z "$ftype" ]]; then
     miss=$((miss + 1))
@@ -120,6 +137,9 @@ while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; 
   okc=$((okc + 1))
 done < "$FILES"
 summary "$(printf 'files: %d checked, %d ok, %d mismatched, %d missing' "$checked" "$okc" "$bad" "$miss")"
+if (( kept_user > 0 )); then
+  info "note: ${kept_user} file(s) kept from your own edits (--keep-user-edits) - not compared against the repo baseline"
+fi
 if (( seeded > 0 )); then
   info "seed files (user data): existence checked, content skipped: ${seeded}"
 fi

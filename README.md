@@ -34,6 +34,7 @@ cd ~/arch-noctalia
 | `./install.sh` | 安装；中断了再跑会接着装 |
 | `./install.sh --preview` | 只看计划，不动系统（标出已完成与将跳过的阶段） |
 | `./install.sh --redo 07` | 从第 7 步起重跑：除 seed / runtime / machine-local 外恢复仓库基线，旧内容先备份 |
+| `./install.sh --redo 07 --keep-user-edits` | 同上，但你改过的文件保持原样（不覆盖、不备份）；第 12 步对这批文件只核存在性 |
 | `./install.sh --no-aur` | 先跳过 AUR 包，进桌面后再补 |
 
 ## 结构

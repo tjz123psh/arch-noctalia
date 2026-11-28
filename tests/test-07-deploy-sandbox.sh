@@ -302,8 +302,35 @@ chmod 644 "$hroot/home/pang/unreadable.conf"
 [[ "$(cat "$hroot/home/pang/unreadable.conf")" == "OLD" ]] \
   || bad "an unreadable target was replaced despite having no backup"
 
+# ---------- I. --keep-user-edits：内容被改过的受管文件保留、不备份，并把名单留给 12 ----------
+I="$sandbox/i"; irepo="$I/repo"; iroot="$I/root"; ihome="$iroot/home/pang"; istub="$I/stub-bin"; istate="$I/state"
+mkdir -p "$ihome" "$istate"; make_repo "$irepo"; make_stubs "$istub" "$iroot" "$irepo"
+row="$(awk -F'\t' '$1=="payload/home/.bash_profile" {print; exit}' "$ROOT_DIR/manifests/files.tsv")"
+[[ -n "$row" ]] || { echo "[FAIL] cannot resolve the .bash_profile manifest row"; exit 1; }
+printf '%s\n' "$row" > "$irepo/manifests/files.tsv"
+ikept="$ihome/.bash_profile"
+run_i() { # $1=AN_KEEP_USER_EDITS（0/1）
+  env HOME="$ihome" PATH="$istub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$irepo" \
+      AN_TARGET_ROOT="$iroot" AN_TARGET_ALLOW=/ AN_STATE_DIR="$istate" \
+      AN_KEEP_USER_EDITS="$1" bash "$irepo/steps/07-config.sh";
+}
+if ! run_i 0 >/dev/null 2>&1; then bad "--keep-user-edits fixture: the initial deploy exited non-zero"; fi
+printf 'MY EDIT\n' > "$ikept"
+if ! out_i2="$(run_i 1 2>&1)"; then bad "a --keep-user-edits run exited non-zero"; fi
+grep -q 'kept (user edit): .*\.bash_profile' <<<"$out_i2" || bad "kept (user edit) message missing"
+grep -q '1 kept (user edits)' <<<"$out_i2" || bad "kept-user counter missing from the summary: $(grep '^files:' <<<"$out_i2" | tail -1)"
+[[ "$(cat "$ikept")" == "MY EDIT" ]] || bad "--keep-user-edits overwrote the edited file"
+[[ ! -e "$istate/overwritten" ]] || bad "--keep-user-edits still backed up (and thus touched) the edited file"
+grep -q 'payload/home/.bash_profile' "$istate/kept-user-edits.tsv" \
+  || bad "the kept list for stage 12 was not written"
+# 不开开关时同一份文件必须回到仓库基线，旧名单也要失效（否则 12 会永远放过它）。
+if ! run_i 0 >/dev/null 2>&1; then bad "the baseline-restore run exited non-zero"; fi
+[[ "$(cat "$ikept")" == "$(cat "$ROOT_DIR/payload/home/.bash_profile")" ]] \
+  || bad "a plain re-run did not restore the repo baseline"
+[[ ! -s "$istate/kept-user-edits.tsv" ]] || bad "the kept list survived a baseline restore run"
+
 if (( fail > 0 )); then
   echo "test-07-deploy-sandbox: FAIL"
   exit 1
 fi
-echo "ok: ${total_rows}-row sandbox deploy (modes+md5+seed+idempotent), machine-local /etc kept on a completed-stage re-run, directory targets rejected without touching them, failure path exits non-zero, unsafe targets rejected"
+echo "ok: ${total_rows}-row sandbox deploy (modes+md5+seed+idempotent), machine-local /etc kept on a completed-stage re-run, directory targets rejected without touching them, failure path exits non-zero, unsafe targets rejected, --keep-user-edits keeps edited files and records them"
