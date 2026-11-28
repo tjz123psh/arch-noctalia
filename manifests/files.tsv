@@ -1,7 +1,7 @@
 # schema=1
 # repo_path<TAB>target_path<TAB>mode<TAB>md5
 # repo_path：本仓库相对路径；target_path：目标机绝对路径；mode：八进制权限（git 只保留可执行位，部署以本表为准）；md5：payload 文件 md5（与目标机原件一致）
-payload/home/.bash_profile	/home/pang/.bash_profile	644	89483d6286dfae8bbfc9b3ef6f1d8b24
+payload/home/.bash_profile	/home/pang/.bash_profile	644	b731491ce01573c4c946f7266dc7ace3
 payload/home/.config/Kingsoft/Office.conf	/home/pang/.config/Kingsoft/Office.conf	644	5f53702b5cfb3768f84807b0bd972178
 payload/home/.config/Kingsoft/WPSCloud.conf	/home/pang/.config/Kingsoft/WPSCloud.conf	644	bcbd70f9321c201fc1136e6184709d78
 payload/home/.config/Kingsoft/default.ini	/home/pang/.config/Kingsoft/default.ini	644	29f5382ce0fdbd432f57a8e7df3c9097
@@ -10,7 +10,7 @@ payload/home/.config/Kingsoft/qing.conf	/home/pang/.config/Kingsoft/qing.conf	64
 payload/home/.config/Kingsoft/roamingdevice.conf	/home/pang/.config/Kingsoft/roamingdevice.conf	644	7cd4fe62b3fe4d98f1068f7aebb36f92
 payload/home/.config/btop/btop.conf	/home/pang/.config/btop/btop.conf	644	a6a98a47cbc4c27905de9545985b4739
 payload/home/.config/btop/themes/noctalia.theme	/home/pang/.config/btop/themes/noctalia.theme	644	84c837becc82f7c04be755478fa89ef2
-payload/home/.config/environment.d/10-desktop.conf	/home/pang/.config/environment.d/10-desktop.conf	644	5ab0653a5d0f77b7bc16b2f0854f4962
+payload/home/.config/environment.d/10-desktop.conf	/home/pang/.config/environment.d/10-desktop.conf	644	de80ab11ba03ebb877451060254bca23
 payload/home/.config/fastfetch/arch-logo.png	/home/pang/.config/fastfetch/arch-logo.png	644	4ab360c90d3397b9431166b2b7ea441f
 payload/home/.config/fastfetch/config.jsonc	/home/pang/.config/fastfetch/config.jsonc	644	9ad2cbb498c67f66d8218f8b30264a68
 payload/home/.config/fastfetch/logo.png	/home/pang/.config/fastfetch/logo.png	644	a4176ae1a403ab05d82eadd1333a9273
@@ -22,7 +22,7 @@ payload/home/.config/fcitx5/conf/pinyin.conf	/home/pang/.config/fcitx5/conf/piny
 payload/home/.config/fcitx5/conf/punctuation.conf	/home/pang/.config/fcitx5/conf/punctuation.conf	600	c524f85ab97a43fdaf90e56d73a0b715
 payload/home/.config/fcitx5/profile	/home/pang/.config/fcitx5/profile	600	99e210abb5a1e02b0495983d865d0f65
 payload/home/.config/fish/conf.d/proxy.fish	/home/pang/.config/fish/conf.d/proxy.fish	644	4dde69a591c640cfe81d44d941300882
-payload/home/.config/fish/config.fish	/home/pang/.config/fish/config.fish	600	687749ae2fbd046355a86dd050768c30
+payload/home/.config/fish/config.fish	/home/pang/.config/fish/config.fish	600	75cbc310dfe5b8e62b23d20ae6dd7848
 payload/home/.config/fontconfig/fonts.conf	/home/pang/.config/fontconfig/fonts.conf	644	d6acc253adc8ef5bd1e678014aa49097
 payload/home/.config/fuzzel/fuzzel.ini	/home/pang/.config/fuzzel/fuzzel.ini	644	d1a19effee7b476ddda72cea4b46751b
 payload/home/.config/fuzzel/themes/noctalia	/home/pang/.config/fuzzel/themes/noctalia	644	d853dd326be4db3c04324a7ae762a1f5
@@ -44,7 +44,7 @@ payload/home/.config/mpv/bdanmaku.LICENSE.txt	/home/pang/.config/mpv/bdanmaku.LI
 payload/home/.config/mpv/scripts/bdanmaku.lua	/home/pang/.config/mpv/scripts/bdanmaku.lua	644	05e63e2413e877725e41b3b57582e6f1
 payload/home/.config/mpv/使用说明.md	/home/pang/.config/mpv/使用说明.md	644	605bbd156b1fb3512902d62c550059cd
 payload/home/.config/niri/conf.d/animations.kdl	/home/pang/.config/niri/conf.d/animations.kdl	644	a2bb9cd9ee2e0d137f0a160e7e769347
-payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	16cc5805ecf3aaa2555dff141b983548
+payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	cfb327897220fa2322421a7b38f7a8b2
 payload/home/.config/niri/conf.d/cursor.kdl	/home/pang/.config/niri/conf.d/cursor.kdl	644	da3d31125409f685f2dd5ffcb3c87cb4
 payload/home/.config/niri/conf.d/environment.kdl	/home/pang/.config/niri/conf.d/environment.kdl	644	a911b178abca4a884dc44461659a0548
 payload/home/.config/niri/conf.d/general.kdl	/home/pang/.config/niri/conf.d/general.kdl	644	4e00543e1ddac2d25b58333982010608

@@ -62,9 +62,6 @@ end
 # 用户自定义脚本路径
 fish_add_path -g ~/scripts/maintenance
 
-# Java 默认 JDK（与 archlinux-java 默认保持一致；nvim 里 jdtls 会自己用 25+）
-set -gx JAVA_HOME /usr/lib/jvm/java-21-openjdk
-
 # >>> maintenance terminal-tools >>>
 # 由 ~/scripts/maintenance/terminal-tools 管理；可用 terminal-tools --disable 撤销。
 # 仅交互式 Fish 使用：脚本和非交互命令不会受到 cat 别名影响。
