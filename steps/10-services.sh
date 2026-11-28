@@ -26,7 +26,9 @@ unit_condition_skipped() { # $1=unit
 
 # 内核升级未重启的延期判定：运行中内核的模块已不在磁盘上（如 docker 需要 nf_tables）。
 kernel_defer() {
-  [[ ! -d "/usr/lib/modules/$(uname -r)" ]]
+  # 默认看真实的 /usr/lib/modules；AN_MODULES_DIR 只是测试缝隙，让回归能确定性地覆盖
+  # "升级后待重启"分支（否则机器上刚换过内核、还没重启时，这条分支会把测试变红）。
+  [[ ! -d "${AN_MODULES_DIR:-/usr/lib/modules}/$(uname -r)" ]]
 }
 
 enable_system_unit() { # $1=unit  $2=optional（可选单元失败只告警，不中止整步）

@@ -4,6 +4,8 @@
 # 所以「到底 enable 了哪些 unit」「有没有误碰 tty1/greetd」无人看守。
 # 做法：PATH 前置一个会记账的 systemctl stub（cat/is-enabled/enable/is-active/show 全可控），
 #       sudo/usermod/snapper/locale-gen 等为 no-op；HOME 与 AN_TARGET_ROOT 都在 mktemp 沙箱内。
+#       内核状态同样固定（假 uname + AN_MODULES_DIR）：宿主机刚升级内核还没重启时，第 10 步会走
+#       「start deferred」分支，测试结果不能因为宿主的重启状态而变红。
 # 断言：docker.service 与 bluetooth.service 必须 enable --now；不得出现 greetd（那是 11 的职责）；
 #       步骤必须 rc=0 且摘要行完整。
 set -Eeuo pipefail
@@ -25,24 +27,34 @@ ln -sfn "$ROOT_DIR/payload" "$repo/payload"
 cp -a "$ROOT_DIR/steps" "$repo/steps"
 for m in "$ROOT_DIR"/manifests/*.tsv; do cp -- "$m" "$repo/manifests/"; done
 
-# 会记账的 systemctl：单元都存在、都未启用；enable 记录下来并成功；is-active 视为在跑。
+# 会记账的 systemctl：单元都存在、初始未启用；enable 成功即视为启用。
+# 与真实行为一致：`enable --now` 里 enable 那半边先建好软链，start 失败才让命令返回非零，
+# 单元仍然是 enabled——「升级内核待重启」分支正是靠这个前提区分「延期」与「缺失」。
 failfile="$sandbox/fail-unit"
+state="$sandbox/systemctl-state"
 cat > "$stub/systemctl" <<STUB
 #!/bin/sh
 echo "systemctl \$*" >> "$log"
-# 故障注入：fail-unit 文件内容为单元名时，该单元的 enable --now 返回失败（其余照常）。
-if [ -f "$failfile" ] && [ "\$1" = "enable" ]; then
-  case "\$*" in *"\$(cat "$failfile")"*) exit 1 ;; esac
+unit=""
+for a in "\$@"; do
+  case "\$a" in *.service|*.timer) unit="\$a" ;; esac
+done
+if [ -f "$failfile" ] && [ -n "\$unit" ] && [ "\$unit" = "\$(cat "$failfile")" ] && [ "\$1" = "enable" ]; then
+  case "\$*" in *--now*) mkdir -p "$state"; : > "$state/\$unit" ;; esac
+  exit 1
 fi
 case "\$1" in
   cat|show|daemon-reload|--user) exit 0 ;;
-  is-enabled) exit 1 ;;
+  is-enabled) [ -n "\$unit" ] && [ -f "$state/\$unit" ] && exit 0; exit 1 ;;
   is-active) exit 0 ;;
-  enable) exit 0 ;;
+  enable) mkdir -p "$state"; [ -n "\$unit" ] && : > "$state/\$unit"; exit 0 ;;
 esac
 exit 0
 STUB
 chmod +x "$stub/systemctl"
+# 假 uname + 模块目录：默认「内核与磁盘一致」；要模拟「升级后待重启」就把 AN_MODULES_DIR 指到空目录。
+printf '#!/bin/sh\necho test-kernel\n' > "$stub/uname"; chmod +x "$stub/uname"
+mkdir -p "$sandbox/modules/test-kernel" "$sandbox/modules-empty"
 # 其余 no-op：系统写操作全部无效。
 for c in pacman paru yay snapper usermod locale-gen grub-mkconfig glib-compile-schemas \
          setfacl getfacl mkinitcpio fc-cache gsettings btrfs; do
@@ -63,9 +75,16 @@ exec "$@"
 STUB
 chmod +x "$stub/sudo"
 
-rc=0
-out="$(env HOME="$home" PATH="$stub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$repo" \
-        AN_TARGET_ROOT="$root" AN_TARGET_ALLOW=/ bash "$repo/steps/10-services.sh" 2>&1)" || rc=$?
+# 每次跑步骤前清空 systemctl 的「已启用」状态，避免上一轮把这一轮短路成 already enabled。
+run10() { # 参数 1 = 模块目录（默认：内核与磁盘一致，不走「待重启」分支）
+  local mods="${1:-$sandbox/modules}"
+  rm -rf "$state"; mkdir -p "$state"
+  rc=0
+  out="$(env HOME="$home" PATH="$stub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$repo" \
+          AN_TARGET_ROOT="$root" AN_TARGET_ALLOW=/ AN_MODULES_DIR="$mods" \
+          bash "$repo/steps/10-services.sh" 2>&1)" || rc=$?
+}
+run10
 printf '%s\n' "$out" | tail -3
 
 (( rc == 0 )) || bad "10-services exited non-zero in the sandbox (rc=$rc)"
@@ -77,15 +96,16 @@ if grep -q 'greetd' "$log"; then bad "10-services must not touch greetd (that is
 grep -q 'services: ' <<<"$out" || bad "summary line missing"
 
 # 可选单元（asusd/supergfxd）启动失败只告警；必需单元（docker）失败必须中止（审计 F13）。
-run10() {
-  rc=0
-  out="$(env HOME="$home" PATH="$stub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$repo" \
-          AN_TARGET_ROOT="$root" AN_TARGET_ALLOW=/ bash "$repo/steps/10-services.sh" 2>&1)" || rc=$?
-}
 printf 'supergfxd.service\n' > "$failfile"
 run10
 (( rc == 0 )) || bad "optional unit failure (supergfxd) must not abort stage 10 (rc=$rc)"
 grep -q 'supergfxd.service: failed to start (optional unit' <<<"$out" || bad "optional-unit failure was not reported as a warning"
+
+# 宿主机刚升级内核、还没重启（运行内核的模块已不在磁盘上）：同一个失败只能告警「等到重启」，
+# 不能算缺失把整步打红——这条分支以前没有回归，宿主一换内核就会误报（2026-11-28 实际踩到）。
+run10 "$sandbox/modules-empty"
+(( rc == 0 )) || bad "pending-reboot deferral must not abort stage 10 (rc=$rc)"
+grep -q 'supergfxd.service: start deferred' <<<"$out" || bad "pending-reboot deferral should be reported as a warning"
 
 printf 'docker.service\n' > "$failfile"
 run10
