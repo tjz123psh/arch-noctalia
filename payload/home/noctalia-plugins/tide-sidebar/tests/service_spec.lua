@@ -227,11 +227,12 @@ local function boot(options)
             for _, callback in ipairs(h.watchers[key] or {}) do callback(copy(value)) end
         end,
     }
-    host.notify = function(title, body)
+    host.notify = function(title, body, options)
         local durable = h:latest("timer")
-        h.notifications[#h.notifications + 1] = {title=title,body=body,
+        h.notifications[#h.notifications + 1] = {title=title,body=body,options=options,
             durableStatus=durable and durable.timer and durable.timer.status}
     end
+    host.togglePanel = function(id) h.toggledPanel = id end
     host.runAsync = function(argv, callback, timeout)
         -- This is ONLY a queue: never invoke os.execute, io.popen or any process.
         assert(argv[1] == "chmod" or (argv[1] == "python3"
@@ -573,6 +574,32 @@ test("fresh service VM restores an in-flight absolute deadline", function()
     local third = initialized({disk=second.disk,now=EPOCH+30000})
     equal(third:timer().timer.status, "finished")
     equal(#third.notifications, 0)
+end)
+
+test("countdown finish notification offers restart and open actions", function()
+    local first = initialized()
+    first:send({action="timer-start",durationMs=1000})
+    local second = initialized({disk=first.disk,now=EPOCH+2000})
+    equal(#second.notifications, 1)
+    local options = second.notifications[1].options
+    check(type(options) == "table", "notify options missing")
+    equal(options.onAction, "onAction")
+    equal(options.context, 1000)
+    equal(#options.actions, 2)
+    equal(options.actions[1].id, "restart")
+    equal(options.actions[2].id, "open")
+end)
+
+test("notification actions restart the timer and toggle the sidebar", function()
+    local h = initialized()
+    h:send({action="timer-start",durationMs=600000})
+    h.env.onAction("restart", 600000)
+    local timer = h:timer().timer
+    equal(timer.status, "running")
+    equal(timer.durationMs, 600000)
+    h.env.onAction("open")
+    equal(h.toggledPanel, "pang/tide-sidebar:sidebar")
+    h.env.onAction("nonsense")
 end)
 
 test("expired restart persists completion before notifying once", function()

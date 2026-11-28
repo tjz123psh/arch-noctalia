@@ -387,7 +387,7 @@ payload/home/noctalia-plugins/tide-sidebar/tests/native_windows.py	/home/pang/no
 payload/home/noctalia-plugins/tide-sidebar/tests/notes_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/notes_spec.lua	600	2f06345f927d11b823c776d0ed27e90b
 payload/home/noctalia-plugins/tide-sidebar/tests/panel_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/panel_spec.lua	600	2f089494708e029124861d29b9ca41b3
 payload/home/noctalia-plugins/tide-sidebar/tests/run_all.py	/home/pang/noctalia-plugins/tide-sidebar/tests/run_all.py	600	c43ef5ef309b0ef70a11729aa1df76bc
-payload/home/noctalia-plugins/tide-sidebar/tests/service_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/service_spec.lua	644	f91d9ee2a9cc42346a0a78571b372278
+payload/home/noctalia-plugins/tide-sidebar/tests/service_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/service_spec.lua	644	b2880df6415546d9df14b213a770cb63
 payload/home/noctalia-plugins/tide-sidebar/tests/stopwatch_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/stopwatch_spec.lua	600	3efb44822326e0e7621e114f1a7f8198
 payload/home/noctalia-plugins/tide-sidebar/tests/system_spec.py	/home/pang/noctalia-plugins/tide-sidebar/tests/system_spec.py	600	e444f4872b1adf437aeca47386f6cff5
 payload/home/noctalia-plugins/tide-sidebar/tests/tools_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/tools_spec.lua	600	9c3409f8b6ce057edb2873ba32afa3bb
