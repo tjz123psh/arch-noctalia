@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/test-manifest-schema.sh — 七份清单的「形状与规模」回归（只读、无副作用）。
+# tests/test-manifest-schema.sh — 八份清单的「形状与规模」回归（只读、无副作用）。
 # 目的：清单是安装器的唯一事实来源，形状错了（列错位、TAB 变空格、md5 截断、目标路径写歪）
 # 在部署前就该红。这里逐列做格式校验，并对规模做**精确锁定**：
 #   规模数字 = 刻意加的锁。清单增减条目时必须同步改这里（防止「删一行 + 删文件」式的静默缩表）。
@@ -18,15 +18,16 @@ count_lock() { # $1=file $2=expected $3=label
   local n; n="$(cnt "$1")"
   [[ "$n" == "$2" ]] || note "$3 row count: $n (locked at $2) — intentional changes must update this test"
 }
-count_lock "$M/files.tsv" 417 "files.tsv"
+count_lock "$M/files.tsv" 418 "files.tsv"
 count_lock "$M/packages.tsv" 179 "packages.tsv"
 count_lock "$M/aur.tsv" 17 "aur.tsv"
 count_lock "$M/bin-links.tsv" 19 "bin-links.tsv"
 count_lock "$M/seed.tsv" 35 "seed.tsv"
 count_lock "$M/excluded.tsv" 153 "excluded.tsv"
 count_lock "$M/runtime-regenerated.tsv" 26 "runtime-regenerated.tsv"
+count_lock "$M/machine-local.tsv" 6 "machine-local.tsv"
 
-# --- schema 头：七个清单都必须声明 # schema=1，避免旧格式悄悄混入 ---
+# --- schema 头：八个清单都必须声明 # schema=1，避免旧格式悄悄混入 ---
 for f in "$M"/*.tsv; do
   [[ "$(head -1 "$f")" == "# schema=1" ]] || note "missing '# schema=1' header: ${f##*/}"
 done
@@ -38,6 +39,13 @@ for f in "$M"/*.tsv; do
     note "missing trailing newline: $(basename "$f")"
   fi
 done
+
+# --- 清单 read 循环的末行兜底：清单末行没有换行时，read 返回非零但已读到数据 ---
+# 少了 || [[ -n "$var" ]] 兜底会把最后一条静默漏掉（部署少一个文件、12 少核一个包）。
+# 与 tools/selfcheck.sh 的静态守卫同一口径。
+while IFS= read -r loc; do
+  note "manifest read loop without the last-line fallback: ${loc#"$ROOT_DIR"/}"
+done < <(grep -Fn "while IFS=\$'\\t' read" "$ROOT_DIR"/steps/*.sh | grep -vF '|| [[ -n' || true)
 
 # --- 通用逐列规则 ---
 nf_rule() { # $1=file $2=fields $3=label
@@ -93,6 +101,25 @@ awk -F'\t' 'NR == FNR { if ($1 !~ /^[[:space:]]*#/ && NF) have[$1] = 1; next }
   "$M/files.tsv" "$M/runtime-regenerated.tsv" >> "$errs"
 uniq_rule "$M/runtime-regenerated.tsv" 1 "runtime-regenerated.tsv col1"
 
+# --- machine-local.tsv（P1-07）：2 列，且每行必须引用 files.tsv 里存在的 repo 路径 ---
+nf_rule "$M/machine-local.tsv" 2 "machine-local.tsv"
+awk -F'\t' 'NR == FNR { if ($1 !~ /^[[:space:]]*#/ && NF) have[$1] = 1; next }
+           !/^[[:space:]]*#/ && NF && !($1 in have) { printf "machine-local.tsv: line %d path not in files.tsv: [%s]\n", FNR, $1 }' \
+  "$M/files.tsv" "$M/machine-local.tsv" >> "$errs"
+uniq_rule "$M/machine-local.tsv" 1 "machine-local.tsv col1"
+
+# --- 审计复查锁定：这些条目以前漏装/漏声明，不能再删掉 ---
+must_have() { # $1=file $2=literal $3=label
+  grep -qF -- "$2" "$1" || note "$3"
+}
+must_have "$M/packages.tsv" $'python\textra\t' "packages.tsv must declare python explicitly (P2-06)"
+must_have "$M/aur.tsv" $'papirus-folders\taur\t' "aur.tsv must declare papirus-folders (P2-05)"
+for rt in payload/home/.config/btop/btop.conf payload/home/.config/qt6ct/qt6ct.conf payload/home/.config/nwg-look/config; do
+  must_have "$M/runtime-regenerated.tsv" "$rt" "runtime-regenerated.tsv must keep the GUI state file ${rt} (P1-04)"
+done
+grep -qx 'EDITOR=nvim' "$ROOT_DIR/payload/system/etc/environment" \
+  || note "payload/system/etc/environment must set EDITOR for TTY sessions (P2-04)"
+
 # --- excluded.tsv ---
 nf_rule "$M/excluded.tsv" 3 "excluded.tsv"
 col_rule "$M/excluded.tsv" 1 '^(dir|file|package|pattern)$' "excluded.tsv col1 must be dir|file|package|pattern"
@@ -134,4 +161,4 @@ if [[ -s "$errs" ]]; then
   echo "test-manifest-schema: FAIL ($(wc -l < "$errs") problem(s))"
   exit 1
 fi
-echo "ok: 7 manifests (417/179/17/19/35/153/26 rows) match the column/format/value/whitelist rules"
+echo "ok: 8 manifests (418/179/17/19/35/153/26/6 rows) match the column/format/value/whitelist rules"

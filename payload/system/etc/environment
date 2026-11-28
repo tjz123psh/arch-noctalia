@@ -8,3 +8,9 @@ XMODIFIERS=@im=fcitx
 
 # Qt 应用跟随 Noctalia 生成的配色
 QT_QPA_PLATFORMTHEME=qt6ct
+
+# 默认编辑器：VT/TTY 应急维护不经过 niri 的 environment.kdl，PAM 登录会话从这里读取
+EDITOR=nvim
+VISUAL=nvim
+SUDO_EDITOR=nvim
+SYSTEMD_EDITOR=nvim

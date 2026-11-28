@@ -62,6 +62,16 @@ fi
 grep -qF "$home/bin/fake-one" "$manifest_tsv" || { echo "[FAIL] MANIFEST.tsv misses fake-one"; exit 1; }
 grep -qF "$home/bin/fake-two" "$manifest_tsv" || { echo "[FAIL] MANIFEST.tsv misses fake-two"; exit 1; }
 
+# 06b) an_unique_backup_run_ts：同一秒内跑两次不能落到同一个备份目录（否则后一次覆盖前一次）。
+#      预置 20260101-000000 与 -2，基准时间戳 20260101-000000 → 必须拿到 -3。
+ts_state="$sandbox/ts-state"
+mkdir -p "$ts_state/overwritten/20260101-000000" "$ts_state/overwritten/20260101-000000-2"
+ts_got="$(bash -c 'source "$1/lib/common.sh"; an_unique_backup_run_ts "$2" 20260101-000000' _ "$ROOT" "$ts_state")"
+[[ "$ts_got" == "20260101-000000-3" ]] || {
+  echo "[FAIL] an_unique_backup_run_ts returned '${ts_got}' (want 20260101-000000-3)"
+  exit 1
+}
+
 # 幂等
 if ! out2="$(run08 2>&1)"; then
   printf '%s\n' "$out2"
@@ -71,4 +81,4 @@ fi
 grep -qF 'links: 2 checked, 0 linked, 2 unchanged, 0 replaced, 0 failed' <<<"$out2" ||
   { echo "[FAIL] second run is not idempotent: $(grep 'links:' <<<"$out2" | tail -1)"; exit 1; }
 
-echo "ok: 08 records replaced symlinks and real files (MANIFEST.tsv), re-run idempotent"
+echo "ok: 08 records replaced symlinks and real files (MANIFEST.tsv), re-run idempotent, backup timestamps never collide"

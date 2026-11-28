@@ -24,7 +24,7 @@ linked=0
 unchanged=0
 replaced=0
 failed=0
-while IFS=$'\t' read -r name target; do
+while IFS=$'\t' read -r name target || [[ -n "$name" ]]; do
   if [[ -z "$name" || "$name" == "#"* ]]; then
     continue
   fi
@@ -60,7 +60,7 @@ while IFS=$'\t' read -r name target; do
   # 覆盖前备份：按 07 的同一套约定（内容副本 + MANIFEST.tsv；软链另记它原本指向哪）。
   # 以前只备份「真实文件」、也不写 MANIFEST：既有软链被 ln -sfn 静默替换后无从追溯。
   if [[ -e "$lib" || -L "$lib" ]]; then
-    RUN_TS="${RUN_TS:-$(date +%Y%m%d-%H%M%S)}"
+    RUN_TS="${RUN_TS:-$(an_unique_backup_run_ts "$AN_STATE_DIR")}"
     backup_path="${AN_STATE_DIR}/overwritten/${RUN_TS}${lib}"
     if ! mkdir -p -- "$(dirname -- "$backup_path")"; then
       warn "backup dir not writable for ${lib} - refusing to replace it"

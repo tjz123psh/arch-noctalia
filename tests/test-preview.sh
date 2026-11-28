@@ -12,8 +12,10 @@ out5="$(mktemp)"
 out6="$(mktemp)"
 out7="$(mktemp)"
 out8="$(mktemp)"
+out9="$(mktemp)"
+out10="$(mktemp)"
 sandbox="$(mktemp -d)"
-trap 'rm -f "$out1" "$out2" "$out3" "$out4" "$out5" "$out6" "$out7" "$out8"; rm -rf "$sandbox"' EXIT
+trap 'rm -f "$out1" "$out2" "$out3" "$out4" "$out5" "$out6" "$out7" "$out8" "$out9" "$out10"; rm -rf "$sandbox"' EXIT
 # 状态目录现在落在用户 XDG state 下，所以给沙箱 HOME，顺便把「预览不写状态」断言精确到位置上。
 export HOME="$sandbox/home"
 mkdir -p "$HOME"
@@ -116,4 +118,19 @@ if ! bash "$ROOT/install.sh" --preview --machine vm > "$out8" 2>&1; then
 fi
 grep -qE '^  \[04\] drivers .*\[drivers skipped: vm\]$' "$out8" || { echo "04 not annotated as driver-skipped on a vm"; exit 1; }
 
-echo "ok: deterministic preview, full stage plan, environment line present, no state written, --no-aur and --redo annotated, --machine and --from validated, state-aware annotations"
+# P1-10：--machine 与 systemd-detect-virt 矛盾时必须告警（KVM 上写 physical 不能静默按物理机装驱动）。
+stub="$sandbox/stub-bin"; mkdir -p "$stub"
+printf '#!/bin/sh\necho kvm\n' > "$stub/systemd-detect-virt"; chmod +x "$stub/systemd-detect-virt"
+rc=0
+PATH="$stub:$PATH" bash "$ROOT/install.sh" --preview --machine physical > "$out9" 2>&1 || rc=$?
+(( rc == 0 )) || { echo "preview with a forced physical machine on KVM exited non-zero"; cat "$out9"; exit 1; }
+grep -q 'machine type forced to physical, but systemd-detect-virt says kvm' "$out9" \
+  || { echo "missing machine/virt contradiction warning"; exit 1; }
+
+# P2-21：$USER 未设置（env -u USER / systemd-run）时预览仍必须能跑——运行时只用 id -un。
+rc=0
+env -u USER bash "$ROOT/install.sh" --preview > "$out10" 2>&1 || rc=$?
+(( rc == 0 )) || { echo "preview with USER unset exited non-zero"; cat "$out10"; exit 1; }
+grep -q '^preview OK' "$out10" || { echo "preview with USER unset did not finish"; exit 1; }
+
+echo "ok: deterministic preview, full stage plan, environment line present, no state written, --no-aur and --redo annotated, --machine/--from validated, virt contradiction warned, USER unset tolerated, state-aware annotations"

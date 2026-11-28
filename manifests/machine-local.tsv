@@ -1,0 +1,13 @@
+# schema=1
+# machine-local 清单（P1-07）：这些 /etc 目标是「机器本地配置」——首次安装照常整份部署，
+# 但 07 已经在这台机器上跑完过一次之后再重跑（包括 --redo 07），已存在的内容一律保留。
+# 理由：这些文件装完之后会被用户/工具按本机实际情况改写（显卡与内核参数、locale、登录 shell、
+# 虚拟控制台字体），重跑打回仓库基线等于静默回退机器本地的调整。
+# 仓库基线的更新不会自动合并：需要时手工对照 payload 合并（安装器不做字段级合并）。
+# <repo 路径（= files.tsv 第 1 列）>	<备注>
+payload/system/etc/default/grub	机器本地：内核命令行/超时/显卡相关参数（非 btrfs 根上 07 还会摘 rootfstype）
+payload/system/etc/environment	机器本地：会话环境变量（路径/语言/显示相关）
+payload/system/etc/locale.conf	机器本地：系统 locale（LANG/LC_*）
+payload/system/etc/locale.gen	机器本地：启用的 locale 列表
+payload/system/etc/shells	机器本地：合法登录 shell 列表（用户可能追加过）
+payload/system/etc/vconsole.conf	机器本地：虚拟控制台键盘/字体（按机型）

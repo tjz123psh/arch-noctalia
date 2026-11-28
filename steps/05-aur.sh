@@ -18,7 +18,7 @@ explicit_total=0
 aur_pending=()
 repo_pending=()
 deps=()
-while IFS=$'\t' read -r pkg channel role _purpose; do
+while IFS=$'\t' read -r pkg channel role _purpose || [[ -n "$pkg" ]]; do
   if [[ -z "$pkg" || "$pkg" == "#"* ]]; then
     continue
   fi

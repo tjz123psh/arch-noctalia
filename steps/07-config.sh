@@ -7,6 +7,8 @@
 #   4) 幂等：常规文件且 md5（+ 权限位）一致 → 跳过（unchanged）；
 #   5) seed（manifests/seed.tsv，个人数据种子如便签/模板）与 runtime（manifests/runtime-regenerated.tsv，
 #      装完由桌面自行改写的主题产物/登录背景/supergfxd mode 等）：已存在一律保持现状，只在缺失时初始化；
+#      另有 machine-local（manifests/machine-local.tsv，机器本地 /etc）：首次安装照常整份部署，
+#      但 07 已在本机跑完过（AN_STAGE07_DONE=1）时已存在的内容一律保留（仓库基线更新需手工合并）；
 #   6) 覆盖"内容不同"的文件前，先把旧内容备份到 .state/overwritten/<时间戳>/；
 #   7) 两种环境适配（不改挂载设置）：FAT 系（vfat/exfat，如 ESP）没有 Unix 权限位——权限由挂载选项
 #      决定，这类文件系统跳过权限位校验；系统文件普通用户读不到时，校验改用 root 读；
@@ -31,7 +33,7 @@ md5_of() { local f="$1"; md5sum "$f" 2>/dev/null | awk '{print $1}'; }
 rows=0
 payload_bad=0
 target_bad=0
-while IFS=$'\t' read -r repo_path raw_target _mode md5; do
+while IFS=$'\t' read -r repo_path raw_target _mode md5 || [[ -n "$repo_path" ]]; do
   if [[ -z "$repo_path" || "$repo_path" == "#"* ]]; then
     continue
   fi
@@ -75,23 +77,18 @@ fi
 # --- 2) 部署 + 3) 逐行复核 ---
 load_seed_targets
 load_runtime_targets
+load_machine_local_targets
 
 # 覆盖前备份：把将被覆盖文件的旧内容存到 ${AN_STATE_DIR}/overwritten/<时间戳>/（用户可读、可恢复）。
 # 备份是覆盖的**前置条件**：拿不到副本就返回 1，调用方计 failed 并跳过这个文件。
 # 宁可这一次不更新某个文件，也不做「没有副本的覆盖」。
 RUN_TS=""
 backup_overwritten() { # $1=target  $2=ftype  → 0=有副本或无需副本，1=备份失败
-  local t="$1" ftype="$2" rel base base_ts suffix
+  local t="$1" ftype="$2" rel base
   [[ "$ftype" == "regular file" ]] || return 0
   if [[ -z "$RUN_TS" ]]; then
     # 同一秒内跑两次要落到不同目录，否则第二次的 cp 会把第一次的备份覆盖掉。
-    base_ts="$(date +%Y%m%d-%H%M%S)"
-    RUN_TS="$base_ts"
-    suffix=1
-    while [[ -e "${AN_STATE_DIR}/overwritten/${RUN_TS}" ]]; do
-      suffix=$((suffix + 1))
-      RUN_TS="${base_ts}-${suffix}"
-    done
+    RUN_TS="$(an_unique_backup_run_ts "$AN_STATE_DIR")"
   fi
   rel="${t#/}"
   base="${AN_STATE_DIR}/overwritten/${RUN_TS}/${rel}"
@@ -126,7 +123,7 @@ unchanged=0
 kept=0
 failed=0
 mode_skipped=0
-while IFS=$'\t' read -r repo_path raw_target mode md5; do
+while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; do
   if [[ -z "$repo_path" || "$repo_path" == "#"* ]]; then
     continue
   fi
@@ -145,6 +142,14 @@ while IFS=$'\t' read -r repo_path raw_target mode md5; do
   exists=0
   if [[ -n "$ftype" ]]; then
     exists=1
+  fi
+  # 目标已存在但不是常规文件（目录/设备/FIFO/…）：不能交给 install——它会把 payload 文件塞进
+  # 目录（或写进设备），拿到的不是清单里的那个文件，最终只在复核阶段才报一句 md5 不符。
+  # 软链已在 an_resolve_target 里解析到真实文件，不会走到这里。也不进备份流程（没有文件可备份）。
+  if (( exists == 1 )) && [[ "$ftype" != "regular file" ]]; then
+    warn "skipping ${target}: exists as a ${ftype}, not a regular file (move it aside to deploy)"
+    failed=$((failed + 1))
+    continue
   fi
   # supergfxd 的机器派生状态（见下面 runtime 例外）：每行重置一次，避免串行。
   sgfx_restore_mode=0
@@ -174,9 +179,24 @@ while IFS=$'\t' read -r repo_path raw_target mode md5; do
     info "supergfxd: hotplug_type missing - redeploying, local mode will be kept (${sgfx_saved_mode:-none})"
   fi
 
+  # machine-local（机器本地 /etc）：首次安装照常部署；07 已跑完过一次之后，已存在的内容不再覆盖
+  # （否则 --redo 07 会把本机改过的内核参数/locale/登录 shell 静默打回仓库基线）。
+  if (( exists == 1 )) && [[ "${AN_STAGE07_DONE:-0}" == "1" ]] && [[ -n "${AN_MACHINE_LOCAL[$repo_path]:-}" ]]; then
+    info "kept (machine-local - stage 07 already completed once): ${target}"
+    kept=$((kept + 1))
+    continue
+  fi
+
   actual_md5=""
   if (( exists == 1 )); then
     actual_md5="$(t_md5 "$target")"
+  fi
+  # 存在但读不出内容（$HOME 内 root 属主/权限 000 等）：不再走"覆盖 + 备份失败"的弯路，
+  # 直接说清楚是权限问题。t_md5 对 0 字节文件也会返回 md5，空值只表示读不到。
+  if (( exists == 1 )) && [[ "$ftype" == "regular file" && -z "$actual_md5" ]]; then
+    warn "cannot read ${target} (root-owned or permission denied); fix ownership/permissions and re-run"
+    failed=$((failed + 1))
+    continue
   fi
   target_fs="$(fs_of_target "$target")"
   mode_enforced=1
@@ -287,8 +307,11 @@ if have locale-gen; then
 fi
 
 # c) 登录 shell：与样本/物理机一致（fish；/etc/shells 已随文件部署）。
+#    重跑（07 已跑完过）不动它：用户可能自己换过 shell，那是机器本地选择。
 me="$(id -un)"
-if [[ -x /usr/bin/fish ]]; then
+if [[ "${AN_STAGE07_DONE:-0}" == "1" ]]; then
+  info "login shell left unchanged (stage 07 already completed; change it manually if needed)"
+elif [[ -x /usr/bin/fish ]]; then
   if [[ "$(getent passwd "$me" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
     as_root usermod -s /usr/bin/fish "$me" || die "failed to set login shell to fish"
     ok "login shell set to /usr/bin/fish for ${me}"

@@ -137,6 +137,15 @@ mkdir -p "$AN_STATE_DIR"
 DONE_FILE="${AN_STATE_DIR}/steps.done"
 touch "$DONE_FILE"
 
+# 07 是否已经在这台机器上跑完过：--redo 会先把完成记录清掉，但 07 仍需要知道「这台机器装过 07」，
+# 才能保留机器本地的 /etc 改动（manifests/machine-local.tsv）。必须在清账之前判断。
+if grep -qx '07' "$DONE_FILE" 2>/dev/null; then
+  AN_STAGE07_DONE=1
+else
+  AN_STAGE07_DONE=0
+fi
+export AN_STAGE07_DONE
+
 # --redo NN：视同 --from NN，并先把 >= NN 的完成记录清掉（强制重跑；用于"重跑修复"场景）。
 START_LABEL="--from"
 if [[ -n "$REDO_STAGE" ]]; then

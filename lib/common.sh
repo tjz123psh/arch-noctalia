@@ -199,6 +199,23 @@ load_seed_targets() { # 填充全局关联数组 AN_SEED[]（键 = files.tsv 的
   done < "${AN_ROOT_DIR}/manifests/seed.tsv"
 }
 
+# 机器本地 /etc 名单（见 manifests/machine-local.tsv）：只要 07 在这台机器上已经跑完过一次
+# （AN_STAGE07_DONE=1），已存在的目标就保持现状——重跑不该把机器本地的调整打回仓库基线。
+# 键 = files.tsv 的 repo 路径列。
+# shellcheck disable=SC2034  # AN_MACHINE_LOCAL 由 steps/07-config.sh 消费
+load_machine_local_targets() {
+  declare -gA AN_MACHINE_LOCAL=()
+  local p _note
+  [[ -f "${AN_ROOT_DIR}/manifests/machine-local.tsv" ]] || return 0
+  # 末行没有换行时 read 仍返回非零但已读到数据——用 || [[ -n $p ]] 兜住。
+  while IFS=$'\t' read -r p _note || [[ -n "$p" ]]; do
+    if [[ -z "$p" || "$p" == "#"* ]]; then
+      continue
+    fi
+    AN_MACHINE_LOCAL["$p"]=1
+  done < "${AN_ROOT_DIR}/manifests/machine-local.tsv"
+}
+
 # 运行时重写名单：这些文件由桌面/程序在安装后自行改写（Noctalia 主题产物、登录背景同步 hook 等），
 # 12-verify 对它们只核对「存在」、不核对内容（否则机器用过一段时间后自检必然报失败）。
 # 键 = files.tsv 的 repo 路径列。
@@ -213,4 +230,19 @@ load_runtime_targets() {
     fi
     AN_RUNTIME["$p"]=1
   done < "${AN_ROOT_DIR}/manifests/runtime-regenerated.tsv"
+}
+
+# --- 覆盖备份目录名 ---
+# 同一秒内跑两次（07 重跑、07/08 连跑）要落到不同目录，否则第二次的 cp 会把第一次的备份覆盖掉。
+# 参数 1 = state 目录，参数 2 = 基准时间戳（默认 date +%Y%m%d-%H%M%S）。
+# 输出 <state>/overwritten/ 下尚不存在的 RUN_TS；冲突时依次追加 -2 / -3 …
+# 用法：RUN_TS="$(an_unique_backup_run_ts "$AN_STATE_DIR")"
+an_unique_backup_run_ts() {
+  local state="$1" base="${2:-$(date +%Y%m%d-%H%M%S)}" ts suffix=1
+  ts="$base"
+  while [[ -e "${state}/overwritten/${ts}" ]]; do
+    suffix=$((suffix + 1))
+    ts="${base}-${suffix}"
+  done
+  printf '%s' "$ts"
 }

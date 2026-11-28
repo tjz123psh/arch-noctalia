@@ -26,6 +26,7 @@ PACKAGES="${AN_ROOT_DIR}/manifests/packages.tsv"
 
 load_seed_targets
 load_runtime_targets
+load_machine_local_targets
 
 info "Stage 12 verify: checking deployed files against files.tsv"
 checked=0
@@ -34,7 +35,8 @@ bad=0
 miss=0
 seeded=0
 runtime=0
-while IFS=$'\t' read -r repo_path raw_target mode md5; do
+machine_local=0
+while IFS=$'\t' read -r repo_path raw_target mode md5 || [[ -n "$repo_path" ]]; do
   if [[ -z "$raw_target" || "$raw_target" == "#"* ]]; then
     continue
   fi
@@ -66,6 +68,21 @@ while IFS=$'\t' read -r repo_path raw_target mode md5; do
       warn "not a regular file (runtime-managed): ${target}"
     else
       runtime=$((runtime + 1))
+    fi
+    continue
+  fi
+  # machine-local /etc（manifests/machine-local.tsv）：首次安装后由用户/系统按本机情况维护，
+  # 07 重跑会保留本机内容。这里与 seed/runtime 同口径：只核存在与类型，不核内容——
+  # 否则 --redo 07 保留用户改动之后，12 立刻把机器报成"安装失败"。
+  if [[ -n "${AN_MACHINE_LOCAL[$repo_path]:-}" ]]; then
+    if [[ -z "$ftype" ]]; then
+      miss=$((miss + 1))
+      warn "missing (machine-local): ${target}"
+    elif [[ "$ftype" != "regular file" ]]; then
+      bad=$((bad + 1))
+      warn "not a regular file (machine-local): ${target}"
+    else
+      machine_local=$((machine_local + 1))
     fi
     continue
   fi
@@ -109,11 +126,14 @@ fi
 if (( runtime > 0 )); then
   info "runtime-regenerated files (themed by the desktop): existence checked, content skipped: ${runtime}"
 fi
+if (( machine_local > 0 )); then
+  info "machine-local files (kept on re-run): existence checked, content skipped: ${machine_local}"
+fi
 
 info "Stage 12 verify: checking packages against packages.tsv"
 pk_checked=0
 pk_missing=0
-while IFS=$'\t' read -r pkg _repo module _purpose; do
+while IFS=$'\t' read -r pkg _repo module _purpose || [[ -n "$pkg" ]]; do
   if [[ -z "$pkg" || "$pkg" == "#"* ]]; then
     continue
   fi
@@ -137,7 +157,7 @@ AUR="${AN_ROOT_DIR}/manifests/aur.tsv"
 aur_checked=0
 aur_missing=0
 if [[ -f "$AUR" ]] && grep -qx '05' "${AN_STATE_DIR}/steps.done" 2>/dev/null; then
-  while IFS=$'\t' read -r pkg _channel role _purpose; do
+  while IFS=$'\t' read -r pkg _channel role _purpose || [[ -n "$pkg" ]]; do
     if [[ -z "$pkg" || "$pkg" == "#"* || "${role:-}" != "explicit" ]]; then
       continue
     fi
@@ -176,7 +196,7 @@ LINKS="${AN_ROOT_DIR}/manifests/bin-links.tsv"
 links_checked=0
 links_bad=0
 if [[ -f "$LINKS" ]]; then
-  while IFS=$'\t' read -r name _target; do
+  while IFS=$'\t' read -r name _target || [[ -n "$name" ]]; do
     if [[ -z "$name" || "$name" == "#"* ]]; then
       continue
     fi

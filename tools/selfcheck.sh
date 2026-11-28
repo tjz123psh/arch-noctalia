@@ -48,6 +48,16 @@ if [[ -n "$nonascii_msgs" ]]; then
 fi
 info "guards: printed messages are ASCII-only"
 
+# 清单末行没有换行时，`while read` 仍能读到数据但返回非零——少了 || [[ -n "$var" ]] 兜底会
+# 把最后一条静默漏掉（部署少一个文件、自检少核一个包）。静态扫 steps/*.sh，按行抓出来。
+loop_nofallback="$(grep -Fn "while IFS=\$'\\t' read" "${ROOT_DIR}"/steps/*.sh | grep -vF '|| [[ -n' || true)"
+if [[ -n "$loop_nofallback" ]]; then
+  while IFS= read -r loc; do
+    bad "manifest read loop without the last-line fallback (|| [[ -n \"\$var\" ]]): ${loc#"$ROOT_DIR"/}"
+  done <<< "$loop_nofallback"
+fi
+info "guards: manifest read loops carry the last-line fallback"
+
 # 风格检查只跑项目自有代码；payload/ 是原样入仓的样本（用户脚本，不改不评风格）。
 # 批量传入（含 lib/*.sh）可避免逐一执行时对相对 source 的 SC1091 误报。
 our_files=()
@@ -150,6 +160,7 @@ info "mapping: tracked payload files = ${tracked_payload}"
 PKGS="${ROOT_DIR}/manifests/packages.tsv"
 AUR="${ROOT_DIR}/manifests/aur.tsv"
 RUNTIME="${ROOT_DIR}/manifests/runtime-regenerated.tsv"
+MACHINE_LOCAL="${ROOT_DIR}/manifests/machine-local.tsv"
 EXCL="${ROOT_DIR}/manifests/excluded.tsv"
 
 if [[ -f "$FILES" ]]; then
@@ -171,7 +182,7 @@ if [[ -f "$FILES" ]]; then
   info "constraints: files.tsv ${frows} rows (target whitelist / uniqueness / mode) checked"
 fi
 
-for spec in "seed:${SEED:-}" "runtime:${RUNTIME}"; do
+for spec in "seed:${SEED:-}" "runtime:${RUNTIME}" "machine-local:${MACHINE_LOCAL}"; do
   label="${spec%%:*}"
   mf="${spec#*:}"
   [[ -n "$mf" && -f "$mf" ]] || continue

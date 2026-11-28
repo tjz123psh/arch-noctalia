@@ -50,4 +50,33 @@ fi
 grep -q 'all stages complete\.' <<<"$out2" || { echo "[FAIL] expected 'all stages complete.' after finishing"; exit 1; }
 [ "$(wc -l < "$DONE")" -eq 12 ] || { echo "[FAIL] done file should list all 12 stages"; exit 1; }
 
-echo "ok: missing stages make the run exit non-zero; completing them exits 0"
+# P2-13：--redo 清账失败必须当场停（不能打印"clearing"后静默 no-op）。
+cat > "$sandbox/stub-bin/awk" <<'STUB'
+#!/usr/bin/env bash
+prev=""
+for a in "$@"; do
+  [[ "$prev" == "-v" && "$a" == r=* ]] && { echo "injected awk failure" >&2; exit 1; }
+  prev="$a"
+done
+exec /usr/bin/awk "$@"
+STUB
+chmod +x "$sandbox/stub-bin/awk"
+set +e
+out3="$(run --redo 07)"
+rc3=$?
+set -e
+[[ "$rc3" -ne 0 ]] || { echo "[FAIL] a failing redo clear must exit non-zero"; exit 1; }
+grep -q 'redo: cannot rewrite' <<<"$out3" || { echo "[FAIL] missing the redo-clear failure message"; exit 1; }
+rm -f "$sandbox/stub-bin/awk"
+
+# P2-15：同 id 多一个脚本必须 die，不能按字典序抢跑（07-config-old.sh）。
+cp "$sandbox/repo/steps/07-config.sh" "$sandbox/repo/steps/07-config-old.sh"
+set +e
+out4="$(run --redo 07)"
+rc4=$?
+set -e
+[[ "$rc4" -ne 0 ]] || { echo "[FAIL] duplicate stage files must abort"; exit 1; }
+grep -q 'expected exactly one steps/07-' <<<"$out4" || { echo "[FAIL] missing the duplicate-stage message"; exit 1; }
+rm -f "$sandbox/repo/steps/07-config-old.sh"
+
+echo "ok: missing stages make the run exit non-zero; completing them exits 0; redo-clear failure aborts; duplicate stage files abort"

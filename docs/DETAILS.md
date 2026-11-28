@@ -8,8 +8,8 @@
 - 目标机用户名 `pang`（路径按 `/home/pang` 写死）；只从 git/curl 拉取，无离线包。
 - 共 12 步：源 → 系统更新 → 软件 → 驱动 → AUR → 桌面 → 配置 → 脚本 → Noctalia → 服务 → 登录界面 → 自检。
 - 01 步自动配好 archlinuxcn 与官方镜像表（先备份，再按实测速度重排）；07 步另建标准用户目录、zh_CN locale、fish 登录 shell、主题化 GRUB。
-- 中断可续：再跑一次 `./install.sh` 接着装；`--redo NN` 从第 NN 步起强制重跑（修复用）。结尾状态按 `steps.done` 算：没装齐时退出码是 **1**（只有 05 AUR 例外—— 它本来就是可后补的，`--no-aur` 下算成功），否则自动化会误以为装完了。**`--redo 07` 的语义是“把受管文件对回仓库版本”**：除了 seed / runtime 两张名单，其余文件都会被覆盖（旧内容先备份到 `<状态目录>/overwritten/<时间戳>/`）。所以它适合“配置被我改坏了，恢复基线”，不适合“只更新一个插件”。
-- 数据安全：便签与 `Templates/` 只在缺失时初始化，你写的内容不会被覆盖；桌面/程序会自己改写的文件（Noctalia 主题产物、登录背景、`supergfxd.conf` 的 `mode`，见 `manifests/runtime-regenerated.tsv`）同样只在缺失时初始化，重跑不会把调好的主题和壁纸打回快照；其余文件更新前旧内容备份到 `<状态目录>/overwritten/<时间戳>/`（08 步替换 `~/bin` 下已存在的文件或软链时同样先备份）。备份目录里有一份 `MANIFEST.tsv`（时间 / 原路径 / 原权限与属主 / 备份文件位置），还原就是把它拷回原位、再 `chown`/`chmod` 成记录值；内容相同、只差权限位的也算一次改动，同样先备份。**备份拿不到就不覆盖**：备份失败的文件会记为失败并跳过（宁可这次不更新，也不做没有副本的覆盖）。受管目标是软链时，`realpath` 先解析到真实文件——链接本身原样保留，内容与备份都落在真实文件上；链接指到白名单目录之外会报“symlink to …”并计为失败，不会惄惄写到别处。
+- 中断可续：再跑一次 `./install.sh` 接着装；`--redo NN` 从第 NN 步起强制重跑（修复用）。结尾状态按 `steps.done` 算：没装齐时退出码是 **1**（只有 05 AUR 例外—— 它本来就是可后补的，`--no-aur` 下算成功），否则自动化会误以为装完了。**`--redo 07` 的语义是“把受管文件对回仓库版本”**：除了 seed / runtime / machine-local 三张名单，其余文件都会被覆盖（旧内容先备份到 `<状态目录>/overwritten/<时间戳>/`）。所以它适合“配置被我改坏了，恢复基线”，不适合“只更新一个插件”。machine-local（`manifests/machine-local.tsv`）收录 6 个机器本地 `/etc` 文件：首次安装照常部署，07 在本机跑完过一次之后再重跑就保持现状（不会把 GRUB 内核参数、locale、keymap、登录 shell 打回仓库版本）；仓库基线如果更新了这些文件，需要手工对照 `payload/` 合并。
+- 数据安全：便签与 `Templates/` 只在缺失时初始化，你写的内容不会被覆盖；桌面/程序会自己改写的文件（Noctalia 主题产物、登录背景、`supergfxd.conf` 的 `mode`，见 `manifests/runtime-regenerated.tsv`）同样只在缺失时初始化，重跑不会把调好的主题和壁纸打回快照；其余文件更新前旧内容备份到 `<状态目录>/overwritten/<时间戳>/`（08 步替换 `~/bin` 下已存在的文件或软链时同样先备份；同一秒内跑两次会落到 `-2/-3…` 不同的备份目录）。目标已存在但不是常规文件（目录/设备/FIFO）时，07 不再把 payload 塞进去，而是明确报 `exists as a …` 并计为失败——先把目录移走再重跑。备份目录里有一份 `MANIFEST.tsv`（时间 / 原路径 / 原权限与属主 / 备份文件位置），还原就是把它拷回原位、再 `chown`/`chmod` 成记录值；内容相同、只差权限位的也算一次改动，同样先备份。**备份拿不到就不覆盖**：备份失败的文件会记为失败并跳过（宁可这次不更新，也不做没有副本的覆盖）。受管目标是软链时，`realpath` 先解析到真实文件——链接本身原样保留，内容与备份都落在真实文件上；链接指到白名单目录之外会报“symlink to …”并计为失败，不会惄惄写到别处。
 - 状态目录：续装记录与覆盖备份放在 `~/.local/state/arch-noctalia/`（不再落在 clone 里，删掉/重克隆仓库不会丢备份）。
 - btrfs 机器：snapper 时间线快照**每周一次**（`/etc/systemd/system/snapper-timeline.timer.d/override.conf` 覆盖上游 hourly，随 07 部署；保留策略仍由 snapper 自身配置决定）。
 - 快照策略：**root 与 home 走同一条逻辑**——只有维护脚本成套打快照（`quicksave`，以及 `sysup` 升级前的 `quicksave-sysup`；两个配置同一批次）＋ snapper 自身的每周 timeline。`/etc/snap-pac.ini` 随 07 部署，把 `[root] snapshot` 显式设为 `False`，关掉 snap-pac 的「每次 pacman 事务自动快照」（它的默认只对 root 生效，会让 root 比 home 多出一堆零碎快照）。注意：维护脚本的深度清理（`clean all`）只保留 `before*` 节点与最近一套成套批次，timeline 快照也会被它删掉。
@@ -43,7 +43,7 @@
 
 - 日历与法定节假日：Noctalia 的日历服务本身**不带**节假日，它只渲染 `[calendar]` 下各账户同步来的日程（`caldav` / `google` / `ics` / `vdir`）。所以这里按官方推荐的 ICS 订阅方式接入 `holiday-cn`（每天抓国务院公告汇总成一份 ICS，覆盖 2022 起的全部年份），走 jsDelivr 镜像（`raw.githubusercontent` 在本机上偶发 `http status 0`）。配置写在 payload 的 `settings.toml` 末尾：`[calendar] enabled = true` + `[calendar.account.cn_holidays]`（`type = "ics"`）+ `[control_center.calendar]` 的 `show_events_card` / `show_events_location` / `show_week_numbers`。`refresh_minutes` 写 240（运行时有上限，写更大也会被夹到 240）——节假日一年才变几次，不必按默认 15 分钟去抓。注意 `settings.toml` 在 `seed.tsv` 里（存在即保持），所以**新装机自动带上，已装机需要手动加一次**（本机已加）；`show_events` 不是合法键，`noctalia config validate` 会报 unknown setting，验证键名以它为准。
 
-- Noctalia 插件源码：`payload/home/noctalia-plugins/`（`magnifier` 放大镜 + `tide-sidebar` 侧边栏工作台），07 步部署到 `~/noctalia-plugins`，宿主以 path 源 `pang-dev` **直接读这个目录**；改插件就在本仓里改，提交推送后跑 `./install.sh --redo 07` 部署，然后在 Noctalia 里重新载入插件。注意 Noctalia 的插件系统仍会把插件装到 `~/.local/state/noctalia/plugins/`（那份是运行副本，含便签等用户数据，见 `excluded.tsv`），源码与运行副本是两回事。`.backups/`、`magnifier/tools/cursor-track/build/` 属本地产物，不入仓。
+- Noctalia 插件源码：`payload/home/noctalia-plugins/`（`magnifier` 放大镜 + `tide-sidebar` 侧边栏工作台），07 步部署到 `~/noctalia-plugins`，宿主以 path 源 `pang-dev` **直接读这个目录**；改插件就在本仓里改，提交推送后跑 `./install.sh --redo 07` 部署（插件源码不在 seed/runtime/machine-local 名单里，会照常重放；其它受管文件也会一并回到基线，旧内容先备份），然后在 Noctalia 里重新载入插件。注意 Noctalia 的插件系统仍会把插件装到 `~/.local/state/noctalia/plugins/`（那份是运行副本，含便签等用户数据，见 `excluded.tsv`），源码与运行副本是两回事。`.backups/`、`magnifier/tools/cursor-track/build/` 属本地产物，不入仓。
 
 - 侧边栏配色跟随壁纸：`native/palette.js` 解析 Noctalia 生成的 `~/.config/gtk-4.0/noctalia.css`（`@define-color`），推导三级表面/两档文字/强调色与透明变体，`style.css` 只用 `@t_*` token，不再有写死颜色（`dark-theme` 手动开关已随之删除）。换壁纸时 `Gio.FileMonitor` 热重载；文件缺失时回退内置调色板。想改侧栏观感要改的是 token 推导（`palette.js`），不是样式表里的字面色值。
 
@@ -63,6 +63,9 @@
 - **`assrt.lua` 不入公开仓库**：上游没有许可证文件且要自填 API token（记账见 `excluded.tsv`）；`bdanmaku` 有 MIT 许可证，已连同 `LICENSE` 一起纳管。
 - **字体是仓库体积的大头**：Maple Mono NF CN 四款 + 资源汉圆体三款共约 123MB（工作区 147MB）；这是“没有离线包、全从 git 拉”的代价。
 - **破坏性操作只验证到预演**：维护脚本里真会删数据的（`clean`、快照恢复）测试只覆盖沙箱与 dry-run，实际执行仍需人工在终端确认。
+- **`--redo 07` 不覆盖所有用户编辑**：seed / runtime / machine-local 三张名单之外，`$HOME` 下仍有 233 个受管文件会在重跑时回到仓库基线（有备份）。是否引入 `--keep-user-edits` 或继续扩 seed，尚未定；见 `.audit/RECHECK-2026-11-07.md`。
+- **清单 mode 是基线**：`install -m` 会把用户更严格的 600/700 改成清单的 644/755（仅权限差异也会先备份）。是否保留更严格权限待决策。
+- **`$HOME` 内 root 属主/不可读文件不会用 root 回读**：07 会明确报 `cannot read … (root-owned or permission denied)` 并跳过；需要时先修属主/权限再重跑。
 
 - **排障历史不入安装器**：`~/.agents/skills/nvim-troubleshooting/references/nvim-troubleshooting-history.md`（本机累积的事故记录）已从 payload 与 `files.tsv` 移除，重装后不会带回。技能本体（`SKILL.md`、`local-patterns.md`）原也随安装器部署，但 2026-10-28（`b72afef`）把整个 `~/.agents` 技能库移出安装器、改为用户手工维护（见 `excluded.tsv`）：新机器上 `~/.agents/skills/nvim-troubleshooting/` 需要从它自己的仓库恢复，该技能里指向历史的章节索引将查不到对应文件。要找回历史：`git log --diff-filter=D -- payload/home/.agents/skills/nvim-troubleshooting/references/nvim-troubleshooting-history.md` 取回旧版本。
 

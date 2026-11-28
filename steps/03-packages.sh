@@ -16,7 +16,7 @@ MANIFEST="${AN_ROOT_DIR}/manifests/packages.tsv"
 
 selected=0
 to_install=()
-while IFS=$'\t' read -r pkg _repo module _purpose; do
+while IFS=$'\t' read -r pkg _repo module _purpose || [[ -n "$pkg" ]]; do
   if [[ -z "$pkg" || "$pkg" == "#"* ]]; then
     continue
   fi

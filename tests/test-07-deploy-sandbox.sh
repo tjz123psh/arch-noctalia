@@ -32,9 +32,18 @@ make_stubs() { # $1=stubdir $2=root $3=repo
   mkdir -p "$d"
   local c
   for c in pacman paru yay systemctl snapper usermod locale-gen grub-mkconfig \
-           glib-compile-schemas setfacl getfacl mkinitcpio fc-cache update-desktop-database gsettings \
+           glib-compile-schemas getfacl mkinitcpio gsettings \
            bat zoxide delta fish; do
     printf '#!/bin/sh\nexit 0\n' > "$d/$c"; chmod +x "$d/$c"
+  done
+  # 会记账的 no-op：用来证明收尾阶段真的调用了缓存重建/ACL（不是"代码里写了"就算数）。
+  for c in setfacl fc-cache update-desktop-database; do
+    cat > "$d/$c" <<'STUB'
+#!/bin/sh
+printf '%s %s\n' "${0##*/}" "$*" >> "$(dirname "$0")/calls.log"
+exit 0
+STUB
+    chmod +x "$d/$c"
   done
   sed -e "s|@ROOT@|$2|" -e "s|@REPO@|$3|" > "$d/sudo" <<'STUB'
 #!/bin/sh
@@ -86,6 +95,10 @@ grep -qF -- "$exp1" <<<"$out1" \
 
 deploy_warn="$(grep -cE '^\[warn\].*(install failed|post-install verify failed|payload md5 mismatch|payload missing)' <<<"$out1" || true)"
 (( deploy_warn == 0 )) || bad "${deploy_warn} deploy warning(s) during the sandbox run"
+
+# P2-02/P2-03：字体与 .desktop 部署后必须真的刷新缓存（stub 记账，不用"代码里写了"当证据）。
+grep -q '^fc-cache -f' "$astub/calls.log" || bad "fc-cache was not invoked after deploying fonts"
+grep -q '^update-desktop-database ' "$astub/calls.log" || bad "update-desktop-database was not invoked after deploying .desktop files"
 
 # 终端效率工具的两半边：config.fish 自带其管理块（Fish 半边），07 结尾要调 terminal-tools --enable
 # 把 Git 半边（6 个全局键）补进 ~/.gitconfig。少了这一步，重装后状态页报 6 条 warn、git diff 不走 delta，
@@ -223,8 +236,74 @@ grep -q 'manifest target(s) rejected' <<<"$outc" || bad "rejection message missi
 [[ ! -e /tmp/arch-noctalia-should-not-be-written ]] || bad "a target outside the sandbox was written"
 [[ -z "$(find "$croot" -type f -print -quit)" ]] || bad "nothing may be deployed when the manifest is rejected"
 
+# ---------- F. machine-local /etc：07 已跑完过（AN_STAGE07_DONE=1）时保留机器本地改动 ----------
+# 场景：本机装完后用户按机器实际情况改了 /etc（内核参数、locale、shell…），再跑 --redo 07。
+# 期望：machine-local 名单里的文件保持用户内容；其余普通文件照常按清单恢复（开关不扩大化）。
+ml_repo="payload/system/etc/environment"
+ml_target="$(awk -F'\t' -v r="$ml_repo" '!/^#/ && $1==r {print $2; exit}' "$arepo/manifests/files.tsv")"
+grep -qxF "$ml_repo" <(awk -F'\t' '!/^#/ && NF>1 {print $1}' "$arepo/manifests/machine-local.tsv") \
+  || bad "machine-local.tsv does not list ${ml_repo} (fixture assumption broken)"
+[[ -n "$ml_target" ]] || bad "cannot resolve the machine-local target ${ml_repo}"
+ctl_repo="payload/home/.bash_profile"
+ctl_target="$(awk -F'\t' -v r="$ctl_repo" '!/^#/ && $1==r {print $2; exit}' "$arepo/manifests/files.tsv")"
+ctl_md5="$(awk -F'\t' -v r="$ctl_repo" '!/^#/ && $1==r {print $4; exit}' "$arepo/manifests/files.tsv")"
+[[ -n "$ctl_target" && -n "$ctl_md5" ]] || bad "cannot resolve the control target ${ctl_repo}"
+printf 'USER EDIT\n' > "$aroot$ml_target"
+printf 'LOCAL CONTROL EDIT\n' > "$aroot$ctl_target"
+run_done07() { env HOME="$ahome" PATH="$astub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$arepo" \
+                   AN_TARGET_ROOT="$aroot" AN_TARGET_ALLOW=/ AN_STAGE07_DONE=1 \
+                   bash "$arepo/steps/07-config.sh"; }
+if ! outml="$(run_done07 2>&1)"; then
+  printf '%s\n' "$outml" | tail -20
+  bad "the AN_STAGE07_DONE=1 re-run exited non-zero"
+fi
+grep -q 'kept (machine-local' <<<"$outml" || bad "kept (machine-local) message missing"
+[[ "$(cat "$aroot$ml_target")" == "USER EDIT" ]] || bad "a machine-local file was rolled back to the repo baseline on a re-run"
+[[ "$(md5sum -- "$aroot$ctl_target" | awk '{print $1}')" == "$ctl_md5" ]] \
+  || bad "a non-machine-local file was not restored from the manifest on the AN_STAGE07_DONE=1 re-run"
+grep -qE 'files: [0-9]+ checked, 1 deployed, ' <<<"$outml" \
+  || bad "the machine-local switch skipped more than the machine-local rows: $(grep 'files:' <<<"$outml" | tail -1)"
+grep -q 'login shell left unchanged (stage 07 already completed' <<<"$outml" \
+  || bad "the login shell was not left alone on a completed-stage re-run"
+
+# ---------- G. 目标是目录：不得把 payload 塞进目录（P2-12） ----------
+G="$sandbox/g"; grepo="$G/repo"; groot="$G/root"; ghome="$groot/home/pang"; gstub="$G/stub-bin"; gstate="$G/state"
+mkdir -p "$ghome"; make_repo "$grepo"; make_stubs "$gstub" "$groot" "$grepo"
+m="$(md5sum "$ROOT_DIR/payload/home/.bash_profile" | awk '{print $1}')"
+printf 'payload/home/.bash_profile\t/home/pang/dir-target\t644\t%s\n' "$m" > "$grepo/manifests/files.tsv"
+mkdir -p "$groot/home/pang/dir-target"
+rc=0
+outg="$(env HOME="$ghome" PATH="$gstub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$grepo" \
+        AN_TARGET_ROOT="$groot" AN_TARGET_ALLOW=/ AN_STATE_DIR="$gstate" \
+        bash "$grepo/steps/07-config.sh" 2>&1)" || rc=$?
+[[ "$rc" != 0 ]] || bad "a target that exists as a directory must make 07 exit non-zero"
+grep -q 'exists as a directory, not a regular file' <<<"$outg" \
+  || bad "directory-target warning missing: $(tail -2 <<<"$outg")"
+[[ ! -e "$groot/home/pang/dir-target/.bash_profile" ]] || bad "the payload file was copied into the target directory"
+[[ -z "$(find "$groot/home/pang/dir-target" -mindepth 1 -print -quit)" ]] || bad "the target directory was modified"
+[[ ! -e "$gstate/overwritten" ]] || bad "a directory target went through the backup path"
+
+# ---------- H. 目标存在但读不出（root 属主/000）：给出权限提示，不静默当"不存在" ----------
+H="$sandbox/h"; hrepo="$H/repo"; hroot="$H/root"; hhome="$hroot/home/pang"; hstub="$H/stub-bin"; hstate="$H/state"
+mkdir -p "$hhome" "$hstate"; make_repo "$hrepo"; make_stubs "$hstub" "$hroot" "$hrepo"
+m="$(md5sum "$ROOT_DIR/payload/home/.bash_profile" | awk '{print $1}')"
+printf 'payload/home/.bash_profile\t/home/pang/unreadable.conf\t644\t%s\n' "$m" > "$hrepo/manifests/files.tsv"
+printf 'OLD\n' > "$hroot/home/pang/unreadable.conf"
+chmod 000 "$hroot/home/pang/unreadable.conf"
+rc=0
+outh="$(env HOME="$hhome" PATH="$hstub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$hrepo" \
+        AN_TARGET_ROOT="$hroot" AN_TARGET_ALLOW=/ AN_STATE_DIR="$hstate" \
+        bash "$hrepo/steps/07-config.sh" 2>&1)" || rc=$?
+[[ "$rc" != 0 ]] || bad "an unreadable target must make 07 exit non-zero"
+grep -q 'cannot read .*unreadable.conf' <<<"$outh" \
+  || bad "unreadable-target hint missing: $(grep -E 'unreadable|backup failed' <<<"$outh" | tail -2)"
+[[ ! -e "$hstate/overwritten" ]] || bad "an unreadable target still went through the backup path"
+chmod 644 "$hroot/home/pang/unreadable.conf"
+[[ "$(cat "$hroot/home/pang/unreadable.conf")" == "OLD" ]] \
+  || bad "an unreadable target was replaced despite having no backup"
+
 if (( fail > 0 )); then
   echo "test-07-deploy-sandbox: FAIL"
   exit 1
 fi
-echo "ok: ${total_rows}-row sandbox deploy (modes+md5+seed+idempotent), failure path exits non-zero, unsafe targets rejected"
+echo "ok: ${total_rows}-row sandbox deploy (modes+md5+seed+idempotent), machine-local /etc kept on a completed-stage re-run, directory targets rejected without touching them, failure path exits non-zero, unsafe targets rejected"

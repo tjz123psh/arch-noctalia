@@ -71,6 +71,8 @@ printf '%s\n' "$out" | tail -3
 (( rc == 0 )) || bad "10-services exited non-zero in the sandbox (rc=$rc)"
 grep -q 'enable --now docker.service' "$log" || bad "docker.service was not enabled (--now)"
 grep -q 'enable --now bluetooth.service' "$log" || bad "bluetooth.service was not enabled (--now)"
+# P2-07：NetworkManager 是热点/侧栏网络页的运行时依赖，基础系统可能已启用，installer 必须幂等兜底。
+grep -q 'enable --now NetworkManager.service' "$log" || bad "NetworkManager.service was not enabled (--now) as a fallback"
 if grep -q 'greetd' "$log"; then bad "10-services must not touch greetd (that is stage 11's job)"; fi
 grep -q 'services: ' <<<"$out" || bad "summary line missing"
 
@@ -89,10 +91,19 @@ printf 'docker.service\n' > "$failfile"
 run10
 (( rc != 0 )) || bad "required unit failure (docker) must abort stage 10"
 grep -q 'failed to start docker.service' <<<"$out" || bad "required-unit failure message missing"
+
+# P1-09：热点转发单元 enable 失败过去被 set -e 放过（热点连上没网却全绿）。必须计为必需缺失并中止。
+printf 'rice-hotspot-net-sync.service\n' > "$failfile"
+run10
+(( rc != 0 )) || bad "hotspot forward unit enable failure must abort stage 10"
+grep -q 'enable failed: rice-hotspot-net-sync.service' <<<"$out" \
+  || bad "hotspot enable failure was not reported"
+grep -q 'required units/packages missing:.*rice-hotspot-net-sync.service(enable)' <<<"$out" \
+  || bad "hotspot enable failure did not reach the required-units summary"
 rm -f "$failfile"
 
 if (( fail > 0 )); then
   echo "test-services-enable: FAIL"
   exit 1
 fi
-echo "ok: 10-services enables docker/bluetooth (--now), keeps greetd out, warns on optional units and aborts on required ones"
+echo "ok: 10-services enables docker/bluetooth/NetworkManager (--now), keeps greetd out, warns on optional units and aborts on required/hotspot-enable failures"
