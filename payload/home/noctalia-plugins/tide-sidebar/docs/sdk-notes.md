@@ -1,14 +1,16 @@
-# Noctalia SDK 核实笔记（5.2.1 实测，宿主已升级 5.4.0）
+# Noctalia SDK 核实笔记（5.2.1 实测，宿主已升级 5.6.0）
 
 > 本笔记的逐项验证是在 noctalia 5.2.1 / plugin_api 32 上完成的。宿主现已为
-> 5.4.0（API 42），插件的 `plugin_api = 32` 仍按兼容层加载并跑通全部测试；
-> 新增 API 未使用，未逐项重测。
+> 5.6.0（API 56），插件自 2.4.0 起声明 `plugin_api = 56`：用到了 API 56 的通知按钮
+> （倒计时结束的「再来一次 / 打开侧栏」）；其余新 API（54 的 compositor.subscribe、
+> 55 的 ui.ring 等）暂未使用——前者要改造 GTK 前端的取数路径，后者只适用于 Luau
+> 声明式 UI，而本插件的界面是 gjs/GTK。
 
 结论：可以用原生 Luau 插件做侧栏、编辑、拖放、后台服务和轻量动画；没有 QML 服务对象、通用 canvas/shapes 或可自定义的 CSS 动画。以下按 v5.2.1 实际导出/属性白名单记录，避免套用旧版 Noctalia 或浏览器 API。
 
 ## 当前实现备注（2.3.0 之后）
 
-- 插件仍声明 `plugin_api = 32`；前端不强制 `GSK_RENDERER`，跟随会话默认 GL（切页 220ms Stack 滑动需要 144fps）。cairo 省内存方案已撤销。
+- 插件自 2.4.0 起声明 `plugin_api = 56`（只为使用通知按钮；其余行为未变）；前端不强制 `GSK_RENDERER`，跟随会话默认 GL（切页 220ms Stack 滑动需要 144fps）。cairo 省内存方案已撤销。
 - 切页子页在启动时按 `pageNames` 顺序建立永久 host，视图内容仍按需构建；隐藏切页 duration=0。
 - 热点操作反馈新增 `hotspotAction` 字段；前端保留密码到该次 feedback，并清理已复制的密码。
 - 便签/计时/偏好使用 `.pending` + `renameFile` 原子替换；单个损坏槽备份为 `.corrupt-*`。

@@ -217,7 +217,12 @@ local function saveTimer()
   return false
 end
 local function finishNotification()
-  noctalia.notify("倒计时结束","设定的时间已到。")
+  -- API 56：通知按钮。context 传本次倒计时时长，点「再来一次」按同样长度重开。
+  noctalia.notify("倒计时结束","设定的时间已到。",{
+    actions={{id="restart",label="再来一次"},{id="open",label="打开侧栏"}},
+    onAction="onAction",
+    context=timer.durationMs,
+  })
 end
 local function finishSafely()
   pendingFinish=true
@@ -545,4 +550,13 @@ function onConfigChanged()
   if not config.rememberLastTab then preferences.tab=config.defaultTab end
   publishPreferences();publishConfig()
   frontend:control(nil,normalizePage(preferences.tab),reducedMotion())
+end
+
+-- API 56：通知按钮回调（宿主按名字调用本 entry 的全局 onAction）。
+function onAction(id, context)
+  if id == "open" then
+    noctalia.togglePanel("pang/tide-sidebar:sidebar")
+  elseif id == "restart" and type(context) == "number" then
+    applyTimer("start", context)
+  end
 end

@@ -93,7 +93,7 @@ payload/home/Pictures/wallpapers/蓝调.png	/home/pang/Pictures/wallpapers/蓝�
 payload/home/Pictures/wallpapers/逐风.png	/home/pang/Pictures/wallpapers/逐风.png	644	32ab7be14ce7d4c95c3ffeda2ffafb72
 payload/home/bin/biliass	/home/pang/bin/biliass	755	7b96d566a881caf805748aff3f9572af
 payload/home/noctalia-plugins/magnifier/panel.luau	/home/pang/noctalia-plugins/magnifier/panel.luau	644	0429de26087b3e9d86ed8b8c3ae55703
-payload/home/noctalia-plugins/magnifier/plugin.toml	/home/pang/noctalia-plugins/magnifier/plugin.toml	644	01775341b5fcb9d33335df0ea2eed985
+payload/home/noctalia-plugins/magnifier/plugin.toml	/home/pang/noctalia-plugins/magnifier/plugin.toml	644	98168e999542d0f1366142655ad41c8b
 payload/home/noctalia-plugins/magnifier/tools/cursor-track/build.sh	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/build.sh	755	3c2ec34fa6873d3ad3557e67c0866149
 payload/home/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	644	976ac9caa82a52499cd9ae210d804744
 payload/home/scripts/desktop/fuzzel-askpass	/home/pang/scripts/desktop/fuzzel-askpass	755	f7f9570174741c06b78589b8eade07bc
@@ -347,7 +347,7 @@ payload/home/noctalia-plugins/tide-sidebar/design/reference-flat-proof.png	/home
 payload/home/noctalia-plugins/tide-sidebar/docs/performance-observation.json	/home/pang/noctalia-plugins/tide-sidebar/docs/performance-observation.json	600	f6401053fb693d52739b33fc3cbddeb8
 payload/home/noctalia-plugins/tide-sidebar/docs/project-review.md	/home/pang/noctalia-plugins/tide-sidebar/docs/project-review.md	600	fc6e7e6e016fd27f87322278e98a2cd8
 payload/home/noctalia-plugins/tide-sidebar/docs/reference-redesign.md	/home/pang/noctalia-plugins/tide-sidebar/docs/reference-redesign.md	600	f535875833e22bc8b52c0e549db852f9
-payload/home/noctalia-plugins/tide-sidebar/docs/sdk-notes.md	/home/pang/noctalia-plugins/tide-sidebar/docs/sdk-notes.md	644	0007de3eaefe2a22da60c1480b3db0df
+payload/home/noctalia-plugins/tide-sidebar/docs/sdk-notes.md	/home/pang/noctalia-plugins/tide-sidebar/docs/sdk-notes.md	644	a773e0d5ed1c6178a07906ff567ab6b3
 payload/home/noctalia-plugins/tide-sidebar/helpers/system.py	/home/pang/noctalia-plugins/tide-sidebar/helpers/system.py	600	de57c70c6b621f8cde072a4d1d307592
 payload/home/noctalia-plugins/tide-sidebar/lib/calculator.luau	/home/pang/noctalia-plugins/tide-sidebar/lib/calculator.luau	600	11ed2a07bef68e805445154aae437756
 payload/home/noctalia-plugins/tide-sidebar/lib/countdown.luau	/home/pang/noctalia-plugins/tide-sidebar/lib/countdown.luau	600	21d52677f9f7d80c566e6b478dbeecec
@@ -371,8 +371,8 @@ payload/home/noctalia-plugins/tide-sidebar/previews/notes.png	/home/pang/noctali
 payload/home/noctalia-plugins/tide-sidebar/previews/plugin-settings.png	/home/pang/noctalia-plugins/tide-sidebar/previews/plugin-settings.png	644	e4905e4b58106b22e80992133fed7296
 payload/home/noctalia-plugins/tide-sidebar/previews/tools.png	/home/pang/noctalia-plugins/tide-sidebar/previews/tools.png	644	b8e36b810933e2b0970d54578eed07d7
 payload/home/noctalia-plugins/tide-sidebar/previews/windows.png	/home/pang/noctalia-plugins/tide-sidebar/previews/windows.png	644	f7317d2c64b0b0e0ff2c27ebef8f8899
-payload/home/noctalia-plugins/tide-sidebar/plugin.toml	/home/pang/noctalia-plugins/tide-sidebar/plugin.toml	644	c927d566ae6d0f0a1c231241a43f0140
-payload/home/noctalia-plugins/tide-sidebar/service.luau	/home/pang/noctalia-plugins/tide-sidebar/service.luau	644	2a94bb598be59542b76278a197d4939f
+payload/home/noctalia-plugins/tide-sidebar/plugin.toml	/home/pang/noctalia-plugins/tide-sidebar/plugin.toml	644	5f1c76b2e0f81f8791438987d2bf9bd0
+payload/home/noctalia-plugins/tide-sidebar/service.luau	/home/pang/noctalia-plugins/tide-sidebar/service.luau	644	a0609deaf6703670a1a8a97151f80860
 payload/home/noctalia-plugins/tide-sidebar/shortcut.luau	/home/pang/noctalia-plugins/tide-sidebar/shortcut.luau	644	257f05261f34c793aed050ae7bc83f0d
 payload/home/noctalia-plugins/tide-sidebar/tests/frontend_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/frontend_spec.lua	600	65bd77bebea12a0e48072db411082d4b
 payload/home/noctalia-plugins/tide-sidebar/tests/native_keyboard_spec.js	/home/pang/noctalia-plugins/tide-sidebar/tests/native_keyboard_spec.js	600	660fa2a42e3c081900058a3411610bda
