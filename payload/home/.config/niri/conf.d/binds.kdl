@@ -11,6 +11,8 @@ binds {
     // --- 应用启动器 ---
     // Ctrl+M: 打开 fuzzel 应用启动器（美化版，两会话通用）
     Ctrl+M hotkey-overlay-title="fuzzel 启动器" { spawn "fuzzel"; }
+    // Alt+S: 云同步菜单（Obsidian + Projects 子目录，选中即同步并通知）
+    Alt+S hotkey-overlay-title="云同步菜单" { spawn-sh "$HOME/.local/bin/cloud-sync.sh --menu"; }
     // Super+O: 打开或关闭 Noctalia 应用启动器（类似 Spotlight，搜索程序/文件）
     Mod+O hotkey-overlay-title="应用启动器" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 

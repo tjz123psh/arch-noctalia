@@ -13,9 +13,9 @@ window-rule {
     }
 }
 
-// 终端：更透一点，文字更锐
+// 终端与开发工具：更透一点，文字更锐
 window-rule {
-    match app-id=r#"^(foot|Alacritty|kitty|quickterminal|btop|org\.wezfurlong\.wezterm)$"#
+    match app-id=r#"^(foot|Alacritty|kitty|quickterminal|btop|org\.wezfurlong\.wezterm|dev\.zed\.Zed)$"#
     geometry-corner-radius 24
     clip-to-geometry true
     background-effect {

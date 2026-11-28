@@ -70,6 +70,7 @@ imagemagick	extra
 inter-font	extra		侧栏界面字体：Inter（cv01/ss03/tnum），中文回落 Noto Sans CJK
 inotify-tools	extra		
 iw	extra		Wi-Fi 排障：iw reg get / iw phy info（热点频段与管制域检查）
+jdk21-openjdk	extra		默认 JDK（JAVA_HOME 指向 21；jdtls 自己用 25）
 jdk25-openjdk	extra		
 jdk8-openjdk	extra		
 jq	extra		

@@ -1,0 +1,10 @@
+# ~/md 文档同步过滤规则（不含 .git；本地 .git 已删除）
+- .git/**
+- .DS_Store
+- Thumbs.db
+- desktop.ini
+- *.swp
+- *.swo
+- *~
+- *.tmp
+- .trash/**
