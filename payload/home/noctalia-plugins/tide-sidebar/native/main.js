@@ -130,7 +130,7 @@ function writePrivateRequest(path, value) {
 }
 function applyConfig() {
     const wanted = Number(state.config?.panelWidth);
-    const width = Number.isFinite(wanted) ? Math.min(640, Math.max(380, Math.round(wanted))) : 450;
+    const width = Number.isFinite(wanted) ? Math.min(640, Math.max(440, Math.round(wanted))) : 450;
     if (width === appliedWidth || !shellBox) return;
     appliedWidth = width;
     // The layer surface follows the widget's request, so the shell carries the width.

@@ -242,7 +242,7 @@ export function createNotes(ctx) {
     function sizeList() {
         // Follow the current button width, not only growth: after the panel is
         // narrowed the popover must shrink instead of being clipped.
-        const width = Math.max(240, listButton.get_width());
+        const width = Math.max(300, listButton.get_width());
         listShell.set_size_request(width, -1);
     }
     listPopover.connect('show', () => { sizeList(); staggerRows(); });
@@ -295,7 +295,7 @@ export function createNotes(ctx) {
     card.append(cardSelectorRow);
     const editPopover = new Gtk.Popover({has_arrow: false, autohide: true});
     const actions = U.box(Gtk.Orientation.VERTICAL, 3, ['note-actions']);
-    const deleteButton = U.button('移到回收站', 'trash', () => { editPopover.popdown(); deleteNote(); }, ['note-menu-action', 'danger-button']);
+    const deleteButton = U.button('移到回收站', 'trash', () => { editPopover.popdown(); deleteNote(); }, ['note-menu-action', 'danger']);
     deleteButton.set_tooltip_text('移到回收站');
     actions.append(deleteButton); editPopover.set_child(actions);
 
@@ -426,6 +426,34 @@ export function createNotes(ctx) {
         if (!ready || to < 1 || to > notes.length || !flushAll()) return false;
         return send('note-move', {id, to});
     }
+    const isPinnedNote = note => String(note?.title || '').startsWith('★ ');
+    function sortedNotes() {
+        return notes.slice().sort((a, b) => {
+            const aPin = isPinnedNote(a), bPin = isPinnedNote(b);
+            if (aPin && !bPin) return -1;
+            if (!aPin && bPin) return 1;
+            return 0;
+        });
+    }
+    // Moving a note is defined in display order (pinned group first), not in the
+    // model array. The old handlers passed the model index as the 1-based target,
+    // so the first unpinned note (model index 0) had a lit "up" button that the
+    // service rejected; pinned rows could also move the wrong note.
+    function moveToDisplayTarget(id, targetId, before) {
+        const rest = notes.filter(note => note.id !== id);
+        const at = rest.findIndex(note => note.id === targetId);
+        if (at < 0) return false;
+        const to = at + (before ? 1 : 2);
+        if (to < 1 || to > notes.length) return false;
+        return moveNote(id, to);
+    }
+    function moveRelative(id, delta) {
+        const order = sortedNotes();
+        const at = order.findIndex(note => note.id === id);
+        const target = order[at + delta];
+        if (at < 0 || !target || isPinnedNote(target) !== isPinnedNote(order[at])) return false;
+        return moveToDisplayTarget(id, target.id, delta < 0);
+    }
     function copyBody() {
         const draft = drafts.get(activeId);
         if (!draft?.body) { ctx.toast('这条便签还是空的'); return; }
@@ -438,8 +466,11 @@ export function createNotes(ctx) {
         const note = current(), buffer = note && ensureBuffer(id);
         if (buffer && editor.get_buffer() !== buffer) editor.set_buffer(buffer);
         bodyStack.set_visible_child_name(buffer ? 'editor' : 'empty');
-        setLabel(selectorTitle, note?.title || (ready ? '选择便签' : '正在加载…'));
-        selectorTitle.set_tooltip_text(note?.title || '');
+        // 便签服务把置顶状态写成标题前缀 "★ "；下拉选择器旁边已经有星标动作按钮，
+        // 折叠行再显示一颗星就是两个相邻星形控件。这里只去掉显示前缀，数据仍保留。
+        const shownTitle = String(note?.title || (ready ? '选择便签' : '正在加载…')).replace(/^★ /, '');
+        setLabel(selectorTitle, shownTitle);
+        selectorTitle.set_tooltip_text(shownTitle);
         listButton.set_tooltip_text(note?.title || '切换便签与查看回收站');
         refreshStatus();
     }
@@ -474,6 +505,7 @@ export function createNotes(ctx) {
         if (!recycled) {
             const grip = U.box(Gtk.Orientation.HORIZONTAL, 0, ['note-grip']);
             grip.append(new Gtk.Image({icon_name: 'list-drag-handle-symbolic', pixel_size: 13}));
+            grip.set_size_request(32, 32);
             grip.set_tooltip_text('拖动调整顺序，也可使用上移和下移按钮');
             const source = new Gtk.DragSource({actions: Gdk.DragAction.MOVE});
             source.connect('prepare', () => {
@@ -484,20 +516,21 @@ export function createNotes(ctx) {
             grip.add_controller(source); row.append(grip);
             select.connect('clicked', () => selectNote(note.id));
             row.append(select);
-            const up = U.iconButton('arrow-up', () => moveNote(note.id, notes.findIndex(item => item.id === note.id)), '上移');
-            const down = U.iconButton('arrow-down', () => moveNote(note.id, notes.findIndex(item => item.id === note.id) + 2), '下移');
+            const up = U.iconButton('arrow-up', () => moveRelative(note.id, -1), '上移');
+            const down = U.iconButton('arrow-down', () => moveRelative(note.id, 1), '下移');
             row.append(up); row.append(down);
             const target = Gtk.DropTarget.new(GObject.TYPE_STRING, Gdk.DragAction.MOVE);
             target.connect('enter', () => { mark(row, 'drop-target', ready); return ready ? Gdk.DragAction.MOVE : 0; });
             target.connect('leave', () => mark(row, 'drop-target', false));
             target.connect('drop', (_target, value, _x, y) => {
                 mark(row, 'drop-target', false);
-                const from = notes.findIndex(item => item.id === String(value));
-                const destination = notes.findIndex(item => item.id === note.id);
-                if (from < 0 || destination < 0 || from === destination) return false;
-                let insertion = destination + (y >= row.get_height() / 2 ? 1 : 0);
-                if (from < insertion) insertion--;
-                return moveNote(String(value), Math.max(1, Math.min(notes.length, insertion + 1)));
+                const fromId = String(value);
+                const fromNote = notes.find(item => item.id === fromId);
+                if (!fromNote || fromNote.id === note.id) return false;
+                // Pinned and unpinned notes are separate sections; a cross-group
+                // drop would be undone by the stable pin sort on the next snapshot.
+                if (isPinnedNote(fromNote) !== isPinnedNote(note)) return false;
+                return moveToDisplayTarget(fromId, note.id, y < row.get_height() / 2);
             });
             row.add_controller(target);
             return {row, title: titleLabel, select, up, down};
@@ -520,21 +553,21 @@ export function createNotes(ctx) {
             row.select.set_tooltip_text(note.title || '未命名便签');
             mark(row.row, 'active', !recycled && note.id === activeId);
             row.select.set_sensitive(ready && (!recycled || notes.length < 80));
-            if (row.up) { row.up.set_sensitive(ready && index > 0); row.down.set_sensitive(ready && index < items.length - 1); }
+            if (row.up) {
+                const previousNote = items[index - 1];
+                row.up.set_sensitive(ready && index > 0 && isPinnedNote(previousNote) === isPinnedNote(note));
+            }
+            if (row.down) {
+                const nextNote = items[index + 1];
+                row.down.set_sensitive(ready && index < items.length - 1 && isPinnedNote(nextNote) === isPinnedNote(note));
+            }
             if (row.restore) row.restore.set_sensitive(ready && notes.length < 80);
             if (row.row.get_prev_sibling() !== previous) container.reorder_child_after(row.row, previous);
             previous = row.row;
         });
     }
     function syncLists() {
-        const sortedNotes = notes.slice().sort((a, b) => {
-            const aPin = (a.title || '').startsWith('★ ');
-            const bPin = (b.title || '').startsWith('★ ');
-            if (aPin && !bPin) return -1;
-            if (!aPin && bPin) return 1;
-            return 0;
-        });
-        reconcileRows(normalList, rows, sortedNotes, false, emptyList);
+        reconcileRows(normalList, rows, sortedNotes(), false, emptyList);
         reconcileRows(recycleList, trashRows, trash, true, emptyTrash);
         selectList(listStack.get_visible_child_name() || 'notes');
     }

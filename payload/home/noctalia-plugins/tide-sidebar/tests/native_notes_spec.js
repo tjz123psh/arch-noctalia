@@ -336,11 +336,45 @@ test('the note picker stays readable once it is a popup', () => fixture(h => {
     // A popover is sized by its content and Gtk.ScrolledWindow does not propagate
     // natural width, so this used to collapse to a few characters wide and every
     // title was ellipsized to a single character.
+    // The show handler used to resize the shell back to max(240, selector width).
+    selector.get_popover().emit('show');
     const [minimum] = shell.measure(Gtk.Orientation.HORIZONTAL, -1);
-    check(minimum >= 280, 'the note picker collapsed to ' + minimum + 'px');
+    check(minimum >= 300, 'the note picker collapsed to ' + minimum + 'px after show');
     const title = find(shell, item => item instanceof Gtk.Label && item.has_css_class('note-list-title'));
     check(!!title, 'note rows carry no title label');
     equal(title.get_ellipsize(), Pango.EllipsizeMode.END, 'long titles would overflow instead of ellipsizing');
+}));
+
+test('pinned notes keep display-order moves inside their group', () => fixture(h => {
+    const pinned = model(1);
+    pinned.notes[0].title = 'Alpha';           // unpinned, model index 0
+    pinned.notes[1].title = '★ Beta';          // pinned, display row 0
+    h.update(pinned);
+    const rowFor = title => find(h.view.widget, item => item.has_css_class('note-row')
+        && !!find(item, child => child instanceof Gtk.Label && child.get_label() === title));
+    const upOf = row => find(row, item => item instanceof Gtk.Button && item.get_tooltip_text() === '上移');
+    const downOf = row => find(row, item => item instanceof Gtk.Button && item.get_tooltip_text() === '下移');
+    const beta = rowFor('★ Beta'), alpha = rowFor('Alpha');
+    check(!!beta && !!alpha, 'pinned/unpinned rows are missing');
+    check(!upOf(beta).get_sensitive(), 'the first pinned row must not move into an empty slot above its group');
+    check(!downOf(beta).get_sensitive(), 'the pinned row must not cross into the unpinned group');
+    check(!upOf(alpha).get_sensitive(), 'the first unpinned row must not cross into the pinned group');
+    check(!downOf(alpha).get_sensitive(), 'the last row must not move below the list');
+
+    const both = model(2);
+    both.notes[0].title = '★ Alpha';
+    both.notes[1].title = '★ Beta';
+    h.update(both);
+    const betaRow = rowFor('★ Beta');
+    const up = upOf(betaRow);
+    check(up.get_sensitive(), 'the second pinned row should be movable inside its group');
+    up.emit('clicked');
+    check(h.sends.at(-1).action === 'note-move' && h.sends.at(-1).values.id === 'note-2'
+        && h.sends.at(-1).values.to === 1, 'pinned move must use the target model index, not the display index');
+    check(h.button('移到回收站').has_css_class('danger'), 'delete action must use the danger colour class');
+    const grip = find(h.view.widget, item => item.has_css_class('note-grip'));
+    const [gw, gh] = grip.get_size_request();
+    check(gw >= 32 && gh >= 32, 'drag grip hit area must be at least 32x32, got ' + gw + 'x' + gh);
 }));
 
 print('native_notes_spec: ' + passed + ' passed, ' + failed + ' failed, ' + assertions + ' assertions; no mapped windows, all transport/copy mocked');

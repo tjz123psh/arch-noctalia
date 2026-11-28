@@ -25,7 +25,7 @@ type = "int"
 label_key = "settings.panel_width.label"
 description_key = "settings.panel_width.description"
 default = 450
-min = 380
+min = 440
 max = 640
 
 [[setting]]

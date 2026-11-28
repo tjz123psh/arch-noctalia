@@ -136,6 +136,31 @@ def check_palette_tokens():
             raise SystemExit("the " + token + " is no longer painted with " + selector.split(": ")[1])
     print("PASS: " + str(len(used)) + " palette tokens resolve, no hardcoded colours in style.css")
 
+def check_visual_contracts():
+    """Cheap contracts for visual behaviour that offscreen GTK cannot query
+    (animation delays, focus rings, hit areas). They catch the "docs say it,
+    stylesheet disagrees" drift the 2026-11-07 review found."""
+    style = (PLUGIN / "native/style.css").read_text(encoding="utf-8")
+    required = [
+        ("tide-row-in 170ms", "row entrance duration"),
+        (".note-row.row-in-2", "note row stagger selector"),
+        ("animation-delay: 36ms", "note row stagger delay"),
+        (".window-row.row-in-2", "window row stagger selector"),
+        (".editor-scroll:focus-within { box-shadow: inset 0 0 0 1px @t_accent_line", "editor focus ring"),
+        (".note-menu-action.danger", "danger delete action"),
+        ("min-width: 32px; min-height: 32px;", "drag grip hit area"),
+    ]
+    for needle, label in required:
+        if needle not in style:
+            raise SystemExit("visual contract missing (" + label + "): " + needle)
+    plugin = (PLUGIN / "plugin.toml").read_text(encoding="utf-8")
+    service = (PLUGIN / "service.luau").read_text(encoding="utf-8")
+    main = (PLUGIN / "native/main.js").read_text(encoding="utf-8")
+    if "min = 440" not in plugin or "450,440,640" not in service or "Math.max(440" not in main:
+        raise SystemExit("panel width floor is not the measured 440px in plugin.toml/service.luau/main.js")
+    print("PASS: row stagger, editor focus ring, danger delete, 32px grip and 440px panel floor")
+
+
 def check_documentation_links():
     """Relative links (and their anchors) in the repository docs must resolve."""
     broken, checked = [], 0
@@ -202,6 +227,8 @@ native_env = ["env", "LD_PRELOAD=/usr/lib/libgtk4-layer-shell.so", "GDK_BACKEND=
 run([*native_env, "gjs", "-m", str(PLUGIN / "native/main.js"), "--check"])
 for name in ("native_notes_spec.js", "native_tools_spec.js", "native_system_spec.js"):
     run([*native_env, "gjs", "-m", str(PLUGIN / "tests" / name)])
+# Palette-only math: no GTK/window, validates dark/light/fallback text contrast.
+run(["gjs", "-m", str(PLUGIN / "tests" / "native_palette_spec.js")])
 
 sources = ["panel.luau", "service.luau", "widget.luau", "shortcut.luau",
            "lib/notes.luau", "lib/calculator.luau", "lib/countdown.luau",
@@ -216,6 +243,7 @@ check_motion_enums()
 check_native_lifecycle()
 check_documentation_links()
 check_palette_tokens()
+check_visual_contracts()
 run(["bash", "-n", str(PLUGIN / "open.sh")])
 run(["luac", "-p", *[str(PLUGIN / name) for name in sources]])
 report = run(["noctalia", "plugins", "lint", str(PLUGIN)])

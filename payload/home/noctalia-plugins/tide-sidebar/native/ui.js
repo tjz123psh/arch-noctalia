@@ -57,7 +57,12 @@ export function button(text, glyph, onClick, names = []) {
 }
 export function iconButton(glyph, onClick, tooltip = '', names = []) {
     const result = button('', glyph, onClick, ['icon-button', ...names]);
-    if (tooltip) result.set_tooltip_text(tooltip);
+    if (tooltip) {
+        result.set_tooltip_text(tooltip);
+        // Tooltips are not an accessible name: screen readers announce an unlabeled
+        // button. Expose the same text through the GTK accessible property.
+        result.update_property([Gtk.AccessibleProperty.LABEL], [tooltip]);
+    }
     return result;
 }
 export function card(names = []) { return box(Gtk.Orientation.VERTICAL, 10, ['card', ...names]); }

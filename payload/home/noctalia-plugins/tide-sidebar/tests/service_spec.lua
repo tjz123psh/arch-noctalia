@@ -1363,7 +1363,7 @@ test("settings are clamped and normalised before the frontend sees them", functi
     local h = initialized({config={panel_width=100, timer_default_minutes=0, system_refresh_seconds=99,
         hotspot_default_band="a", confirm_window_close=false, hotspot_default_ssid="Tide 热点", default_tab="nonsense"}})
     local c = h.values.config
-    equal(c.panelWidth, 380, "panel width must clamp low")
+    equal(c.panelWidth, 440, "panel width must clamp low")
     equal(c.timerDefaultMinutes, 1, "a zero default must clamp up")
     equal(c.refreshSeconds, 30, "the refresh interval must clamp high")
     equal(c.hotspotDefaultBand, "a")

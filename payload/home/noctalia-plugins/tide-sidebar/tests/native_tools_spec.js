@@ -10,7 +10,7 @@ import * as ui from '../native/ui.js';
 import {paletteFor} from '../native/palette.js';
 import {createTools} from '../native/views/tools.js';
 
-const EXPECTED_ASSERTIONS = 114;
+const EXPECTED_ASSERTIONS = 116;
 const TIMEOUT_MS = 10000;
 const originalDateNow = Date.now;
 const loop = new GLib.MainLoop(null, false);
@@ -174,6 +174,14 @@ async function runSuite() {
     assert(expression.get_text() === '13', 'Backspace must remove a whole Unicode character');
     key('C').emit('clicked');
     assert(expression.get_text() === '', 'C must keep the original calculator-only clear behavior');
+    // Regression: the left paren key used to reference undeclared hasSel/selStart
+    // and threw a ReferenceError on every click.
+    expression.set_text('1+2'); expression.set_position(3); key('(').emit('clicked');
+    assert(expression.get_text() === '1+2×(' && expression.get_position() === 5,
+        'Left paren after a number must insert ×( without throwing');
+    expression.set_text('12+34'); expression.select_region(3, 5); key('(').emit('clicked');
+    assert(expression.get_text() === '12+(' && expression.get_position() === 4,
+        'Left paren must replace the native selection');
 
     // Async preview ids, stale replies, selection preservation and explicit commit.
     expression.set_text('2+2'); await delay(190);

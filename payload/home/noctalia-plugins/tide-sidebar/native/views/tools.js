@@ -222,8 +222,10 @@ export function createTools(ctx) {
         }
 
         if (token === '(') {
-            let pos = hasSel ? selStart : expression.get_position();
-            if (!hasSel && pos > 0) {
+            // Use the selection captured above. The old hasSel/selStart names were
+            // never declared, so every click on "(" threw a ReferenceError.
+            let pos = selected ? start : expression.get_position();
+            if (!selected && pos > 0) {
                 const prev = expression.get_text().charAt(pos - 1);
                 if (/[0-9πe\)]/.test(prev)) {
                     token = '×(';

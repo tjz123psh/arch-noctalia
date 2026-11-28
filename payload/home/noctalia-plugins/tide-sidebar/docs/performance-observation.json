@@ -95,17 +95,19 @@
     "note": "Current smooth-page-transition path. The earlier cairo figures (~98-115 MiB) traded page-switch smoothness for memory and are superseded."
   },
   "accessibility": {
-    "date": "2026-10-31",
-    "focus": "visible rings on buttons/entries/segmented; editor uses :focus-within inset ring on the scrolled paper",
+    "date": "2026-11-07",
+    "focus": "visible rings on buttons/entries/segmented; editor keeps a 1px inset @t_accent_line ring on the scrolled paper (:focus-within, no layout shift)",
     "contrast_wcag": {
-      "body": "5.1:1",
-      "caption_11px": "5.1:1",
-      "placeholder": "4.85:1",
-      "mint_secondary": "4.75:1",
-      "nav_label": "4.86:1",
-      "empty_state_icon": "3.36:1 (non-text 3:1)"
+      "body_dark": "10.35:1 (token composite)",
+      "body_light": "13.07:1 (token composite)",
+      "caption_11px_dark": "4.87:1",
+      "caption_11px_light": "4.65:1",
+      "placeholder": "4.87:1 dark / 4.65:1 light (t_fg_dim)",
+      "nav_label": "8.5:1 (measured on preview)",
+      "empty_state_icon": "3.36:1 (non-text 3:1)",
+      "glass_caveat": "Token values are composited on the window surface. The 0.72 glass over a white wallpaper raises the surface to about #68605f, where body text is ~4.5:1 and secondary text ~2.1:1; this is an inherent trade-off of the wallpaper-following glass, not a token regression."
     },
-    "keyboard": "native_keyboard_spec drives real wtype input and a Tab focus-chain check (minutes -> seconds -> next); Ctrl+1-4 page switching and Esc closing were verified manually on this machine."
+    "keyboard": "native_keyboard_spec drives real wtype input and a Tab focus-chain check (minutes -> seconds -> next); Ctrl+1-5 page switching and Esc closing were verified manually on this machine."
   },
   "startup_profile": {
     "date": "2026-10-31",
@@ -140,7 +142,6 @@
       "reveal": 160,
       "page": 220,
       "toast": 180,
-      "wave": 320,
       "drawer_open": 620,
       "drawer_close": 560
     },
@@ -173,7 +174,7 @@
         "hover_lift_ms": 120,
         "press_inset_ms": 120
       },
-      "wave_pulse": "320ms on page show, calculator commit and timer start/finish"
+      "wave_pulse_retired": "The 320ms wave/pulse was retired in the glass redesign; ui.waveRule and .home-clock-wave have no callers."
     },
     "rejected": [
       "full-page opacity fade during the stack slide (shows the outgoing page through the incoming one under cairo)",
@@ -185,7 +186,7 @@
         "open": 620,
         "close": 560
       },
-      "easing": "ease-in-out cubic",
+      "easing": "cubic-bezier(.32,.72,0,1)",
       "note": "The surface stays mapped and parked with one 1px border at alpha 0.004 on screen: a fully off-screen layer is not composited, and the first show would paint at the open position. The near-transparent pixel keeps the buffer warm while being invisible. Each 7ms step advances elapsed time with a cap, so a stall pauses the drawer instead of skipping it. The compositor translates the already-rendered buffer; glyphs/shadow are not re-rasterized. Hidden state disables input targeting.",
       "hidden_rss_mib": 90.2,
       "hidden_idle_cpu_percent": 0.17

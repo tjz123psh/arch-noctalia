@@ -29,6 +29,7 @@ const FALLBACK = {
     accent_bg_color: '#e8a08c',
     accent_fg_color: '#2b1210',
     error_bg_color: '#f2b8b5',
+    error_fg_color: '#690005',
 };
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -113,9 +114,13 @@ export function buildTokens(defines = {}) {
     const popover = pick('popover_bg_color') || card;
     const accentRaw = pick('accent_bg_color') || parseHex(FALLBACK.accent_bg_color);
     const accentFg = pick('accent_fg_color') || bg;
-    const danger = pick('error_bg_color') || {r: 242, g: 184, b: 181};
+    // Noctalia 为每个调色板同时给出 error_bg / error_fg 一对：深色下浅色 error 容器
+    // 才能压在玻璃上，浅色下必须换成深色 error 前景，否则红字会变成浅粉压浅底。
+    const dangerSurface = pick('error_bg_color') || {r: 242, g: 184, b: 181};
+    const dangerOnSurface = pick('error_fg_color') || {r: 0x69, g: 0x00, b: 0x05};
 
     const dark = luminance(bg) < 0.35;
+    const danger = dark ? dangerSurface : dangerOnSurface;
     // Three surface steps: base (window), card (Noctalia's card colour), and two
     // steps inside a card for rows/controls. On dark palettes we climb towards
     // the foreground; on light palettes we descend towards the shadow side.
@@ -153,7 +158,7 @@ export function buildTokens(defines = {}) {
         t_surf2: hex(surf2),
         t_popover: hex(popover),
         t_fg: hex(fg),
-        t_fg_dim: hex(mix(fg, bg, dark ? 0.34 : 0.40)),
+        t_fg_dim: hex(mix(fg, bg, 0.34)),
         t_fg_faint: hex(mix(fg, bg, dark ? 0.52 : 0.56)),
         t_border: rgba(line, 0.9),
         t_border_strong: rgba(lineStrong, 0.95),

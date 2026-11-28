@@ -65,7 +65,7 @@ local function readConfig()
   local tab=setting("default_tab","home")
   if tab~="tools" and tab~="hotspot" and tab~="windows" and tab~="notes" then tab="home" end
   return {
-    panelWidth=clampInt(setting("panel_width",450),450,380,640),
+    panelWidth=clampInt(setting("panel_width",450),450,440,640),
     rememberLastTab=setting("remember_last_tab",true)==true,
     defaultTab=tab,
     timerDefaultMinutes=clampInt(setting("timer_default_minutes",25),25,1,5999),

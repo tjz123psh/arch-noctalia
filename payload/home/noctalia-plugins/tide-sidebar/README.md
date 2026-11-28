@@ -1,6 +1,6 @@
 # 侧边栏工作台
 
-适配本机 Noctalia 5.4.0 + niri 26.04。界面是**跟随壁纸的悬浮玻璃工作台**：8px 壁纸留边 + 24px 圆角 + 真模糊（niri `background-effect`）+ 壁纸调色板推导的表面阶梯；排印用 Inter（`cv01/ss03/tnum`）＋ 中文回退 Noto Sans CJK，强调色只留给状态与唯一主角。视觉基准见 [design/](<design/>)，实机图见 [previews/](<previews/>)。
+适配本机 Noctalia 5.4.0 + niri 26.04。界面是**跟随壁纸的悬浮玻璃工作台**：8px 壁纸留边 + 24px 圆角 + 真模糊（niri `background-effect`）+ 壁纸调色板推导的表面阶梯；排印用 Inter（`cv01/ss03/tnum`）＋ 中文回退 Noto Sans CJK，强调色只留给状态与唯一主角。当前视觉基准与改版验收见 [docs/reference-redesign.md](<docs/reference-redesign.md>)，实机图见 [previews/](<previews/>)；[design/](<design/>) 里的平色合成图是 2026-10 的历史参考。
 
 ## 打开与关闭
 
@@ -21,7 +21,7 @@ bash tide-sidebar/open.sh hotspot
 bash tide-sidebar/open.sh windows
 ~~~
 
-- 五个页面：首页、便签、工具、热点、窗口；导轨是 64px「图标 + 10px 小字」，选中态是淡紫药丸。
+- 五个页面：首页、便签、工具、热点、窗口；导轨是 64px「图标 + 10px 小字」，选中态是壁纸强调色的药丸。
 - 首页一张 hero（日期 / 时钟 / 电池 / 运行时长）+ 三个 macOS 分组：系统（CPU·内存·NVMe·网络 + 16 核 + 温度）、进程（Top 3）、工作台（工程与书签）。
 - 计算器与倒计时在同一个工具页，不再分成两页。
 - 面板内 Ctrl+1～5 切页，Esc 先取消当前确认，再收起。
@@ -38,7 +38,7 @@ bash tide-sidebar/open.sh windows
 - 便签：卡片内是原生多行 TextView，字号 14 / 行高宽松；切换列表已并入卡片顶部（不再浮在卡片外面错位）；底部改 8px 细波线，不再用 54px 实心色块。
 - 计算器：4×6 键盘，按键是深一档的圆角块 + 1px 描边；右侧运算符列单独成组；等号用强调色。
 - 倒计时/秒表：同一套卡片语法，主操作=强调色，次操作=描边按钮。
-- **字体**：`Inter`（`inter-font`，Latin/数字，开 `cv01/ss03/tnum`）＋ 中文回退 `Noto Sans CJK SC`。字阶：微标签 11/600/`+0.05em`、正文 13、卡片标题 15/600、页面标题 18/600、时钟 46/600/`-0.02em`；所有数字 tabular，跳秒不抖。
+- **字体**：`Inter`（`inter-font`，Latin/数字，开 `cv01/ss03/tnum`）＋ 中文回退 `Noto Sans CJK SC`。字阶：微标签 11/600/`+0.05em`、正文 13、卡片标题 15/600、页面标题 18/600、时钟 52/600/`-0.03em`；所有数字 tabular，跳秒不抖。
 - **点击目标**：所有可交互元素 ≥32px，列表行 ≥36px；导航条 64px 宽、图标 20px、图标 + 小字。
 - 只保留功能性文字：工程副标题、窗口页说明、热点页脚注、空态第二行都已删除。
 
@@ -46,7 +46,7 @@ bash tide-sidebar/open.sh windows
 
 **首页**：hero 里是数字时钟、日期、电池与运行时长；「系统」分组把 CPU 走势、16 核负载、内存进度、NVMe 与网络双流压成四行发丝线；「进程」是 Top 3 的名称 + 细条 + 百分比；「工作台」是三个工程入口与两个书签。每次打开播放 560ms 入场：hero 浮起、行 45ms 递延、曲线自左向右画出、条与核从 0 长出。
 
-其中 **工作台与书签** 卡片由 `~/.config/noctalia/workspaces.json` 驱动（首次自动生成模板，安装器亦以 seed 形式带一份默认值，重装不覆盖）：`workspaces` 数组里每项是一条工程（`name` / `path` / `desc` / `icon`，`path` 支持 `~/` 展开），右侧「终端」「Code」分别用 kitty `--directory` 与 `code` 打开；`bookmarks` 数组里每项是一条网址（`name` / `url` / `icon`），点击用 `xdg-open` 拉起默认浏览器。卡片右上角的铅笔图标直接打开这个 JSON，每次展开侧栏都会重新读取，改完保存即刻生效。
+其中 **工作台与书签** 卡片由 `~/.config/noctalia/workspaces.json` 驱动（首次自动生成模板，安装器亦以 seed 形式带一份默认值，重装不覆盖）：`workspaces` 数组里每项是一条工程（`name` / `path` / `desc` / `icon`，`path` 支持 `~/` 展开），右侧「终端」与自动探测到的编辑器（本机为 nvim；按 code → codium → zed → kitty -e nvim 顺序）分别用 kitty `--directory` 与对应命令打开；`bookmarks` 数组里每项是一条网址（`name` / `url` / `icon`），点击用 `xdg-open` 拉起默认浏览器。卡片右上角的铅笔图标直接打开这个 JSON，每次展开侧栏都会重新读取，改完保存即刻生效。
 
 **便签**：添加、切换、重命名、复制、删除到回收区、恢复、拖动及上下排序。正文停笔后自动保存，切换或收起时请求立即保存。单条正文最多 64 KiB，最多 80 条便签及 80 条可恢复删除，总标题与正文不超过 1 MiB；超限不静默截断。右下角铅笔菜单保留编辑类操作。
 
@@ -56,7 +56,7 @@ bash tide-sidebar/open.sh windows
 
 **秒表**：与倒计时互相独立，可开始、暂停、继续、重置，并计次；累计用绝对时间锚点，收起界面不会暂停，重启 Shell 也能恢复。计次最多 100 次，写满后明确提示且不丢弃旧记录，界面只展开最近几次。秒表有自己的存档，不会改动倒计时。
 
-**热点**（浅薄荷绿界面）：读取真实状态、名称 / 密码 / 频段设置、开启 / 关闭 / 应用并重启。仍调用原 rice-hotspot，不重新配置系统网络。开热点会断开单网卡当前 Wi-Fi；关闭后只是尽力恢复，可能需重新认证，操作前明确确认。没有为了测试切换真实热点。
+**热点**（壁纸调色板玻璃；危险动作用红色文字，主按钮跟强调色）：读取真实状态、名称 / 密码 / 频段设置、开启 / 关闭 / 应用并重启。仍调用原 rice-hotspot，不重新配置系统网络。开热点会断开单网卡当前 Wi-Fi；关闭后只是尽力恢复，可能需重新认证，操作前明确确认。没有为了测试切换真实热点。
 
 **窗口**：按名称搜索、点击跳转、确认后正常关闭。跳转后侧边栏**保持打开**，可以连续切换多个窗口；要收起用左下角箭头、Esc 或 `Super+Shift+W`。始终使用明确的字符串窗口 ID，不省略 ID，不强杀进程。已消失窗口不会误操作当前焦点窗口。
 
@@ -136,9 +136,9 @@ GTK 原生控件保留输入法、选区及撤销能力；离屏测试不代表�
 | 设置 | 类型 | 默认 | 作用 |
 |---|---|---|---|
 | 减少装饰动效 | 布尔 | 关 | 停入场动画与页面过渡，保留操作反馈 |
-| 侧栏宽度 | 整数 380–640 | 450 | 侧栏表面的宽度（逻辑像素） |
+| 侧栏宽度 | 整数 440–640 | 450 | 侧栏表面的宽度（逻辑像素） |
 | 记住上次的标签页 | 布尔 | 开 | 再次打开时回到上次的页面 |
-| 起始标签页 | 选择 | 便签 | 不记住时使用的页面（关闭“记住”后才显示） |
+| 起始标签页 | 选择 | 首页 | 不记住时使用的页面（关闭“记住”后才显示） |
 | 倒计时默认时长 | 整数 1–5999 分 | 25 | 倒计时空闲时的默认时长 |
 | 倒计时预设 | 字符串列表 | 5/15/25/60 | 预设按钮及其时长，无效项忽略，最多 6 个 |
 | 关闭窗口前先确认 | 布尔 | 开 | 关闭时是否先弹确认卡片 |
@@ -156,7 +156,7 @@ GTK 原生控件保留输入法、选区及撤销能力；离屏测试不代表�
 - [便签页](<native/views/notes.js>)、[合并工具页](<native/views/tools.js>)、[热点与窗口页](<native/views/system.js>)。
 - [原后台](<service.luau>)继续负责持久化、倒计时、系统操作；[私有界面桥接](<lib/frontend.luau>)管理原生前端。
 - [便签模型](<lib/notes.luau>)、[计算模型](<lib/calculator.luau>)、[倒计时模型](<lib/countdown.luau>)、[秒表模型](<lib/stopwatch.luau>)沿用可独立测试的逻辑。
-- 每个页面的自测脚本在 [tests/](<tests/>)；视觉基准在 [design/](<design/>)。
+- 每个页面的自测脚本在 [tests/](<tests/>)；当前视觉基准在 [docs/reference-redesign.md](<docs/reference-redesign.md>)，[design/](<design/>) 是历史平色稿。
 - 当前实机截图（跟随壁纸调色板，2026-11 重做）：[首页](<previews/home.png>) · [便签](<previews/notes.png>) · [工具](<previews/tools.png>) · [热点](<previews/hotspot.png>) · [窗口](<previews/windows.png>) · [设置页](<previews/plugin-settings.png>)。
 - [系统助手](<helpers/system.py>)不依赖第三方Python包。
 - [SDK 接口笔记](<docs/sdk-notes.md>)、[改版验收](<docs/reference-redesign.md>)、[性能记录](<docs/performance-observation.json>)、[项目复查](<docs/project-review.md>)。

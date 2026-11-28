@@ -181,7 +181,7 @@
   transition: background-color 120ms ease-out, border-color 120ms ease-out,
               box-shadow 120ms ease-out, transform 110ms ease-out;
 }
-.tide-window button:hover { background-color: @t_surf2; border-color: @t_border_strong; }
+.tide-window button:hover { background-color: @t_surf2; border-color: @t_border_strong; box-shadow: 0 1px 2px @t_shadow_soft; }
 .tide-window button:active {
   background-color: @t_surf1;
   box-shadow: inset 0 1px 2px @t_shadow;
@@ -276,7 +276,7 @@
   color: @t_fg_faint; background-color: @t_surf0; border-color: @t_border;
 }
 .tide-window textview:disabled { color: @t_fg_faint; }
-.tide-window entry placeholder { color: @t_fg_faint; }
+.tide-window entry placeholder { color: @t_fg_dim; }
 .tide-window textview, .tide-window textview text {
   color: @t_fg; background-color: transparent; background-image: none;
   border: none; border-radius: 0; box-shadow: none; outline: none; padding: 0;
@@ -338,7 +338,7 @@
 .tide-window .note-tool-button:hover { background-color: @t_surf2; color: @t_fg; }
 .tide-window .note-tool-button.pinned { color: @t_accent; }
 .tide-window .editor-scroll { padding: 0; }
-.tide-window .editor-scroll:focus-within { box-shadow: none; border-color: transparent; }
+.tide-window .editor-scroll:focus-within { box-shadow: inset 0 0 0 1px @t_accent_line; border-color: transparent; }
 .tide-window .rename-row { padding: 0 12px 8px 16px; }
 .tide-window .note-footer-layer { padding: 0; margin: 0; }
 .tide-window .note-footer { padding: 8px 12px 8px 16px; background-color: transparent; border-top: 1px solid @t_separator; }
@@ -382,7 +382,9 @@
 .tide-window .note-list-title { font-size: 12px; }
 .tide-window .note-menu-action { min-height: 32px; padding: 6px 10px; background-color: transparent; border-color: transparent; color: @t_fg; }
 .tide-window .note-menu-action:hover { background-color: @t_surf2; }
-.tide-window .note-grip { color: @t_fg_faint; }
+.tide-window .note-menu-action.danger { color: @t_danger; }
+.tide-window .note-menu-action.danger:hover { background-color: @t_danger_soft; }
+.tide-window .note-grip { color: @t_fg_faint; min-width: 32px; min-height: 32px; }
 .tide-window .undo-row { color: @t_fg_dim; }
 
 /* ---------- tools: calculator ---------- */
@@ -410,14 +412,14 @@
 .tide-window .calc-display-pane .calc-expression text:focus-visible {
   background-color: transparent; border: 0 solid transparent; box-shadow: none; outline: none;
 }
-.tide-window .calc-expression placeholder { color: @t_fg_faint; }
+.tide-window .calc-expression placeholder { color: @t_fg_dim; }
 .tide-window .result-display {
   font-size: 36px; font-weight: 600; color: @t_fg;
   font-feature-settings: "tnum"; letter-spacing: -0.01em;
   transition: opacity 120ms ease-out, color 120ms ease-out, font-size 120ms ease-out;
 }
 .tide-window .result-display.previewing {
-  font-size: 20px; color: @t_fg_dim; opacity: 0.35; font-weight: 500;
+  font-size: 20px; color: @t_fg_dim; opacity: 1; font-weight: 500;
 }
 .tide-window .result-display.committed {
   font-size: 36px; color: @t_fg; opacity: 1; font-weight: 700;
@@ -463,7 +465,7 @@
   border-color: @t_border;
   font-size: 15px; font-weight: 500;
 }
-.tide-window .timer-duration-row .caption { color: @t_fg_faint; }
+.tide-window .timer-duration-row .caption { color: @t_fg_dim; }
 .tide-window .timer-progress, .tide-window .timer-progress trough, .tide-window .timer-progress progress {
   min-height: 4px; margin: 2px 0 0; padding: 0; border: none; box-shadow: none; background-image: none;
 }
@@ -661,7 +663,15 @@
 .tide-window .card-stagger-2 { animation: tide-card-rise 240ms cubic-bezier(0.22, 0.61, 0.36, 1) 30ms both; }
 .tide-window .card-stagger-3 { animation: tide-card-rise 280ms cubic-bezier(0.22, 0.61, 0.36, 1) 60ms both; }
 @keyframes tide-row-in { from { opacity: 0; } to { opacity: 1; } }
-.tide-window .row-in { animation: tide-row-in 160ms ease-out both; }
+.tide-window .row-in { animation: tide-row-in 170ms ease-out both; }
+.tide-window .note-row.row-in-0, .tide-window .window-row.row-in-0 { animation-delay: 0ms; }
+.tide-window .note-row.row-in-1, .tide-window .window-row.row-in-1 { animation-delay: 18ms; }
+.tide-window .note-row.row-in-2, .tide-window .window-row.row-in-2 { animation-delay: 36ms; }
+.tide-window .note-row.row-in-3, .tide-window .window-row.row-in-3 { animation-delay: 54ms; }
+.tide-window .note-row.row-in-4, .tide-window .window-row.row-in-4 { animation-delay: 72ms; }
+.tide-window .note-row.row-in-5, .tide-window .window-row.row-in-5 { animation-delay: 90ms; }
+.tide-window .note-row.row-in-6, .tide-window .window-row.row-in-6 { animation-delay: 108ms; }
+.tide-window .note-row.row-in-7, .tide-window .window-row.row-in-7 { animation-delay: 126ms; }
 
 /* Closed drawer: the parked pixel must be invisible, so the shell stops
  * painting entirely (the surface itself stays mapped). */
