@@ -1,0 +1,17 @@
+[
+  // 插入模式：jk 回到 Normal
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "j k": "vim::SwitchToNormalMode"
+    }
+  },
+
+  // 开/关左侧文件树
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-e": "workspace::ToggleLeftDock"
+    }
+  }
+]

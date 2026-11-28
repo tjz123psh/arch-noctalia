@@ -444,3 +444,10 @@ payload/home/.config/cloud-sync/agents.filter	/home/pang/.config/cloud-sync/agen
 payload/home/.config/cloud-sync/md.filter	/home/pang/.config/cloud-sync/md.filter	644	33a6357577ccb17aa462bda1f851e445
 payload/home/.config/cloud-sync/obsidian.filter	/home/pang/.config/cloud-sync/obsidian.filter	644	5d53b0efd410c30fbcf2e3f93ed55608
 payload/home/.config/cloud-sync/projects.filter	/home/pang/.config/cloud-sync/projects.filter	644	5ea86b1bdd2dbf33e4a9112a108ed891
+# ——— 2026-11-28 Zed（zedg）配置纳入：settings/keymap/主题/自检脚本；.git 与 .gitignore 属配置仓元数据，不入仓
+payload/home/.config/zed/settings.json	/home/pang/.config/zed/settings.json	600	b72c5cf6db50a1d27b773a3e494c31aa
+payload/home/.config/zed/keymap.json	/home/pang/.config/zed/keymap.json	644	83d1bd28bff2b42a40e0f69c4b6a3033
+payload/home/.config/zed/README.md	/home/pang/.config/zed/README.md	644	cec24190251fe55966ebfb7be8bd70b6
+payload/home/.config/zed/check.sh	/home/pang/.config/zed/check.sh	755	3a95a87ea7bf947a880709e94623afbe
+payload/home/.config/zed/hooks/pre-commit	/home/pang/.config/zed/hooks/pre-commit	755	4d03c6d69a4bacce20d002957d418f25
+payload/home/.config/zed/themes/frosted-noctalia.json	/home/pang/.config/zed/themes/frosted-noctalia.json	644	42af889866b42482ab86f110b05e616f

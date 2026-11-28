@@ -248,3 +248,6 @@ dir	/home/pang/.local/state/screenrec-menu	录屏脚本的运行时状态（pid/
 
 # --- 2026-11-28 云同步 ---
 pattern	/home/pang/.config/cloud-sync/*.filter.md5	说明：rclone bisync 的基线校验和，由 cloud-sync.sh 运行时维护，不入仓
+# --- 2026-11-28 Zed 配置 ---
+dir	/home/pang/.config/zed/.git	说明：Zed 配置的独立 git 仓库元数据，配置内容本身已纳入 payload
+file	/home/pang/.config/zed/.gitignore	说明：上面那个配置仓的忽略规则，仓库元数据不进 payload
