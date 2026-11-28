@@ -329,8 +329,25 @@ if ! run_i 0 >/dev/null 2>&1; then bad "the baseline-restore run exited non-zero
   || bad "a plain re-run did not restore the repo baseline"
 [[ ! -s "$istate/kept-user-edits.tsv" ]] || bad "the kept list survived a baseline restore run"
 
+# ---------- J. 登录背景 ACL 重放：07 覆盖 inode 后必须补回 ACL，失败只告警（P1-02） ----------
+J="$sandbox/j"; jrepo="$J/repo"; jroot="$J/root"; jhome="$jroot/home/pang"; jstub="$J/stub-bin"; jstate="$J/state"
+mkdir -p "$jhome" "$jstate" "$jroot/etc/nwg-hello"; make_repo "$jrepo"; make_stubs "$jstub" "$jroot" "$jrepo"
+awk -F'\t' '$1=="payload/home/.bash_profile"' "$ROOT_DIR/manifests/files.tsv" > "$jrepo/manifests/files.tsv"
+printf 'PNG\n' > "$jroot/etc/nwg-hello/background.png"
+run_j() { env HOME="$jhome" PATH="$jstub:$PATH" AN_RUN=1 AN_MACHINE=physical AN_ROOT_DIR="$jrepo" \
+          AN_TARGET_ROOT="$jroot" AN_TARGET_ALLOW=/ AN_STATE_DIR="$jstate" \
+          AN_ACL_TARGET="$jroot/etc/nwg-hello/background.png" bash "$jrepo/steps/07-config.sh"; }
+if ! out_j="$(run_j 2>&1)"; then bad "the ACL-replay run exited non-zero"; fi
+grep -q 'ACL re-applied: u:.*:rw on background.png' <<<"$out_j" \
+  || bad "the login-background ACL was not re-applied after the deploy"
+grep -q "setfacl -m u:$(id -un):rw" "$jstub/calls.log" || bad "setfacl was not actually invoked"
+# 失败路径：11 步还会再补一次，所以这里只许告警、不许让整步失败。
+printf '#!/bin/sh\nexit 1\n' > "$jstub/setfacl"; chmod +x "$jstub/setfacl"
+if ! out_j2="$(run_j 2>&1)"; then bad "a failed ACL re-apply aborted stage 07 (it must only warn)"; fi
+grep -q 'failed to re-apply the ACL' <<<"$out_j2" || bad "the ACL failure warning is missing"
+
 if (( fail > 0 )); then
   echo "test-07-deploy-sandbox: FAIL"
   exit 1
 fi
-echo "ok: ${total_rows}-row sandbox deploy (modes+md5+seed+idempotent), machine-local /etc kept on a completed-stage re-run, directory targets rejected without touching them, failure path exits non-zero, unsafe targets rejected, --keep-user-edits keeps edited files and records them"
+echo "ok: ${total_rows}-row sandbox deploy (modes+md5+seed+idempotent), machine-local /etc kept on a completed-stage re-run, directory targets rejected without touching them, failure path exits non-zero, unsafe targets rejected, --keep-user-edits keeps edited files and records them, login-background ACL is re-applied (failure only warns)"

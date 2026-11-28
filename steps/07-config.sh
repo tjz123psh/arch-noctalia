@@ -386,14 +386,16 @@ else
 fi
 
 # f) 登录背景的 ACL：11 步会加一次，但 install 覆盖会重建 inode、把 ACL 丢掉（改过壁纸后重跑 07 就会触发）。
-#    这里再补一次，保证 rice-login-bg 下一次仍写得进去；沙箱演练跳过（不碰真实 /etc）。
-if [[ -z "${AN_TARGET_ROOT:-}" && -e /etc/nwg-hello/background.png ]] && have setfacl; then
-  if getfacl -p /etc/nwg-hello/background.png 2>/dev/null | grep -q "^user:${me}:rw-"; then
-    info "ACL already present: u:${me}:rw on background.png"
-  elif as_root setfacl -m "u:${me}:rw" /etc/nwg-hello/background.png; then
-    ok "ACL re-applied: u:${me}:rw on background.png"
+#    这里再补一次，保证 rice-login-bg 下一次仍写得进去。
+#    沙箱演练默认跳过（不碰真实 /etc）；要覆盖这条路径就把 AN_ACL_TARGET 指到沙箱里的文件。
+acl_target="${AN_ACL_TARGET:-/etc/nwg-hello/background.png}"
+if [[ -n "${AN_ACL_TARGET:-}" || -z "${AN_TARGET_ROOT:-}" ]] && [[ -e "$acl_target" ]] && have setfacl; then
+  if getfacl -p "$acl_target" 2>/dev/null | grep -q "^user:${me}:rw-"; then
+    info "ACL already present: u:${me}:rw on $(basename "$acl_target")"
+  elif as_root setfacl -m "u:${me}:rw" "$acl_target"; then
+    ok "ACL re-applied: u:${me}:rw on $(basename "$acl_target")"
   else
-    warn "failed to re-apply the ACL on /etc/nwg-hello/background.png - rice-login-bg will not be able to rewrite it"
+    warn "failed to re-apply the ACL on ${acl_target} - rice-login-bg will not be able to rewrite it"
   fi
 fi
 
