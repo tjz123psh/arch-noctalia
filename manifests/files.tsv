@@ -57,7 +57,7 @@ payload/home/.config/niri/conf.d/overview.kdl	/home/pang/.config/niri/conf.d/ove
 payload/home/.config/niri/conf.d/recent-windows.kdl	/home/pang/.config/niri/conf.d/recent-windows.kdl	644	679c92bd0799770ebcca35d1139167a6
 payload/home/.config/niri/conf.d/startup.kdl	/home/pang/.config/niri/conf.d/startup.kdl	644	cbfa3680cad08778ef3b19340180a37a
 payload/home/.config/niri/conf.d/touchpad-state.kdl	/home/pang/.config/niri/conf.d/touchpad-state.kdl	644	4cf106ec433527fb51ce8be635893a9f
-payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	a0a18e2c3143025905725251e2bfb2c5
+payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	393b4eac9928ec19419a2ec45ecda03c
 payload/home/.config/niri/config.kdl	/home/pang/.config/niri/config.kdl	600	c25567cc6b41352a33ec9e9eed9f80a9
 payload/home/.config/niri/scripts/niri-force-kill-window	/home/pang/.config/niri/scripts/niri-force-kill-window	755	1f4fe11f8ae05ed3ecf172f698fd2e46
 payload/home/.config/niri/scripts/niri-quit	/home/pang/.config/niri/scripts/niri-quit	755	b07b12985da06d5c9ff62487b6a3bcf0
@@ -342,7 +342,7 @@ payload/home/noctalia-plugins/magnifier/tools/cursor-track/README.md	/home/pang/
 # ——— 2026-10-20 插件源码整体纳入：~/noctalia-plugins 的开发改为在本仓 payload/home/noctalia-plugins/ 进行，
 #     07 步按清单部署回本机（宿主以 path 源 pang-dev 直接读该目录）；.git/.backups/build 不入仓。
 payload/home/noctalia-plugins/README.md	/home/pang/noctalia-plugins/README.md	600	0c46818d98230bcadaa48c2b83d60749
-payload/home/noctalia-plugins/tide-sidebar/README.md	/home/pang/noctalia-plugins/tide-sidebar/README.md	644	60d6a3b4748788c18feb72d7865223d6
+payload/home/noctalia-plugins/tide-sidebar/README.md	/home/pang/noctalia-plugins/tide-sidebar/README.md	644	257c2ec10d88fc5f3ad7f964d7a2e35c
 payload/home/noctalia-plugins/tide-sidebar/design/reference-flat-proof.png	/home/pang/noctalia-plugins/tide-sidebar/design/reference-flat-proof.png	644	403928d8fe15915eef374dbfcac4e31e
 payload/home/noctalia-plugins/tide-sidebar/docs/performance-observation.json	/home/pang/noctalia-plugins/tide-sidebar/docs/performance-observation.json	600	f6401053fb693d52739b33fc3cbddeb8
 payload/home/noctalia-plugins/tide-sidebar/docs/project-review.md	/home/pang/noctalia-plugins/tide-sidebar/docs/project-review.md	600	fc6e7e6e016fd27f87322278e98a2cd8
@@ -359,7 +359,7 @@ payload/home/noctalia-plugins/tide-sidebar/native/palette.js	/home/pang/noctalia
 payload/home/noctalia-plugins/tide-sidebar/native/style.css	/home/pang/noctalia-plugins/tide-sidebar/native/style.css	600	549a046f0e01cd364acd07650cfd25f6
 payload/home/noctalia-plugins/tide-sidebar/native/transport.mjs	/home/pang/noctalia-plugins/tide-sidebar/native/transport.mjs	600	ec47ceb3bc238adac1f81c82bd94d406
 payload/home/noctalia-plugins/tide-sidebar/native/ui.js	/home/pang/noctalia-plugins/tide-sidebar/native/ui.js	600	bd55df937b018f650f41eb1c9a68f17c
-payload/home/noctalia-plugins/tide-sidebar/native/views/home.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/home.js	600	5faad3a3718b527275d98e396caabaaa
+payload/home/noctalia-plugins/tide-sidebar/native/views/home.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/home.js	600	d2176d686d441952880402c203960f5c
 payload/home/noctalia-plugins/tide-sidebar/native/views/notes.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/notes.js	600	aaddbedb9f0c597c5b04a4ecb20667ae
 payload/home/noctalia-plugins/tide-sidebar/native/views/system.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/system.js	600	3e1281b5d8a275056d3df64ee4cac340
 payload/home/noctalia-plugins/tide-sidebar/native/views/tools.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/tools.js	600	2a467cf38b06bb2ffc5375d2fa031978
@@ -371,7 +371,7 @@ payload/home/noctalia-plugins/tide-sidebar/previews/notes.png	/home/pang/noctali
 payload/home/noctalia-plugins/tide-sidebar/previews/plugin-settings.png	/home/pang/noctalia-plugins/tide-sidebar/previews/plugin-settings.png	644	e4905e4b58106b22e80992133fed7296
 payload/home/noctalia-plugins/tide-sidebar/previews/tools.png	/home/pang/noctalia-plugins/tide-sidebar/previews/tools.png	644	b8e36b810933e2b0970d54578eed07d7
 payload/home/noctalia-plugins/tide-sidebar/previews/windows.png	/home/pang/noctalia-plugins/tide-sidebar/previews/windows.png	644	f7317d2c64b0b0e0ff2c27ebef8f8899
-payload/home/noctalia-plugins/tide-sidebar/plugin.toml	/home/pang/noctalia-plugins/tide-sidebar/plugin.toml	644	5f1c76b2e0f81f8791438987d2bf9bd0
+payload/home/noctalia-plugins/tide-sidebar/plugin.toml	/home/pang/noctalia-plugins/tide-sidebar/plugin.toml	644	281d479120b6c1577ce368cf3728295e
 payload/home/noctalia-plugins/tide-sidebar/service.luau	/home/pang/noctalia-plugins/tide-sidebar/service.luau	644	a0609deaf6703670a1a8a97151f80860
 payload/home/noctalia-plugins/tide-sidebar/shortcut.luau	/home/pang/noctalia-plugins/tide-sidebar/shortcut.luau	644	257f05261f34c793aed050ae7bc83f0d
 payload/home/noctalia-plugins/tide-sidebar/tests/frontend_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/frontend_spec.lua	600	65bd77bebea12a0e48072db411082d4b
@@ -391,8 +391,8 @@ payload/home/noctalia-plugins/tide-sidebar/tests/service_spec.lua	/home/pang/noc
 payload/home/noctalia-plugins/tide-sidebar/tests/stopwatch_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/stopwatch_spec.lua	600	3efb44822326e0e7621e114f1a7f8198
 payload/home/noctalia-plugins/tide-sidebar/tests/system_spec.py	/home/pang/noctalia-plugins/tide-sidebar/tests/system_spec.py	600	e444f4872b1adf437aeca47386f6cff5
 payload/home/noctalia-plugins/tide-sidebar/tests/tools_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/tools_spec.lua	600	9c3409f8b6ce057edb2873ba32afa3bb
-payload/home/noctalia-plugins/tide-sidebar/translations/en.json	/home/pang/noctalia-plugins/tide-sidebar/translations/en.json	600	20b01a3afc709ec545fbed45bd0f29e1
-payload/home/noctalia-plugins/tide-sidebar/translations/zh-Hans.json	/home/pang/noctalia-plugins/tide-sidebar/translations/zh-Hans.json	600	a05b8c290964925abebb7e60dfcfca5b
+payload/home/noctalia-plugins/tide-sidebar/translations/en.json	/home/pang/noctalia-plugins/tide-sidebar/translations/en.json	600	b7917e122897d1fd3a4ed924a779d2c5
+payload/home/noctalia-plugins/tide-sidebar/translations/zh-Hans.json	/home/pang/noctalia-plugins/tide-sidebar/translations/zh-Hans.json	600	7abeb61468833a0f58852f38432ab615
 payload/home/noctalia-plugins/tide-sidebar/widget.luau	/home/pang/noctalia-plugins/tide-sidebar/widget.luau	644	a98ce3e098f73b2dd332084a7b227e07
 # ——— 2026-10-11 Wi-Fi 热点：Noctalia 5.2.1 没有热点 UI，自带 rice-hotspot 兜底（AP 模式 + shared，依赖 dnsmasq）———
 payload/home/scripts/desktop/rice-hotspot	/home/pang/scripts/desktop/rice-hotspot	755	ae2237c3a782cca92f7fcb1efb0ff725
@@ -437,10 +437,3 @@ payload/home/scripts/share/README.md	/home/pang/scripts/share/README.md	644	ce10
 payload/home/scripts/share/prompts/aur-review.legacy.md	/home/pang/scripts/share/prompts/aur-review.legacy.md	644	08f5ddbecb38a02cf2ac626f88730feb
 payload/home/scripts/share/prompts/aur-review.md	/home/pang/scripts/share/prompts/aur-review.md	644	e4e88b58cb9e0a867822b09028e65d8e
 payload/home/scripts/share/prompts/leftover-scan.md	/home/pang/scripts/share/prompts/leftover-scan.md	644	db8f693765e36f8983b975e7402deb69
-# ——— 2026-11-28 Zed（zedg）配置纳入：settings/keymap/主题/自检脚本；.git 与 .gitignore 属配置仓元数据，不入仓
-payload/home/.config/zed/settings.json	/home/pang/.config/zed/settings.json	600	b72c5cf6db50a1d27b773a3e494c31aa
-payload/home/.config/zed/keymap.json	/home/pang/.config/zed/keymap.json	644	83d1bd28bff2b42a40e0f69c4b6a3033
-payload/home/.config/zed/README.md	/home/pang/.config/zed/README.md	644	cec24190251fe55966ebfb7be8bd70b6
-payload/home/.config/zed/check.sh	/home/pang/.config/zed/check.sh	755	3a95a87ea7bf947a880709e94623afbe
-payload/home/.config/zed/hooks/pre-commit	/home/pang/.config/zed/hooks/pre-commit	755	4d03c6d69a4bacce20d002957d418f25
-payload/home/.config/zed/themes/frosted-noctalia.json	/home/pang/.config/zed/themes/frosted-noctalia.json	644	42af889866b42482ab86f110b05e616f

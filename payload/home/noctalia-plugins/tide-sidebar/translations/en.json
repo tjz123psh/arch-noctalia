@@ -57,7 +57,7 @@
     },
     "editor_command": {
       "label": "Editor command",
-      "description": "Command used by the workspace card to open a project or the config file (e.g. code, codium, zed). Leave empty to auto-detect code / codium / zed / zedg / kitty -e nvim."
+      "description": "Command used by the workspace card to open a project or the config file (e.g. code, codium, zed). Leave empty to auto-detect code / codium / zed / kitty -e nvim."
     }
   }
 }

@@ -57,7 +57,7 @@
     },
     "editor_command": {
       "label": "编辑器命令",
-      "description": "工作台卡片打开工程或配置文件时用的命令（如 code、codium、zed/zedg）。留空则自动探测 code / codium / zed / zedg / kitty -e nvim。"
+      "description": "工作台卡片打开工程或配置文件时用的命令（如 code、codium、zed）。留空则自动探测 code / codium / zed / kitty -e nvim。"
     }
   }
 }

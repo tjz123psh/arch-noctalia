@@ -269,7 +269,7 @@ function editorChoice(config) {
         if (GLib.find_program_in_path(bin)) return {command: configured, label: bin};
         return {command: '', label: bin, missing: true};
     }
-    for (const [bin, label] of [['code', 'Code'], ['codium', 'VSCodium'], ['zed', 'Zed'], ['zedg', 'Zed']]) {
+    for (const [bin, label] of [['code', 'Code'], ['codium', 'VSCodium'], ['zed', 'Zed']]) {
         if (present(bin)) return {command: bin, label};
     }
     if (present('kitty') && present('nvim')) {

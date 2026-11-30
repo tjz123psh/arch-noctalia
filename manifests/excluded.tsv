@@ -246,6 +246,3 @@ dir	/home/pang/.local/state/arch-noctalia	安装器自身状态目录（steps.do
 # --- 2026-10-27 录屏脚本 ---
 dir	/home/pang/.local/state/screenrec-menu	录屏脚本的运行时状态（pid/配置/日志），脚本自建，不入仓
 
-# --- 2026-11-28 Zed 配置 ---
-dir	/home/pang/.config/zed/.git	说明：Zed 配置的独立 git 仓库元数据，配置内容本身已纳入 payload
-file	/home/pang/.config/zed/.gitignore	说明：上面那个配置仓的忽略规则，仓库元数据不进 payload
