@@ -6,7 +6,7 @@ binds {
     // ===== 系统工具 =====
 
     // Ctrl+Alt+Delete: 打开任务管理器（btop）
-    Ctrl+Alt+Delete hotkey-overlay-title="任务管理器" { spawn "kitty" "--class" "btop" "-e" "btop"; }
+    Ctrl+Alt+Delete hotkey-overlay-title="任务管理器" { spawn "alacritty" "--class" "btop" "-e" "btop"; }
 
     // --- 应用启动器 ---
     // Ctrl+M: 打开 fuzzel 应用启动器（美化版，两会话通用）
@@ -142,12 +142,12 @@ binds {
     Alt+BracketRight hotkey-overlay-title="当前窗口向右并排 / 或向右弹出" { consume-or-expel-window-right; }
 
     // --- 终端 ---
-    // Alt+Enter: 打开终端（kitty，原为 Super+Enter）
-    Alt+Return hotkey-overlay-title="打开终端" { spawn "kitty" "-e" "fish"; }
+    // Alt+Enter: 打开终端（alacritty；kitty 仅作备用终端）
+    Alt+Return hotkey-overlay-title="打开终端" { spawn "alacritty" "-e" "fish"; }
     // Alt+B: 从剪贴板读 B 站链接并在 mpv 浮动窗口播放
     Alt+B hotkey-overlay-title="B站播放" { spawn-sh "/home/pang/bin/b23"; }
-    // Alt+Slash: 临时浮动终端（独立实例，不干扰当前工作区布局）
-    Alt+Slash hotkey-overlay-title="浮动终端" { spawn "kitty" "--single-instance" "--class" "quickterminal"; }
+    // Alt+Slash: 临时浮动终端（alacritty，class=quickterminal 由窗口规则接手）
+    Alt+Slash hotkey-overlay-title="浮动终端" { spawn "alacritty" "--class" "quickterminal"; }
 
     // --- 居中/展开列 ---
     // Super+C: 居中当前列
@@ -276,7 +276,7 @@ binds {
     Mod+D repeat=false hotkey-overlay-title="打开/关闭窗口概览" { toggle-overview; }
     // Super+Esc: 切换快捷键抑制模式（临时禁用 niri 快捷键，方便在虚拟机/游戏中使用）
     Mod+Escape allow-inhibiting=false hotkey-overlay-title="切换快捷键抑制模式" { toggle-keyboard-shortcuts-inhibit; }
-    // Super+Shift+/: 快捷键速查（kitty + fzf：可搜索、分组着色；原版浮层已弃用）
+    // Super+Shift+/: 快捷键速查（alacritty + fzf：可搜索、分组着色；原版浮层已弃用）
     Mod+Shift+Slash hotkey-overlay-title="快捷键速查" { spawn-sh "exec ~/.local/bin/niri-keys"; }
     // Super+Tab: 打开/关闭窗口概览（同 Super+D）
     Mod+Tab repeat=false hotkey-overlay-title="打开/关闭窗口概览" { toggle-overview; }
@@ -289,7 +289,7 @@ binds {
     // Ctrl+Shift+R  重命名工作区（niri 有 set-workspace-name，待 fuzzel 提示脚本）
     // Mod+Shift+W   创建窗口规则（DMS 图形编辑器；niri 侧手写规则）
     // Super+Shift+C: 打开维护终端菜单
-    Mod+Shift+C hotkey-overlay-title="维护菜单" { spawn-sh "kitty --class=term-menu --override initial_window_width=1600 --override initial_window_height=1000 -e $HOME/scripts/maintenance/term-menu"; }
+    Mod+Shift+C hotkey-overlay-title="维护菜单" { spawn-sh "alacritty --class=term-menu -e $HOME/scripts/maintenance/term-menu"; }
     // Alt+A: 放大镜
     Alt+A hotkey-overlay-title="放大镜" { spawn-sh "noctalia msg panel-toggle pang/magnifier:panel"; }
     Alt+F6 hotkey-overlay-title="录屏菜单（fuzzel）" { spawn-sh "$HOME/scripts/media/screenrec-menu"; }

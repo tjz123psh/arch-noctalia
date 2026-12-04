@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# niri 快捷键速查（美化版）：解析 binds.kdl 与 recent-windows.kdl，kitty + fzf 交互搜索。
+# niri 快捷键速查（美化版）：解析 binds.kdl 与 recent-windows.kdl，alacritty + fzf 交互搜索。
 # 由 Super+Shift+/ 呼出。
 
 set -euo pipefail
@@ -14,7 +14,7 @@ Options:
 
 默认行为:
   桌面快捷键：Super+Shift+/。
-  如果不在 kitty 中运行，会自动打开一个 kitty 窗口，再用 fzf 搜索快捷键。
+  如果不在终端中运行，会自动打开一个 Alacritty 窗口，再用 fzf 搜索快捷键。
 EOF
 }
 
@@ -36,13 +36,9 @@ if [[ ! -f "$FILE" ]]; then
   exit 1
 fi
 
-if [[ "$PRINT_ONLY" == false && -z "${KITTY_WINDOW_ID:-}" ]]; then
-  if command -v kitty >/dev/null 2>&1; then
-    exec kitty --class=niri-keys --title "niri 快捷键速查" \
-      --override initial_window_width=800 --override initial_window_height=600 \
-      --override remember_window_size=no \
-      --override tab_bar_style=hidden \
-      "$0" "$@"
+if [[ "$PRINT_ONLY" == false && -z "${NIRI_KEYS_TERMINAL:-}" ]]; then
+  if command -v alacritty >/dev/null 2>&1; then
+    exec env NIRI_KEYS_TERMINAL=1 alacritty --class=niri-keys --title "niri 快捷键速查" -e "$0" "$@"
   fi
 fi
 

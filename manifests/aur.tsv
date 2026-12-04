@@ -19,3 +19,4 @@ wechat-bin	aur	explicit	官方包重打包（替换 wechat-universal-bwrap）
 wps-office-cn	aur	explicit	
 wps-office-mime-cn	aur	explicit	
 wps-office-mui-zh-cn	aur	explicit	
+alacritty-smooth-cursor-git	aur	explicit	默认终端：Alacritty 平滑光标分支（provides/conflicts alacritty，装前确认未装官方 alacritty）

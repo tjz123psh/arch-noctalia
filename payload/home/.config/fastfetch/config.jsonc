@@ -5,7 +5,7 @@
   // logo：取自 ~/Pictures/wallpapers/圣剑.png 的竖版长条（原图裁 x=900..1546、全高 1080，
   // 缩到 414x684 并加圆角），以 23x19 字符格显示在左侧。想回内置 ASCII 版就把 logo 段换成下面注释里的。
   "logo": {
-    "type": "kitty",
+    "type": "sixel",
     "source": "~/.config/fastfetch/arch-logo.png",
     "width": 23,
     "height": 18,

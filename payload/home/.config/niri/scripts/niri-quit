@@ -6,7 +6,7 @@
 #   · 菜单：fzf，双线红框（危险语义）+ 冷色标题；选项自带语义色（绿=取消，红=退出）
 #   · 预览：右侧说明卡（--preview 子命令渲染，含会话时长与窗口数）
 #   · 页脚：会话状态（已运行时长 · 窗口数 · 当前时间）
-#   · 兜底：无终端时自动用 kitty 打开（--class=niri-quit，配合窗口浮动规则 820x500）
+#   · 兜底：无终端时自动用 alacritty 打开（--class=niri-quit，配合窗口浮动规则 820x500）
 #
 # 用法:
 #   niri-quit              打开退出确认菜单（Super+Shift+E）
@@ -248,18 +248,16 @@ case "${1:-}" in
     ;;
 esac
 
-# 快捷键从 niri 直接 spawn 时没有终端；沿用 niri-keys 模式自动打开 kitty。
-if [[ "${NIRI_QUIT_KITTY:-0}" != "1" ]]; then
-  if ! command -v kitty >/dev/null 2>&1; then
-    notify-send "Niri 退出" "未找到 kitty，无法打开退出菜单。" 2>/dev/null || true
+# 快捷键从 niri 直接 spawn 时没有终端；沿用 niri-keys 模式自动打开 alacritty。
+if [[ "${NIRI_QUIT_TERMINAL:-0}" != "1" ]]; then
+  if ! command -v alacritty >/dev/null 2>&1; then
+    notify-send "Niri 退出" "未找到 alacritty，无法打开退出菜单。" 2>/dev/null || true
     exit 127
   fi
-  exec env NIRI_QUIT_KITTY=1 kitty \
+  exec env NIRI_QUIT_TERMINAL=1 alacritty \
     --class=niri-quit \
     --title="退出 Niri 会话" \
-    --override initial_window_width=820 \
-    --override initial_window_height=500 \
-    "$SELF"
+    -e "$SELF"
 fi
 
 # 同一时间只保留一个退出菜单，避免重复按快捷键打开多个确认窗口。

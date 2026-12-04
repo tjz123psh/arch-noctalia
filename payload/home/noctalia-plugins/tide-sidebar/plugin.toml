@@ -1,6 +1,6 @@
 id = "pang/tide-sidebar"
 name = "侧边栏工作台"
-version = "2.4.1"
+version = "2.4.2"
 plugin_api = 56
 author = "pang"
 license = "MIT"

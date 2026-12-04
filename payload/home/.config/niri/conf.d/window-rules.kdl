@@ -50,13 +50,15 @@ window-rule {
     default-window-height { fixed 680; }
 }
 
-// 快捷键速查浮层（Super+/ 呼出；kitty + fzf）
+// 快捷键速查浮层（Super+/ 呼出；alacritty + fzf）
 window-rule {
     match app-id="niri-keys"
     open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
 }
 
-// 退出确认菜单（Super+Shift+E 呼出；kitty + fzf）
+// 退出确认菜单（Super+Shift+E 呼出；alacritty + fzf）
 window-rule {
     match app-id="niri-quit"
     open-floating true
@@ -66,7 +68,7 @@ window-rule {
     draw-border-with-background false
 }
 
-// 维护菜单（Super+Shift+C 呼出；kitty + term-menu）
+// 维护菜单（Super+Shift+C 呼出；alacritty + term-menu）
 window-rule {
     match app-id="term-menu"
     open-floating true

@@ -395,7 +395,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "starship" ]
+    builtin_ids = [ "gtk3", "gtk4", "kcolorscheme", "kitty", "alacritty", "qt", "starship" ]
     community_ids = [ "fuzzel", "fcitx5", "fastfetch", "papirus-icons", "yazi" ]
     enable_community_templates = true
 

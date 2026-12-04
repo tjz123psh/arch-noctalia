@@ -12,7 +12,7 @@ payload/home/.config/btop/btop.conf	/home/pang/.config/btop/btop.conf	644	a6a98a
 payload/home/.config/btop/themes/noctalia.theme	/home/pang/.config/btop/themes/noctalia.theme	644	84c837becc82f7c04be755478fa89ef2
 payload/home/.config/environment.d/10-desktop.conf	/home/pang/.config/environment.d/10-desktop.conf	644	de80ab11ba03ebb877451060254bca23
 payload/home/.config/fastfetch/arch-logo.png	/home/pang/.config/fastfetch/arch-logo.png	644	4ab360c90d3397b9431166b2b7ea441f
-payload/home/.config/fastfetch/config.jsonc	/home/pang/.config/fastfetch/config.jsonc	644	9ad2cbb498c67f66d8218f8b30264a68
+payload/home/.config/fastfetch/config.jsonc	/home/pang/.config/fastfetch/config.jsonc	644	c70e53d85479e0c496c67655971c324a
 payload/home/.config/fastfetch/logo.png	/home/pang/.config/fastfetch/logo.png	644	a4176ae1a403ab05d82eadd1333a9273
 payload/home/.config/fastfetch/themes/noctalia.jsonc	/home/pang/.config/fastfetch/themes/noctalia.jsonc	644	6ad9c1d26d258b4cef7cca47e3a07de5
 payload/home/.config/fcitx5/conf/chttrans.conf	/home/pang/.config/fcitx5/conf/chttrans.conf	600	ffda3fa22413dd8cc96019742a47783d
@@ -44,7 +44,7 @@ payload/home/.config/mpv/bdanmaku.LICENSE.txt	/home/pang/.config/mpv/bdanmaku.LI
 payload/home/.config/mpv/scripts/bdanmaku.lua	/home/pang/.config/mpv/scripts/bdanmaku.lua	644	05e63e2413e877725e41b3b57582e6f1
 payload/home/.config/mpv/使用说明.md	/home/pang/.config/mpv/使用说明.md	644	605bbd156b1fb3512902d62c550059cd
 payload/home/.config/niri/conf.d/animations.kdl	/home/pang/.config/niri/conf.d/animations.kdl	644	a2bb9cd9ee2e0d137f0a160e7e769347
-payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	cfb327897220fa2322421a7b38f7a8b2
+payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	ba7d8eca6169f1805348e32c6bf97ca8
 payload/home/.config/niri/conf.d/cursor.kdl	/home/pang/.config/niri/conf.d/cursor.kdl	644	da3d31125409f685f2dd5ffcb3c87cb4
 payload/home/.config/niri/conf.d/environment.kdl	/home/pang/.config/niri/conf.d/environment.kdl	644	a911b178abca4a884dc44461659a0548
 payload/home/.config/niri/conf.d/general.kdl	/home/pang/.config/niri/conf.d/general.kdl	644	4e00543e1ddac2d25b58333982010608
@@ -57,10 +57,10 @@ payload/home/.config/niri/conf.d/overview.kdl	/home/pang/.config/niri/conf.d/ove
 payload/home/.config/niri/conf.d/recent-windows.kdl	/home/pang/.config/niri/conf.d/recent-windows.kdl	644	679c92bd0799770ebcca35d1139167a6
 payload/home/.config/niri/conf.d/startup.kdl	/home/pang/.config/niri/conf.d/startup.kdl	644	cbfa3680cad08778ef3b19340180a37a
 payload/home/.config/niri/conf.d/touchpad-state.kdl	/home/pang/.config/niri/conf.d/touchpad-state.kdl	644	4cf106ec433527fb51ce8be635893a9f
-payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	393b4eac9928ec19419a2ec45ecda03c
+payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	371511f21ae096c55fba1e3f16b1f43a
 payload/home/.config/niri/config.kdl	/home/pang/.config/niri/config.kdl	600	c25567cc6b41352a33ec9e9eed9f80a9
 payload/home/.config/niri/scripts/niri-force-kill-window	/home/pang/.config/niri/scripts/niri-force-kill-window	755	1f4fe11f8ae05ed3ecf172f698fd2e46
-payload/home/.config/niri/scripts/niri-quit	/home/pang/.config/niri/scripts/niri-quit	755	b07b12985da06d5c9ff62487b6a3bcf0
+payload/home/.config/niri/scripts/niri-quit	/home/pang/.config/niri/scripts/niri-quit	755	859732d322adbebfca28c1de1b23670d
 payload/home/.config/niri/scripts/niri-touchpad-toggle	/home/pang/.config/niri/scripts/niri-touchpad-toggle	755	675269243c9bf08cc11a4f7f9c7e00fe
 payload/home/.config/niri/scripts/niri-vmtest-gen	/home/pang/.config/niri/scripts/niri-vmtest-gen	755	148f58e9a01052ed6a97adf1ea499880
 payload/home/.config/niri/scripts/niri-vmtest-enter	/home/pang/.config/niri/scripts/niri-vmtest-enter	755	ebdc3801f5072a9fb93ee1dfc6b80206
@@ -77,7 +77,7 @@ payload/home/.config/systemd/user/rice-dnd.timer	/home/pang/.config/systemd/user
 payload/home/.config/user-dirs.dirs	/home/pang/.config/user-dirs.dirs	600	45c96841bc79b35d0d7b60cc328e11b2
 payload/home/.config/user-dirs.locale	/home/pang/.config/user-dirs.locale	644	0d61f8370cad1d412f80b84d143e1257
 payload/home/.config/zellij/config.kdl	/home/pang/.config/zellij/config.kdl	644	e0adb008a1d8922977ab9fc55dc4ebb7
-payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	b6b59e6f16be0bcdd9e4fce96d8ee815
+payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	4fcdde49b60fdc7abc179dd872566030
 payload/home/.local/share/applications/qq.desktop	/home/pang/.local/share/applications/qq.desktop	644	a93b140354cb6f3ee0c6f3f86a2d9090
 payload/home/.local/share/applications/linuxqq-wayland-fix.desktop	/home/pang/.local/share/applications/linuxqq-wayland-fix.desktop	644	73afa243ba8c4f34e8426bbd1a8ae73d
 payload/home/Pictures/wallpapers/初雪.png	/home/pang/Pictures/wallpapers/初雪.png	600	6ce51e6481a10fba6ee5bcad1cf3b1fd
@@ -202,9 +202,9 @@ payload/system/usr/share/fonts/resource-han-rounded/ResourceHanRoundedCN-Medium.
 payload/system/usr/share/fonts/resource-han-rounded/ResourceHanRoundedCN-Regular.ttf	/usr/share/fonts/resource-han-rounded/ResourceHanRoundedCN-Regular.ttf	644	29f6b531a9ca7ad5df1f05137d545ce0
 payload/system/var/lib/avatars/pang/.face	/var/lib/avatars/pang/.face	644	fd95e09a15d3d0d03d4fe85a8c2335a6
 # ——— 2026-10-05 审计补齐：旧样本（VM）中已有、此前未入仓的文件 ———
-payload/home/.local/bin/niri-keys	/home/pang/.local/bin/niri-keys	755	f81a38b1238aa1353afe3206f81fcdc0
-payload/home/.local/share/applications/yazi.desktop	/home/pang/.local/share/applications/yazi.desktop	644	053453ff95416c77c33e3c79e2daeb9c
-payload/home/.local/share/nautilus-python/extensions/rice-menu.py	/home/pang/.local/share/nautilus-python/extensions/rice-menu.py	644	77dd6c5ea8dee5366de35b161beee98a
+payload/home/.local/bin/niri-keys	/home/pang/.local/bin/niri-keys	755	a481cd87f10c754758e4b16c4332109f
+payload/home/.local/share/applications/yazi.desktop	/home/pang/.local/share/applications/yazi.desktop	644	9ee5945f93523757629f73c8ef61ad70
+payload/home/.local/share/nautilus-python/extensions/rice-menu.py	/home/pang/.local/share/nautilus-python/extensions/rice-menu.py	644	562791316bdf70d2968970689fd5407e
 payload/home/Templates/C 源文件.c	/home/pang/Templates/C 源文件.c	644	86a0fc89a67f71ee9ed8b417735426fd
 payload/home/Templates/CSS 样式表.css	/home/pang/Templates/CSS 样式表.css	644	d41d8cd98f00b204e9800998ecf8427e
 payload/home/Templates/Dockerfile	/home/pang/Templates/Dockerfile	644	d41d8cd98f00b204e9800998ecf8427e
@@ -359,7 +359,7 @@ payload/home/noctalia-plugins/tide-sidebar/native/palette.js	/home/pang/noctalia
 payload/home/noctalia-plugins/tide-sidebar/native/style.css	/home/pang/noctalia-plugins/tide-sidebar/native/style.css	600	549a046f0e01cd364acd07650cfd25f6
 payload/home/noctalia-plugins/tide-sidebar/native/transport.mjs	/home/pang/noctalia-plugins/tide-sidebar/native/transport.mjs	600	ec47ceb3bc238adac1f81c82bd94d406
 payload/home/noctalia-plugins/tide-sidebar/native/ui.js	/home/pang/noctalia-plugins/tide-sidebar/native/ui.js	600	bd55df937b018f650f41eb1c9a68f17c
-payload/home/noctalia-plugins/tide-sidebar/native/views/home.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/home.js	600	d2176d686d441952880402c203960f5c
+payload/home/noctalia-plugins/tide-sidebar/native/views/home.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/home.js	600	a67b1a108304f46b8a6399421a861cab
 payload/home/noctalia-plugins/tide-sidebar/native/views/notes.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/notes.js	600	aaddbedb9f0c597c5b04a4ecb20667ae
 payload/home/noctalia-plugins/tide-sidebar/native/views/system.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/system.js	600	3e1281b5d8a275056d3df64ee4cac340
 payload/home/noctalia-plugins/tide-sidebar/native/views/tools.js	/home/pang/noctalia-plugins/tide-sidebar/native/views/tools.js	600	2a467cf38b06bb2ffc5375d2fa031978
@@ -371,7 +371,7 @@ payload/home/noctalia-plugins/tide-sidebar/previews/notes.png	/home/pang/noctali
 payload/home/noctalia-plugins/tide-sidebar/previews/plugin-settings.png	/home/pang/noctalia-plugins/tide-sidebar/previews/plugin-settings.png	644	e4905e4b58106b22e80992133fed7296
 payload/home/noctalia-plugins/tide-sidebar/previews/tools.png	/home/pang/noctalia-plugins/tide-sidebar/previews/tools.png	644	b8e36b810933e2b0970d54578eed07d7
 payload/home/noctalia-plugins/tide-sidebar/previews/windows.png	/home/pang/noctalia-plugins/tide-sidebar/previews/windows.png	644	f7317d2c64b0b0e0ff2c27ebef8f8899
-payload/home/noctalia-plugins/tide-sidebar/plugin.toml	/home/pang/noctalia-plugins/tide-sidebar/plugin.toml	644	281d479120b6c1577ce368cf3728295e
+payload/home/noctalia-plugins/tide-sidebar/plugin.toml	/home/pang/noctalia-plugins/tide-sidebar/plugin.toml	644	a39f69a0b228e31661679c70c1bc9f27
 payload/home/noctalia-plugins/tide-sidebar/service.luau	/home/pang/noctalia-plugins/tide-sidebar/service.luau	644	a0609deaf6703670a1a8a97151f80860
 payload/home/noctalia-plugins/tide-sidebar/shortcut.luau	/home/pang/noctalia-plugins/tide-sidebar/shortcut.luau	644	257f05261f34c793aed050ae7bc83f0d
 payload/home/noctalia-plugins/tide-sidebar/tests/frontend_spec.lua	/home/pang/noctalia-plugins/tide-sidebar/tests/frontend_spec.lua	600	65bd77bebea12a0e48072db411082d4b
@@ -437,3 +437,5 @@ payload/home/scripts/share/README.md	/home/pang/scripts/share/README.md	644	ce10
 payload/home/scripts/share/prompts/aur-review.legacy.md	/home/pang/scripts/share/prompts/aur-review.legacy.md	644	08f5ddbecb38a02cf2ac626f88730feb
 payload/home/scripts/share/prompts/aur-review.md	/home/pang/scripts/share/prompts/aur-review.md	644	e4e88b58cb9e0a867822b09028e65d8e
 payload/home/scripts/share/prompts/leftover-scan.md	/home/pang/scripts/share/prompts/leftover-scan.md	644	db8f693765e36f8983b975e7402deb69
+# ——— 2026-12-04 Alacritty（平滑光标分支）默认终端配置（seed：存在即保留）
+payload/home/.config/alacritty/alacritty.toml	/home/pang/.config/alacritty/alacritty.toml	600	f30cf182cfa572df08ea39d4b296c62d

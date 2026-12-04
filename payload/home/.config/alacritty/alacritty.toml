@@ -1,0 +1,49 @@
+# Alacritty（平滑光标分支）— 由 arch-noctalia 可选组件生成
+[general]
+import = ["~/.config/alacritty/themes/noctalia.toml"]
+
+[window]
+padding = { x = 16, y = 16 }
+dynamic_padding = true
+opacity = 0.78
+decorations = "None"
+
+[font]
+normal = { family = "Maple Mono NF CN" }
+size = 11.5
+builtin_box_drawing = true
+
+[scrolling]
+history = 30000
+# 鼠标滚轮每格滚动 3 行（默认 3，按体感可调 2–5）
+multiplier = 3
+
+[terminal]
+shell = { program = "/usr/bin/fish" }
+# 允许 OSC52 复制/粘贴（SSH/容器里也能用系统剪贴板）
+osc52 = "CopyPaste"
+
+[cursor]
+smooth_motion = true
+smooth_motion_factor = 0.55
+smooth_motion_spring = 0.8
+smooth_motion_max_stretch_x = 3.0
+smooth_motion_max_stretch_y = 3.0
+smooth_motion_antijitter_ms = 20
+
+[cursor.style]
+shape = "Beam"
+
+[mouse]
+hide_when_typing = true
+
+
+[selection]
+# 选中即复制（对齐 kitty 的 copy_on_select）
+save_to_clipboard = true
+
+[seltools]
+# 这个分支自带：选中 JSON 文本后可浏览/复制键值
+enabled = true
+parse_json = true
+hint_width = 40

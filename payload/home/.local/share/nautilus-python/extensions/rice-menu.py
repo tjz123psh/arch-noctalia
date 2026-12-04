@@ -9,7 +9,7 @@ from gi.repository import Nautilus, GObject
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff",
              ".avif", ".jxl", ".svg", ".ico", ".heic"}
 NOCTALIA = "/usr/bin/noctalia"
-KITTY = "/usr/bin/kitty"
+TERMINAL = "/usr/bin/alacritty"
 WLCOPY = "/usr/bin/wl-copy"
 NOMACS = "/usr/bin/nomacs"
 NVIM = "/usr/bin/nvim"
@@ -70,11 +70,11 @@ class RiceMenu(GObject.GObject, Nautilus.MenuProvider):
 
     # ---------------- 回调 ----------------
     def cb_terminal(self, menu, target_dir):
-        spawn([KITTY, "--directory", target_dir or "/"])
+        spawn([TERMINAL, "--working-directory", target_dir or "/"])
 
     def cb_nvim(self, menu, paths):
         if paths:
-            spawn([KITTY, "--directory", parent_of(paths[0]), NVIM] + paths)
+            spawn([TERMINAL, "--working-directory", parent_of(paths[0]), "-e", NVIM] + paths)
 
     def cb_nomacs(self, menu, paths):
         if paths:
@@ -99,9 +99,9 @@ class RiceMenu(GObject.GObject, Nautilus.MenuProvider):
         all_images = all(is_image(p) for p in paths)
 
         items = [
-            self._item("term", "在终端中打开", "用 kitty 打开所在目录",
+            self._item("term", "在终端中打开", "用 alacritty 打开所在目录",
                        "utilities-terminal", self.cb_terminal, term_dir),
-            self._item("nvim", "用 Neovim 编辑", "kitty + nvim",
+            self._item("nvim", "用 Neovim 编辑", "alacritty + nvim",
                        "accessories-text-editor", self.cb_nvim, paths),
         ]
         if all_images:
@@ -125,7 +125,7 @@ class RiceMenu(GObject.GObject, Nautilus.MenuProvider):
         if not path:
             return []
         return [
-            self._item("b_term", "在终端中打开", "用 kitty 打开当前文件夹",
+            self._item("b_term", "在终端中打开", "用 alacritty 打开当前文件夹",
                        "utilities-terminal", self.cb_terminal, path),
             self._item("b_copy", "复制文件夹路径", "复制到剪贴板",
                        "edit-copy", self.cb_copy_path, [path]),
