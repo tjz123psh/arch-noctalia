@@ -8,7 +8,7 @@ payload/home/.config/Kingsoft/default.ini	/home/pang/.config/Kingsoft/default.in
 payload/home/.config/Kingsoft/proxy.conf	/home/pang/.config/Kingsoft/proxy.conf	644	9d56e8669806b7dea684a1492b1872d5
 payload/home/.config/Kingsoft/qing.conf	/home/pang/.config/Kingsoft/qing.conf	644	ff2b7ea1982a4a2b9c7071516fca1a70
 payload/home/.config/Kingsoft/roamingdevice.conf	/home/pang/.config/Kingsoft/roamingdevice.conf	644	7cd4fe62b3fe4d98f1068f7aebb36f92
-payload/home/.config/btop/btop.conf	/home/pang/.config/btop/btop.conf	644	a6a98a47cbc4c27905de9545985b4739
+payload/home/.config/btop/btop.conf	/home/pang/.config/btop/btop.conf	644	3a75a246282735b1a30de99150988e79
 payload/home/.config/btop/themes/noctalia.theme	/home/pang/.config/btop/themes/noctalia.theme	644	84c837becc82f7c04be755478fa89ef2
 payload/home/.config/environment.d/10-desktop.conf	/home/pang/.config/environment.d/10-desktop.conf	644	de80ab11ba03ebb877451060254bca23
 payload/home/.config/fastfetch/arch-logo.png	/home/pang/.config/fastfetch/arch-logo.png	644	4ab360c90d3397b9431166b2b7ea441f
