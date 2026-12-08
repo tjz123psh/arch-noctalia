@@ -23,7 +23,7 @@ check() { # $1=locale 值
 }
 
 check C
-if locale -a 2>/dev/null | grep -qi '^zh_CN'; then
+if grep -qi '^zh_CN' < <(locale -a 2>/dev/null); then
   check zh_CN.UTF-8
 else
   echo "[skip] zh_CN locale not available — only C checked"

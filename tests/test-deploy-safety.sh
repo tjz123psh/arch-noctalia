@@ -76,7 +76,7 @@ printf '%s\n' "$out1"
 
 # 1) seed 保留
 grep -q 'USER EDIT' "$home/.cache/an-note.md" || { echo "[FAIL] seed note was overwritten"; exit 1; }
-printf '%s\n' "$out1" | grep -q 'kept (seed' || { echo "[FAIL] kept message missing"; exit 1; }
+grep -q 'kept (seed' <<<"$out1" || { echo "[FAIL] kept message missing"; exit 1; }
 # 2) 普通文件覆盖 + 旧内容备份
 [[ "$(cat "$home/.cache/an-conf.txt")" == "conf repo content" ]] || { echo "[FAIL] conf not restored to repo content"; exit 1; }
 bk="$(find "$home/.local/state/arch-noctalia/overwritten" -name an-conf.txt 2>/dev/null | head -1)"
@@ -102,7 +102,7 @@ fi
 
 # 5b) 比清单更严的权限（用户自己 chmod 600）：保留，且不产生备份（文件没被动过）。
 [[ "$(stat -c '%a' "$home/.cache/an-strict.txt")" == "600" ]] || { echo "[FAIL] a stricter user mode was loosened to the manifest mode"; exit 1; }
-if find "$home/.local/state/arch-noctalia/overwritten" -name an-strict.txt | grep -q .; then
+if [[ -n "$(find "$home/.local/state/arch-noctalia/overwritten" -name an-strict.txt)" ]]; then
   echo "[FAIL] a stricter-mode file was treated as a change (and backed up)"
   exit 1
 fi
@@ -126,7 +126,7 @@ if ! out2="$(run07 2>&1)"; then
   echo "[FAIL] second run exited non-zero"
   exit 1
 fi
-printf '%s\n' "$out2" | grep -q 'files: 6 checked, 0 deployed, 4 unchanged, 2 kept (seed/runtime), 0 failed' || {
+grep -q 'files: 6 checked, 0 deployed, 4 unchanged, 2 kept (seed/runtime), 0 failed' <<<"$out2" || {
   echo "[FAIL] second run is not idempotent:"
   printf '%s\n' "$out2" | grep 'files:'
   exit 1

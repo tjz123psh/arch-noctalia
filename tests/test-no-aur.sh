@@ -42,7 +42,7 @@ if ! out1="$(run --no-aur)"; then
   exit 1
 fi
 printf '%s\n' "$out1"
-printf '%s\n' "$out1" | grep -q -- '-  05 aur (skipped: --no-aur' || { echo "[FAIL] 05 skip line missing"; exit 1; }
+grep -q -- '-  05 aur (skipped: --no-aur' <<<"$out1" || { echo "[FAIL] 05 skip line missing"; exit 1; }
 if grep -qx '05' "$DONE"; then
   echo "[FAIL] stage 05 was wrongly marked done"
   exit 1
@@ -50,9 +50,9 @@ fi
 for id in 01 02 03 04 06 07 08 09 10 11 12; do
   grep -qx "$id" "$DONE" || { echo "[FAIL] stage ${id} not marked done"; exit 1; }
 done
-printf '%s\n' "$out1" | grep -q 'all stages complete except AUR' || { echo "[FAIL] 'except AUR' footer missing"; exit 1; }
-printf '%s\n' "$out1" | grep -q 'finish the AUR packages with: .*install.sh' || { echo "[FAIL] deferred-finish hint missing"; exit 1; }
-if printf '%s\n' "$out1" | grep -q 'STUB 05-aur.sh'; then
+grep -q 'all stages complete except AUR' <<<"$out1" || { echo "[FAIL] 'except AUR' footer missing"; exit 1; }
+grep -q 'finish the AUR packages with: .*install.sh' <<<"$out1" || { echo "[FAIL] deferred-finish hint missing"; exit 1; }
+if grep -q 'STUB 05-aur.sh' <<<"$out1"; then
   echo "[FAIL] stage 05 ran despite --no-aur"
   exit 1
 fi
@@ -63,9 +63,9 @@ if ! out2b="$(run --redo 07)"; then
   echo "[FAIL] --redo 07 (before 05) exited non-zero"
   exit 1
 fi
-printf '%s\n' "$out2b" | grep -q -- '-  01 sources (skipped: --redo 07)' || { echo "[FAIL] skip label should say '--redo 07'"; exit 1; }
-printf '%s\n' "$out2b" | grep -q 'all stages complete except AUR (not installed yet)' || { echo "[FAIL] footer must report AUR as outstanding"; exit 1; }
-if printf '%s\n' "$out2b" | grep -q 'all stages complete\.$'; then
+grep -q -- '-  01 sources (skipped: --redo 07)' <<<"$out2b" || { echo "[FAIL] skip label should say '--redo 07'"; exit 1; }
+grep -q 'all stages complete except AUR (not installed yet)' <<<"$out2b" || { echo "[FAIL] footer must report AUR as outstanding"; exit 1; }
+if grep -q 'all stages complete\.$' <<<"$out2b"; then
   echo "[FAIL] footer must not claim everything complete while 05 is pending"
   exit 1
 fi
@@ -77,19 +77,19 @@ if ! out2="$(run)"; then
   exit 1
 fi
 printf '%s\n' "$out2"
-printf '%s\n' "$out2" | grep -q 'STUB 05-aur.sh' || { echo "[FAIL] stage 05 did not run on the second pass"; exit 1; }
-printf '%s\n' "$out2" | grep -q -- '-  01 sources (already done)' || { echo "[FAIL] resume line for stage 01 missing"; exit 1; }
-if printf '%s\n' "$out2" | grep -q 'STUB 01-sources.sh'; then
+grep -q 'STUB 05-aur.sh' <<<"$out2" || { echo "[FAIL] stage 05 did not run on the second pass"; exit 1; }
+grep -q -- '-  01 sources (already done)' <<<"$out2" || { echo "[FAIL] resume line for stage 01 missing"; exit 1; }
+if grep -q 'STUB 01-sources.sh' <<<"$out2"; then
   echo "[FAIL] stage 01 re-ran on the second pass"
   exit 1
 fi
 grep -qx '05' "$DONE" || { echo "[FAIL] stage 05 not marked done after the second pass"; exit 1; }
-printf '%s\n' "$out2" | grep -q 'all stages complete\.' || { echo "[FAIL] final 'all stages complete.' missing"; exit 1; }
-if printf '%s\n' "$out2" | grep -q 'except AUR'; then
+grep -q 'all stages complete\.' <<<"$out2" || { echo "[FAIL] final 'all stages complete.' missing"; exit 1; }
+if grep -q 'except AUR' <<<"$out2"; then
   echo "[FAIL] second pass still reports 'except AUR'"
   exit 1
 fi
-if printf '%s\n' "$out2" | grep -q 'skipped: --no-aur'; then
+if grep -q 'skipped: --no-aur' <<<"$out2"; then
   echo "[FAIL] second pass still carries the --no-aur annotation"
   exit 1
 fi
@@ -101,21 +101,21 @@ if ! out3="$(run --redo 07)"; then
   exit 1
 fi
 printf '%s\n' "$out3"
-printf '%s\n' "$out3" | grep -q 'redo: clearing done-records for stages >= 07' || { echo "[FAIL] redo clearing notice missing"; exit 1; }
+grep -q 'redo: clearing done-records for stages >= 07' <<<"$out3" || { echo "[FAIL] redo clearing notice missing"; exit 1; }
 for id in 07-config 08-scripts 09-noctalia 10-services 11-greeter 12-verify; do
-  printf '%s\n' "$out3" | grep -q "STUB ${id}.sh" || { echo "[FAIL] ${id} did not re-run under --redo 07"; exit 1; }
+  grep -q "STUB ${id}.sh" <<<"$out3" || { echo "[FAIL] ${id} did not re-run under --redo 07"; exit 1; }
 done
-if printf '%s\n' "$out3" | grep -q 'STUB 06-desktop.sh'; then
+if grep -q 'STUB 06-desktop.sh' <<<"$out3"; then
   echo "[FAIL] stage 06 must not re-run under --redo 07"
   exit 1
 fi
-if printf '%s\n' "$out3" | grep -q 'STUB 05-aur.sh'; then
+if grep -q 'STUB 05-aur.sh' <<<"$out3"; then
   echo "[FAIL] stage 05 must not re-run under --redo 07"
   exit 1
 fi
 [ "$(wc -l < "$DONE")" = "12" ] || { echo "[FAIL] done-file line count != 12 after --redo"; exit 1; }
-printf '%s\n' "$out3" | grep -q 'all stages complete\.$' || { echo "[FAIL] footer after --redo (05 done) should be plain 'all stages complete.'"; exit 1; }
-if printf '%s\n' "$out3" | grep -q 'except AUR'; then
+grep -q 'all stages complete\.$' <<<"$out3" || { echo "[FAIL] footer after --redo (05 done) should be plain 'all stages complete.'"; exit 1; }
+if grep -q 'except AUR' <<<"$out3"; then
   echo "[FAIL] footer after --redo (05 done) must not mention AUR"
   exit 1
 fi
@@ -128,8 +128,8 @@ out5="$(run --redo 99 2>&1)"
 rc5=$?
 set -e
 [ "$rc4" -ne 0 ] || { echo "[FAIL] --from + --redo should die"; exit 1; }
-printf '%s\n' "$out4" | grep -q 'not both' || { echo "[FAIL] missing 'not both' error"; exit 1; }
+grep -q 'not both' <<<"$out4" || { echo "[FAIL] missing 'not both' error"; exit 1; }
 [ "$rc5" -ne 0 ] || { echo "[FAIL] --redo 99 should die (no such stage)"; exit 1; }
-printf '%s\n' "$out5" | grep -q 'no such stage' || { echo "[FAIL] missing 'no such stage' error"; exit 1; }
+grep -q 'no such stage' <<<"$out5" || { echo "[FAIL] missing 'no such stage' error"; exit 1; }
 
 echo "ok: --no-aur skips+defers stage 05; a later plain run finishes exactly that stage; --redo re-runs forced stages"

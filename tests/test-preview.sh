@@ -48,7 +48,7 @@ fi
 
 # 默认模式：`./install.sh` 不带参数就是安装（预览要显式 --preview）。
 grep -q '^MODE="run"' "$ROOT/install.sh" || { echo "default mode must be run (./install.sh installs)"; exit 1; }
-bash "$ROOT/install.sh" --help | grep -q 'install (resumable)' || { echo "--help must advertise install as the default"; exit 1; }
+grep -q 'install (resumable)' < <(bash "$ROOT/install.sh" --help) || { echo "--help must advertise install as the default"; exit 1; }
 
 # --no-aur 预览：05 行必须带标注；默认预览不得出现标注。
 if ! bash "$ROOT/install.sh" --preview --no-aur > "$out3" 2>&1; then
@@ -97,7 +97,7 @@ if ! bash "$ROOT/install.sh" --preview > "$out6" 2>&1; then
   exit 1
 fi
 grep -qE '^  \[01\] sources .*\[already done\]$' "$out6" || { echo "[01] not marked 'already done' in preview"; exit 1; }
-grep -E '^  \[07\] config ' "$out6" | grep -q 'already done' && { echo "[07] must not be marked done (no record)"; exit 1; }
+grep -q 'already done' < <(grep -E '^  \[07\] config ' "$out6") && { echo "[07] must not be marked done (no record)"; exit 1; }
 after_md5="$(md5sum "$done_dir/steps.done" | awk '{print $1}')"
 [[ "$before_md5" == "$after_md5" ]] || { echo "preview modified steps.done"; exit 1; }
 
@@ -108,7 +108,7 @@ if ! bash "$ROOT/install.sh" --preview --redo 06 > "$out7" 2>&1; then
   exit 1
 fi
 grep -qE '^  \[01\] sources .*\[skipped: --redo 06\]$' "$out7" || { echo "--redo preview asked to clear 06 but did not mark 01 as skipped"; exit 1; }
-grep -E '^  \[06\] desktop ' "$out7" | grep -q 'already done' && { echo "[06] must not be 'already done' under --redo 06 (its record gets cleared)"; exit 1; }
+grep -q 'already done' < <(grep -E '^  \[06\] desktop ' "$out7") && { echo "[06] must not be 'already done' under --redo 06 (its record gets cleared)"; exit 1; }
 
 # vm 上的驱动跳过必须在计划里看得见（04 仍会执行，只是不装驱动包）。
 if ! bash "$ROOT/install.sh" --preview --machine vm > "$out8" 2>&1; then

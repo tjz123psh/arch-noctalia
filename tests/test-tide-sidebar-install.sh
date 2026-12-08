@@ -26,7 +26,7 @@ bad() { echo "[FAIL] $*"; fail=1; }
 LAYER_RULES="$ROOT_DIR/payload/home/.config/niri/conf.d/layer-rules.kdl"
 if ! grep -q 'noctalia-tide-sidebar' "$LAYER_RULES" 2>/dev/null; then
   bad "layer-rules.kdl 缺少 noctalia-tide-sidebar 规则（玻璃会退回不透明）"
-elif ! awk '/match namespace="\^noctalia-tide-sidebar\$"/,/^}/' "$LAYER_RULES" | grep -q 'blur true'; then
+elif ! grep -q 'blur true' < <(awk '/match namespace="\^noctalia-tide-sidebar\$"/,/^}/' "$LAYER_RULES"); then
   bad "noctalia-tide-sidebar 规则没有 blur true"
 fi
 grep -q '^inter-font' "$PACKAGES" || bad "packages.tsv 缺少 inter-font（排印会回落到 Adwaita Sans）"

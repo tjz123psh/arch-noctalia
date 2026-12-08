@@ -306,7 +306,7 @@ fi
 # ACL 抽查：登录背景由 rice-login-bg 以普通用户身份改写，靠 11 步加、07 重跑的 u:<user>:rw。
 # 丢了 ACL 不会让任何文件缺失，但换壁纸会静默失败——这种"看不见的坏"正是自检该管的。
 if [[ -e /etc/nwg-hello/background.png ]] && have getfacl; then
-  if getfacl -p /etc/nwg-hello/background.png 2>/dev/null | grep -q "^user:${me}:rw-"; then
+  if grep -q "^user:${me}:rw-" < <(getfacl -p /etc/nwg-hello/background.png 2>/dev/null); then
     info "acl: background.png carries u:${me}:rw"
   else
     misc_bad=$((misc_bad + 1))
