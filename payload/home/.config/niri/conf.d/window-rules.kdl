@@ -26,7 +26,7 @@ window-rule {
     }
 }
 
-// 浮动终端（Alt+/ 呼出；与主机 quickterminal 规则一致）
+// 浮动终端（Super+/ 呼出；与主机 quickterminal 规则一致）
 window-rule {
     match app-id="quickterminal"
     open-floating true

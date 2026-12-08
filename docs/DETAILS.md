@@ -15,7 +15,7 @@
 - 快照策略：**root 与 home 走同一条逻辑**——只有维护脚本成套打快照（`quicksave`，以及 `sysup` 升级前的 `quicksave-sysup`；两个配置同一批次）＋ snapper 自身的每周 timeline。`/etc/snap-pac.ini` 随 07 部署，把 `[root] snapshot` 显式设为 `False`，关掉 snap-pac 的「每次 pacman 事务自动快照」（它的默认只对 root 生效，会让 root 比 home 多出一堆零碎快照）。注意：维护脚本的深度清理（`clean all`）只保留 `before*` 节点与最近一套成套批次，timeline 快照也会被它删掉。
 - Wi-Fi 热点：Noctalia 没有热点 UI，用 `~/bin/rice-hotspot` 兜底（命令行开关、改名/改密码/换频段）。装了 Docker 的机器上 Docker 的 `FORWARD` 策略是 drop、会挡掉热点客户端（连上没网），脚本会通过 root 助手 `/usr/local/bin/rice-hotspot-net` 往 `DOCKER-USER` 链放行——助手与 `/etc/sudoers.d/rice-hotspot`（只放行这一个脚本）随 07 部署，部署前用 `visudo -cf` 预检。另有一个 `rice-hotspot-net-sync.service`（10 步启用、挂在 `docker.service` 上）：Docker 每次启动都会清掉 `DOCKER-USER`，该单元会自动把放行补回来（热点没在跑时什么都不做）。
   5GHz 热点还要管制域：包 `wireless-regdb`（提供 `/lib/firmware/regulatory.db`）＋ `/etc/modprobe.d/cfg80211-regdom.conf`（`ieee80211_regdom=CN`，随 07 部署）。缺了它内核停在 world 域，5GHz 信道禁止主动发射，AP 模式只能回落 2.4GHz 或随机失败；改过之后要重载无线模块栈（或重启）才生效。
-- 终端与编辑器：默认终端是 **Alacritty（平滑光标分支）**，`aur.tsv` 里以 `alacritty-smooth-cursor-git` 安装（provides/conflicts 官方 alacritty，机器上已装官方包时需先手动替换）；配置在 `~/.config/alacritty/alacritty.toml`（seed 名单，存在即保留），主题由 Noctalia 的 alacritty 模板生成。kitty 保留安装、纯备用（`Alt+Enter`/`Alt+/`/yazi/btop/维护菜单等全部已切到 alacritty）。kitty 配色仍由 Noctalia 模板生成（`themes/noctalia.conf`，列 `runtime-regenerated.tsv`），字体 Maple Mono NF CN，透明/毛玻璃交给 niri；`conf.d/environment.kdl` 给**整个会话**设 `EDITOR`/`VISUAL`/`SUDO_EDITOR`/`SYSTEMD_EDITOR=nvim`（这台机器只装 nvim、没有 vi/vim/nano，不设的话 `git commit` 不带 `-m`、`systemctl edit`、`sudoedit` 这类命令会失败）。热点改由侧边栏插件 `pang/tide-sidebar` 提供 UI，`~/bin/rice-hotspot` 命令保留、fish 的 `completions/rice-hotspot.fish` 补全已于 2026-10-17 删除；代理环境变量片段 `conf.d/proxy.fish` 已纳入安装器（只在 7890 有监听时才设代理，否则静默跳过）。
+- 终端与编辑器：默认终端是 **Alacritty（平滑光标分支）**，`aur.tsv` 里以 `alacritty-smooth-cursor-git` 安装（provides/conflicts 官方 alacritty，机器上已装官方包时需先手动替换）；配置在 `~/.config/alacritty/alacritty.toml`（seed 名单，存在即保留），主题由 Noctalia 的 alacritty 模板生成。kitty 保留安装、纯备用（`Super+Enter`/`Super+/`/yazi/btop/维护菜单等全部已切到 alacritty）。kitty 配色仍由 Noctalia 模板生成（`themes/noctalia.conf`，列 `runtime-regenerated.tsv`），字体 Maple Mono NF CN，透明/毛玻璃交给 niri；`conf.d/environment.kdl` 给**整个会话**设 `EDITOR`/`VISUAL`/`SUDO_EDITOR`/`SYSTEMD_EDITOR=nvim`（这台机器只装 nvim、没有 vi/vim/nano，不设的话 `git commit` 不带 `-m`、`systemctl edit`、`sudoedit` 这类命令会失败）。热点改由侧边栏插件 `pang/tide-sidebar` 提供 UI，`~/bin/rice-hotspot` 命令保留、fish 的 `completions/rice-hotspot.fish` 补全已于 2026-10-17 删除；代理环境变量片段 `conf.d/proxy.fish` 已纳入安装器（只在 7890 有监听时才设代理，否则静默跳过）。
 - 终端效率工具 `~/scripts/maintenance/terminal-tools`（bat / zoxide / git-delta）是**两半边**：Fish 半边（zoxide 初始化、增强 `cat`）写在 `config.fish` 的 `# >>> maintenance terminal-tools >>>` 管理块里，随 07 部署就生效；Git 半边（`core.pager=delta`、`interactive.diffFilter`、`delta.navigate`、`delta.side-by-side`、`merge.conflictstyle=zdiff3`、`diff.colorMoved` 这 6 个全局键）**只有 `--enable` 才会写进 `~/.gitconfig`**，安装器不部署那个文件。所以 07 结尾会在部署完成后判定一次：6 个键已全部到位就跳过，否则调 `terminal-tools --enable` 补齐（失败即 die、不静默放过——12 步本来就把「管理块在、6 个键一个没设」判失败，只 warn 会变成「12 红、`--redo 12` 又修不了」的死局）。漏了这一步的话，重装后 `terminal-tools --status` 会报 6 条「尚未由本工具配置」、`git diff`/`log -p` 也不走 delta，而 12 步与部署复核全绿——2026-10-26 重装后就是这样静默半天初始化的，12 步现在也会在「Fish 半边在、6 个键一个都没设」时报错。回退仍走 `terminal-tools --disable`（它会恢复首次启用前记录的旧值，状态在 `~/.local/state/maintenance/terminal-tools-git-before.tsv`；重跑 07 不会覆盖这份记录）。键表在 `07-config.sh` 的 `tt_keys`/`tt_values` 与工具本体的 `GIT_KEYS`/`GIT_VALUES` 各有一份，`tests/test-manifest-schema.sh` 锁死两处必须一字不差。
   工具原先有个坑：`rewrite_fish_config` 删管理块时不删块前那行空行、heredoc 又补一行，于是**每跑一次 `--enable` 就多积一行空行**，写出的 `config.fish` 逐渐偏离 `files.tsv` 的 md5（12 步必红）。已改成「空行先暂存、只在其后仍有内容时才吐出」，现在 `--enable` 对仓库里的 `config.fish` 是**不动点**（`tests/test-07-deploy-sandbox.sh` 锁住）。
 - Noctalia 的 shell 字体固定为 `Noto Sans CJK SC`（`[shell] font_family`，随 settings 种子副本部署；提供字体的 `noto-fonts-cjk` 本来就在 `packages.tsv`）：宿主 `ui.input` 的**鼠标拖选**在"中文＋英文/符号混排"时会因字体回退在 run 边界卡住（命中测试按 Pango per-run 度量做视觉行分组；上游未修，属宿主限制），把 shell 字体设成同时覆盖中英文的字体即可绕开（键盘选区不受影响）。**以后换字体要保持"拉丁 + 中文同一字体"**，否则该缺陷复发。
@@ -74,7 +74,7 @@
 
 ## 录屏（screenrec-menu）
 
-`~/scripts/media/screenrec-menu`，niri 里 **Alt+F6** 打开 fuzzel 菜单（旧的一键开关 `Alt+Shift+D` → `rice-record` 保留）。
+`~/scripts/media/screenrec-menu`，niri 里 **Alt+F6** 打开 fuzzel 菜单（旧的一键开关已移除，`rice-record` 命令保留）。
 
 - 引擎：`gpu-screen-recorder`（默认，GPU 编码）→ `wf-recorder` 兜底
 - 目标：全屏 / 区域（`slurp` 框选）/ 窗口（取 niri 焦点窗口几何；niri 某些版本不给坐标时会问是否改框选）
@@ -89,7 +89,7 @@
 重装当天在这台笔记本上做的两处手工调整。都不是安装器该自动做的事，记在这里免得下次重装又踩一遍：
 
 - **`NetworkManager-wait-online.service` 已禁用**：开机时 Wi-Fi 慢于 60 秒，这个单元必然超时失败（桌面机常态），只会在 `systemctl --failed` 里留一条红字。安装器不动它——是否需要 "网络就绪" 取决于机器；本机已手动 `systemctl disable` + `reset-failed`，失败单元归零。换机后要是又看到这条，同样的命令即可。
-- **官方录屏插件 `noctalia/screen_recorder` 已弃用**：Noctalia 5.3.0 的插件接口装不上兼容版本（市场里同类插件都标 "needs plugin API 43"），引用它只会让状态栏多一个点不动的按钮、`rice-doctor` 报 `unrecognized widget type`。`settings.toml` 里的 `screenrec` 栏位、`[widget.screenrec]`、`plugin_settings` 段已删；`gpu-screen-recorder` 保留，`~/bin/rice-record` 和 `Alt+F5` 录屏菜单还在用。
+- **官方录屏插件 `noctalia/screen_recorder` 已弃用**：Noctalia 5.3.0 的插件接口装不上兼容版本（市场里同类插件都标 "needs plugin API 43"），引用它只会让状态栏多一个点不动的按钮、`rice-doctor` 报 `unrecognized widget type`。`settings.toml` 里的 `screenrec` 栏位、`[widget.screenrec]`、`plugin_settings` 段已删；`gpu-screen-recorder` 保留，`~/bin/rice-record` 和 `Alt+F6` 录屏菜单还在用。
 
 ## 结构
 
