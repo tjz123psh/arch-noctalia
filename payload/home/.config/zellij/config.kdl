@@ -272,27 +272,210 @@ keybinds clear-defaults=true {
 // changing these requires a restart to take effect
 plugins {
     about location="zellij:about"
-    compact-bar location="zellij:compact-bar"
+    // Zellij 0.46 把状态栏、标签栏、紧凑栏和链接处理合并进 bars 插件，通过 role 区分。
+    compact-bar location="zellij:bars" {
+        role "compact-bar"
+    }
     configuration location="zellij:configuration"
     filepicker location="zellij:strider" {
         cwd "/"
     }
     plugin-manager location="zellij:plugin-manager"
     session-manager location="zellij:session-manager"
-    status-bar location="zellij:status-bar"
+    status-bar location="zellij:bars" {
+        role "status-bar"
+    }
     strider location="zellij:strider"
-    tab-bar location="zellij:tab-bar"
+    tab-bar location="zellij:bars" {
+        role "tab-bar"
+    }
     welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
 }
 
-// Plugins to load in the background when a new session starts
-// eg. "file:/path/to/my-plugin.wasm"
-// eg. "https://example.com/my-plugin.wasm"
+// 后台加载 bars 插件的链接处理角色，使终端中的 OSC 8 链接可点击。
 load_plugins {
-    zellij:link
+    "zellij:bars" {
+        role "link"
+    }
 }
+
+// Zellij 自带终端窗口（`zellij terminal`）的窗口设置。
+// 这个窗口的背景由 Zellij 自己绘制，opacity 默认 1.0（完全不透明），
+// 所以窗格看起来是一块死黑。调到 0.78 与 Alacritty 的窗口透明度一致，
+// 背后交给 Niri 的全局窗口规则做毛玻璃模糊。
+terminal {
+    opacity 0.78
+    font "Maple Mono NF CN"
+    font_size 11.5
+    // 与 Alacritty 的 16px 内边距、竖线光标保持一致
+    padding 16
+    cursor_style "bar"
+}
+
+// ── 主题：跟随 Noctalia 壁纸色板 ────────────────────────────────
+// Zellij 0.46 自带的 default 主题把窗格背景画成 #0b0b0b（近黑），
+// 即使 Alacritty 开了透明度也会糊成一块黑底。这里把背景设成与终端
+// 主题完全相同的 #1a1111，窗格就能透出 Niri 的毛玻璃效果。
+// 颜色取自 ~/.config/alacritty/themes/noctalia.toml（Noctalia 生成）。
+themes {
+    noctalia {
+        text_unselected {
+            base 240 222 222
+            background 26 17 17
+            emphasis_0 255 179 181
+            emphasis_1 230 192 141
+            emphasis_2 246 180 208
+            emphasis_3 211 190 242
+        }
+        text_selected {
+            base 240 222 222
+            background 39 29 29
+            emphasis_0 255 179 181
+            emphasis_1 230 192 141
+            emphasis_2 246 180 208
+            emphasis_3 211 190 242
+        }
+        ribbon_selected {
+            base 26 17 17
+            background 255 179 181
+            emphasis_0 86 29 34
+            emphasis_1 86 29 34
+            emphasis_2 26 17 17
+            emphasis_3 86 29 34
+        }
+        ribbon_unselected {
+            base 26 17 17
+            background 82 67 67
+            emphasis_0 255 179 181
+            emphasis_1 230 192 141
+            emphasis_2 246 180 208
+            emphasis_3 211 190 242
+        }
+        ribbon_hover {
+            base 26 17 17
+            background 215 193 193
+            emphasis_0 86 29 34
+            emphasis_1 86 29 34
+            emphasis_2 86 29 34
+            emphasis_3 86 29 34
+        }
+        table_title {
+            base 255 179 181
+            background 26 17 17
+            emphasis_0 230 192 141
+            emphasis_1 246 180 208
+            emphasis_2 211 190 242
+            emphasis_3 255 179 181
+        }
+        table_cell_selected {
+            base 240 222 222
+            background 39 29 29
+            emphasis_0 255 179 181
+            emphasis_1 230 192 141
+            emphasis_2 246 180 208
+            emphasis_3 211 190 242
+        }
+        table_cell_unselected {
+            base 240 222 222
+            background 26 17 17
+            emphasis_0 255 179 181
+            emphasis_1 230 192 141
+            emphasis_2 246 180 208
+            emphasis_3 211 190 242
+        }
+        list_selected {
+            base 240 222 222
+            background 39 29 29
+            emphasis_0 255 179 181
+            emphasis_1 230 192 141
+            emphasis_2 246 180 208
+            emphasis_3 211 190 242
+        }
+        list_unselected {
+            base 240 222 222
+            background 26 17 17
+            emphasis_0 255 179 181
+            emphasis_1 230 192 141
+            emphasis_2 246 180 208
+            emphasis_3 211 190 242
+        }
+        frame_unselected {
+            base 82 67 67
+            background 26 17 17
+            emphasis_0 230 192 141
+            emphasis_1 246 180 208
+            emphasis_2 211 190 242
+            emphasis_3 255 179 181
+        }
+        frame_selected {
+            base 255 179 181
+            background 26 17 17
+            emphasis_0 230 192 141
+            emphasis_1 246 180 208
+            emphasis_2 211 190 242
+            emphasis_3 255 179 181
+        }
+        frame_highlight {
+            base 230 192 141
+            background 26 17 17
+            emphasis_0 255 179 181
+            emphasis_1 246 180 208
+            emphasis_2 211 190 242
+            emphasis_3 230 192 141
+        }
+        exit_code_success {
+            base 246 180 208
+            background 26 17 17
+            emphasis_0 240 222 222
+            emphasis_1 26 17 17
+            emphasis_2 255 179 181
+            emphasis_3 230 192 141
+        }
+        exit_code_error {
+            base 255 180 171
+            background 26 17 17
+            emphasis_0 230 192 141
+            emphasis_1 255 179 181
+            emphasis_2 159 140 140
+            emphasis_3 211 190 242
+        }
+        multiplayer_user_colors {
+            player_1 255 179 181
+            player_2 230 192 141
+            player_3 211 190 242
+            player_4 231 190 175
+            player_5 224 190 202
+            player_6 246 180 208
+            player_7 255 180 171
+            player_8 159 140 140
+            player_9 215 193 193
+            player_10 240 222 222
+        }
+        terminal_colors {
+            black 82 67 67
+            red 255 180 171
+            green 246 180 208
+            yellow 231 190 175
+            blue 230 192 141
+            magenta 211 190 242
+            cyan 224 190 202
+            white 215 193 193
+            bright_black 159 140 140
+            bright_red 255 203 197
+            bright_green 255 201 222
+            bright_yellow 248 209 173
+            bright_blue 232 215 141
+            bright_magenta 227 207 255
+            bright_cyan 199 217 245
+            bright_white 240 222 222
+        }
+    }
+}
+
+// 固定使用上面的主题（设置 theme 会关掉自动明暗切换）
+theme "noctalia"
 web_client {
     font "monospace"
 }

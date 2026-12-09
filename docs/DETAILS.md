@@ -58,6 +58,7 @@
 - **没有 CI**：仓库没有 `.github/`，全部验证靠手动跑 —— `tests/run-all.sh`（23 个回归 + 插件套件，多数在 mktemp 沙箱里跑；机器对账在没有 niri 的机器上自动跳过）、`tools/selfcheck.sh`（语法/映射/清单约束/密钥）、`tests/test-machine-reconcile.sh`（本机对账，`AN_RECONCILE_STRICT=1` 可当门禁）。
 - **只在一台物理机 + 一台 VMware 虚拟机上验收**：物理结论来自原机（ASUS TUF A15 + btrfs）；`--machine vm` 分支于 2026-10-26 在 VMware 里完整跑通 12 步、第 12 步自检全绿。仍未在第二台**物理机**上重装过。
 - **VM 上验证不到的东西**：蓝牙、Wi-Fi 热点（虚拟机没有对应硬件）、supergfxd 切卡、内屏 144Hz 固定、NVIDIA 驱动——这些只在物理机上才有意义。
+- **Zellij 窗格为什么是黑底**：日常用的是 `zellij terminal`（0.46 的自带终端窗口），它的背景由 Zellij 自己绘制，`terminal.opacity` 默认 **1.0（完全不透明）**；再叠加 0.46 自带 `default` 主题的近黑背景 `#0b0b0b`，窗格就是一块死黑。现在两处一起改：`terminal { opacity 0.78 }` 让窗口半透明（背后交给 Niri 的全局窗口规则做毛玻璃），自定义 `noctalia` 主题把窗格背景设成与终端一致的 `#1a1111`。这个自带终端的外观参数全都独立于 Alacritty，默认值是 Zellij 内置字体、零内边距、方块光标，需在 `terminal` 段逐项对齐：`font "Maple Mono NF CN"`、`font_size 11.5`、`padding 16`、`cursor_style "bar"`。**换壁纸后若 Noctalia 生成了新配色，这份 Zellij 主题不会自动跟随**，需要手工同步 `terminal_colors` 与 `background`。
 - **yazi 状态栏字段不可配**：26.9.1 的状态栏内容（大小/权限/滚动位置）由版本写死，主题只能改颜色；视频里那套“权限 + 硬链接 + 属主:属组 + 修改时间”得换旧版本才有。
 - **`/boot` 不做快照**：ESP 是 vfat，snapper 无法快照，所以 root/home 的快照不含内核与引导文件。
 - **`assrt.lua` 不入公开仓库**：上游没有许可证文件且要自填 API token（记账见 `excluded.tsv`）；`bdanmaku` 有 MIT 许可证，已连同 `LICENSE` 一起纳管。
