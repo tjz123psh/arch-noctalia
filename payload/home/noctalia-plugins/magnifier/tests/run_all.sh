@@ -14,7 +14,7 @@ cleanup() {
   exit "$status"
 }
 trap cleanup EXIT
-lua "$ROOT/magnifier/tests/magnifier_spec.lua" "$ROOT/magnifier/panel.luau"
-gcc -std=c11 -O2 -Wall -Wextra -Werror "$ROOT/magnifier/tests/tracker_lease_spec.c" -o "$TMP/lease-test"
+lua "$ROOT/magnifier/tests/magnifier_spec.lua" "$ROOT/magnifier/service.luau" "$ROOT/magnifier/panel.luau"
+gcc -std=c11 -O2 -Wall -Wextra -Werror "$ROOT/magnifier/tests/tracker_lease_spec.c" -o "$TMP/lease-test" -lm
 "$TMP/lease-test"
 noctalia plugins lint "$ROOT/magnifier"

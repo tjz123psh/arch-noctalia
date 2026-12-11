@@ -44,13 +44,13 @@ payload/home/.config/mpv/bdanmaku.LICENSE.txt	/home/pang/.config/mpv/bdanmaku.LI
 payload/home/.config/mpv/scripts/bdanmaku.lua	/home/pang/.config/mpv/scripts/bdanmaku.lua	644	05e63e2413e877725e41b3b57582e6f1
 payload/home/.config/mpv/使用说明.md	/home/pang/.config/mpv/使用说明.md	644	605bbd156b1fb3512902d62c550059cd
 payload/home/.config/niri/conf.d/animations.kdl	/home/pang/.config/niri/conf.d/animations.kdl	644	a2bb9cd9ee2e0d137f0a160e7e769347
-payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	73d734a2d3b5afe23d2fb9973a9f7736
+payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	97539cd90e7f358fafec7980c2811256
 payload/home/.config/niri/conf.d/cursor.kdl	/home/pang/.config/niri/conf.d/cursor.kdl	644	da3d31125409f685f2dd5ffcb3c87cb4
 payload/home/.config/niri/conf.d/environment.kdl	/home/pang/.config/niri/conf.d/environment.kdl	644	a911b178abca4a884dc44461659a0548
 payload/home/.config/niri/conf.d/general.kdl	/home/pang/.config/niri/conf.d/general.kdl	644	4e00543e1ddac2d25b58333982010608
 payload/home/.config/niri/conf.d/hotkey-overlay.kdl	/home/pang/.config/niri/conf.d/hotkey-overlay.kdl	644	43c6821bbb9a3d590885638c6ab188ab
 payload/home/.config/niri/conf.d/input.kdl	/home/pang/.config/niri/conf.d/input.kdl	644	945487f07ed9d4b8465e74fe194fd43a
-payload/home/.config/niri/conf.d/layer-rules.kdl	/home/pang/.config/niri/conf.d/layer-rules.kdl	644	494fc13a0831bc2eeb18b582f877e723
+payload/home/.config/niri/conf.d/layer-rules.kdl	/home/pang/.config/niri/conf.d/layer-rules.kdl	644	84d0c96c804c6a8b98c73e0d817f5b8e
 payload/home/.config/niri/conf.d/layout.kdl	/home/pang/.config/niri/conf.d/layout.kdl	644	166e409741a0398bd1277560d57e7f8c
 payload/home/.config/niri/conf.d/outputs.kdl	/home/pang/.config/niri/conf.d/outputs.kdl	644	d0cbfe5a337ee9d60003873a57f9a634
 payload/home/.config/niri/conf.d/overview.kdl	/home/pang/.config/niri/conf.d/overview.kdl	644	3683ca24a0023b1c69a74be0dc24d565
@@ -92,10 +92,10 @@ payload/home/Pictures/wallpapers/落霞.png	/home/pang/Pictures/wallpapers/落�
 payload/home/Pictures/wallpapers/蓝调.png	/home/pang/Pictures/wallpapers/蓝调.png	644	b74d616694cdbe45ee808857a3dbbee7
 payload/home/Pictures/wallpapers/逐风.png	/home/pang/Pictures/wallpapers/逐风.png	644	32ab7be14ce7d4c95c3ffeda2ffafb72
 payload/home/bin/biliass	/home/pang/bin/biliass	755	7b96d566a881caf805748aff3f9572af
-payload/home/noctalia-plugins/magnifier/panel.luau	/home/pang/noctalia-plugins/magnifier/panel.luau	644	0429de26087b3e9d86ed8b8c3ae55703
-payload/home/noctalia-plugins/magnifier/plugin.toml	/home/pang/noctalia-plugins/magnifier/plugin.toml	644	98168e999542d0f1366142655ad41c8b
-payload/home/noctalia-plugins/magnifier/tools/cursor-track/build.sh	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/build.sh	755	3c2ec34fa6873d3ad3557e67c0866149
-payload/home/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	644	976ac9caa82a52499cd9ae210d804744
+payload/home/noctalia-plugins/magnifier/panel.luau	/home/pang/noctalia-plugins/magnifier/panel.luau	644	264be673f4a3e31db1df89f0028d07c8
+payload/home/noctalia-plugins/magnifier/plugin.toml	/home/pang/noctalia-plugins/magnifier/plugin.toml	644	4c156100a07a6ebe8eb29f653f95ae83
+payload/home/noctalia-plugins/magnifier/tools/cursor-track/build.sh	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/build.sh	755	a48e34279cbdefb862cf6f5cede3432e
+payload/home/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	644	f759bf7e2d623abb429c3d36f7d94947
 payload/home/scripts/desktop/fuzzel-askpass	/home/pang/scripts/desktop/fuzzel-askpass	755	f7f9570174741c06b78589b8eade07bc
 payload/home/scripts/desktop/gsudo	/home/pang/scripts/desktop/gsudo	755	7e2ac2fa9516a3335c138319417ea8d7
 payload/home/scripts/desktop/rice-aur	/home/pang/scripts/desktop/rice-aur	755	b23985db28773b90be190f0abcad89eb
@@ -333,12 +333,12 @@ payload/system/etc/systemd/system/snapper-timeline.timer.d/override.conf	/etc/sy
 #     07-config 部署后自动 glib-compile-schemas 生效；用户在程序里改过的值（dconf）优先。 ———
 payload/system/usr/share/glib-2.0/schemas/99-mission-center-look.gschema.override	/usr/share/glib-2.0/schemas/99-mission-center-look.gschema.override	644	023c9b849ff70ce6f5af443f276d1ced
 # ——— 2026-10-10 放大镜 1.1.0（本机试样经验收后纳入）：新增文件 ———
-payload/home/noctalia-plugins/magnifier/README.md	/home/pang/noctalia-plugins/magnifier/README.md	644	a6fea59538716693dfa31e55066b3370
-payload/home/noctalia-plugins/magnifier/tests/magnifier_spec.lua	/home/pang/noctalia-plugins/magnifier/tests/magnifier_spec.lua	644	7bcef571c215f41a49f9233526d1eb0d
-payload/home/noctalia-plugins/magnifier/tests/run_all.sh	/home/pang/noctalia-plugins/magnifier/tests/run_all.sh	755	929bf7100bd7a486e235b3670902f21d
-payload/home/noctalia-plugins/magnifier/tests/tracker_lease_spec.c	/home/pang/noctalia-plugins/magnifier/tests/tracker_lease_spec.c	644	c49ad5059b792f338fb16d3605937831
+payload/home/noctalia-plugins/magnifier/README.md	/home/pang/noctalia-plugins/magnifier/README.md	644	6556ec5fad1f58a6fb94fdce5d1050cc
+payload/home/noctalia-plugins/magnifier/tests/magnifier_spec.lua	/home/pang/noctalia-plugins/magnifier/tests/magnifier_spec.lua	644	674ce52a6b793a58d10c1ab0b2236b29
+payload/home/noctalia-plugins/magnifier/tests/run_all.sh	/home/pang/noctalia-plugins/magnifier/tests/run_all.sh	755	b36d1815e4be78afdecfdfccdbb0e8a3
+payload/home/noctalia-plugins/magnifier/tests/tracker_lease_spec.c	/home/pang/noctalia-plugins/magnifier/tests/tracker_lease_spec.c	644	c12d36d055076513eaff0e4c87919481
 payload/home/noctalia-plugins/magnifier/tools/cursor-track/protocols/wlr-layer-shell-unstable-v1.xml	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/protocols/wlr-layer-shell-unstable-v1.xml	644	ea389ea26a9629cc052b1a4dc750e073
-payload/home/noctalia-plugins/magnifier/tools/cursor-track/README.md	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/README.md	644	6b93fc5b5c5860d2dbac5f58225b4dca
+payload/home/noctalia-plugins/magnifier/tools/cursor-track/README.md	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/README.md	644	8b72ad0a0e155b288185bfc535da6e10
 # ——— 2026-10-20 插件源码整体纳入：~/noctalia-plugins 的开发改为在本仓 payload/home/noctalia-plugins/ 进行，
 #     07 步按清单部署回本机（宿主以 path 源 pang-dev 直接读该目录）；.git/.backups/build 不入仓。
 payload/home/noctalia-plugins/README.md	/home/pang/noctalia-plugins/README.md	600	0c46818d98230bcadaa48c2b83d60749
@@ -439,3 +439,10 @@ payload/home/scripts/share/prompts/aur-review.md	/home/pang/scripts/share/prompt
 payload/home/scripts/share/prompts/leftover-scan.md	/home/pang/scripts/share/prompts/leftover-scan.md	644	db8f693765e36f8983b975e7402deb69
 # ——— 2026-12-04 Alacritty（平滑光标分支）默认终端配置（seed：存在即保留）
 payload/home/.config/alacritty/alacritty.toml	/home/pang/.config/alacritty/alacritty.toml	600	f30cf182cfa572df08ea39d4b296c62d
+payload/home/noctalia-plugins/magnifier/service.luau	/home/pang/noctalia-plugins/magnifier/service.luau	644	1be5b528d1d0aa6489381485075f58bd
+payload/home/noctalia-plugins/magnifier/translations/en.json	/home/pang/noctalia-plugins/magnifier/translations/en.json	644	94dcdfa29f4bcf20c37e7dd8fc4f5bfc
+payload/home/noctalia-plugins/magnifier/translations/zh-Hans.json	/home/pang/noctalia-plugins/magnifier/translations/zh-Hans.json	644	a1a8c02c938e2866731daa7e6ee199e7
+payload/home/noctalia-plugins/magnifier/tools/cursor-track/lens.c	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/lens.c	644	4a9b7d6c3fb0070cbeda6125f361e021
+payload/home/noctalia-plugins/magnifier/tools/cursor-track/lens.h	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/lens.h	644	ea6c6d3c077e9b15585fdf9f168e91ad
+payload/home/noctalia-plugins/magnifier/tools/cursor-track/lens_logic.h	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/lens_logic.h	644	5ff8451daa6073388531818e4f0e10fd
+payload/home/noctalia-plugins/magnifier/tools/cursor-track/protocols/wlr-screencopy-unstable-v1.xml	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/protocols/wlr-screencopy-unstable-v1.xml	644	326ccded21291d4aa1523c0a6105362b

@@ -66,6 +66,19 @@ layer-rule {
     }
 }
 
+// magnifier（原生屏幕放大镜）：悬浮玻璃卡，对齐 20px 圆角与壁纸模糊。
+layer-rule {
+    match namespace="^noctalia-magnifier$"
+    geometry-corner-radius 20
+
+    background-effect {
+        xray true
+        blur true
+        noise 0.015
+        saturation 1.08
+    }
+}
+
 // dock：⚠ 不加任何 background-effect。
 // dock 自动隐藏时表面仍映射，niri 的 blur（xray 开/关都一样）会在隐藏后残留
 // 一块"模糊圆角矩形"鬼影（用户两次反馈）；dock 自身 0.75 不透明度 + 阴影已够用。

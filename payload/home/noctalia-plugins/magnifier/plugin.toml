@@ -1,22 +1,69 @@
 id = "pang/magnifier"
 name = "Magnifier（屏幕放大镜）"
-version = "1.1.1"
+version = "2.0.0"
 plugin_api = 56
 author = "pang"
 license = "MIT"
-description = "屏幕放大镜：面板开在鼠标处、画面跟随鼠标实时移动；± 缩放、方向键平移、定格/跟随，点击或 Esc 退出。"
+description = "零闪屏原生屏幕放大镜：wlr-screencopy 共享内存抓帧、智能对角避让/随手悬浮、滚轮缩放、像素网格与一键取色。"
 icon = "zoom-in"
-tags = ["custom", "utility", "panel"]
-# 运行时依赖：niri（layer-shell 协议 + 合成器）、wayland（追踪器链接 libwayland-client）。
-# 编译期依赖（gcc / wayland-protocols / pkg-config）由安装器 09 步负责，装机必然具备，故不写进这里。
+tags = ["custom", "utility", "service"]
 dependencies = ["niri", "wayland"]
+
+[[setting]]
+key = "position_mode"
+type = "select"
+label_key = "settings.position_mode.label"
+description_key = "settings.position_mode.description"
+default = "dodge"
+options = [
+  { value = "dodge", label_key = "settings.position_mode.dodge" },
+  { value = "follow", label_key = "settings.position_mode.follow" },
+]
+
+[[setting]]
+key = "remember_view"
+type = "bool"
+label_key = "settings.remember_view.label"
+description_key = "settings.remember_view.description"
+default = true
+
+[[setting]]
+key = "default_zoom_pct"
+type = "int"
+label_key = "settings.default_zoom_pct.label"
+description_key = "settings.default_zoom_pct.description"
+default = 200
+min = 100
+max = 800
+
+[[setting]]
+key = "show_pixel_grid"
+type = "bool"
+label_key = "settings.show_pixel_grid.label"
+description_key = "settings.show_pixel_grid.description"
+default = false
+
+[[setting]]
+key = "copy_format"
+type = "select"
+label_key = "settings.copy_format.label"
+description_key = "settings.copy_format.description"
+default = "hex"
+options = [
+  { value = "hex", label_key = "settings.copy_format.hex" },
+  { value = "rgb", label_key = "settings.copy_format.rgb" },
+]
+
+[[service]]
+id = "service"
+entry = "service.luau"
 
 [[panel]]
 id = "panel"
 entry = "panel.luau"
-width = 660
-height = 500
+width = 1
+height = 1
 placement = "floating"
 position = "top_right"
-keyboard_focus = "exclusive"
-capture_keys = ["Escape", "equal", "plus", "minus", "0", "r", "l", "space", "p", "Up", "Down", "Left", "Right", "Shift+equal", "KP_Add", "KP_Subtract"]
+keyboard_focus = "none"
+dismiss_on_outside_click = false

@@ -1,0 +1,30 @@
+{
+  "magnifier": "Magnifier",
+  "copied": "Copied color {color}",
+  "settings": {
+    "position_mode": {
+      "label": "Default Placement",
+      "description": "Smart Dodge keeps the lens on the opposite corner from the cursor; Cursor Follow floats beside the viewport.",
+      "dodge": "Smart Dodge (Opposite Corner)",
+      "follow": "Floating Beside Cursor"
+    },
+    "remember_view": {
+      "label": "Remember Last Zoom & Mode",
+      "description": "Restore your previous zoom level, placement mode, and grid state when reopening."
+    },
+    "default_zoom_pct": {
+      "label": "Initial Zoom (%)",
+      "description": "Used when opening for the first time or when remembering is disabled."
+    },
+    "show_pixel_grid": {
+      "label": "Always Show Pixel Grid",
+      "description": "Force crisp pixel-grid overlay even below 600% zoom (toggle anytime with G)."
+    },
+    "copy_format": {
+      "label": "Color Copy Format",
+      "description": "Format copied to the clipboard when pressing C inside the magnifier.",
+      "hex": "HEX (#RRGGBB)",
+      "rgb": "RGB (rgb(r, g, b))"
+    }
+  }
+}

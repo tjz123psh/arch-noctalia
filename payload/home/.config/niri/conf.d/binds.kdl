@@ -287,8 +287,8 @@ binds {
     // Mod+Shift+W   创建窗口规则（DMS 图形编辑器；niri 侧手写规则）
     // Super+Shift+C: 打开维护终端菜单
     Mod+Shift+C hotkey-overlay-title="维护菜单" { spawn-sh "alacritty --class=term-menu -e $HOME/scripts/maintenance/term-menu"; }
-    // Super+A: 放大镜
-    Mod+A hotkey-overlay-title="放大镜" { spawn-sh "noctalia msg panel-toggle pang/magnifier:panel"; }
+    // Super+A: 放大镜（原生服务切换；panel-toggle 仍保留兼容）
+    Mod+A repeat=false hotkey-overlay-title="放大镜" { spawn "noctalia" "msg" "plugin" "pang/magnifier:service" "all" "toggle"; }
     Alt+F6 hotkey-overlay-title="录屏菜单（fuzzel）" { spawn-sh "$HOME/scripts/media/screenrec-menu"; }
     // Mod+Ctrl+Print  vellum 钉图（vellumctl pin-last，未绑定）
     // Ctrl+XF86AudioLowerVolume / Ctrl+XF86AudioRaiseVolume  媒体音量微调（需 playerctl 小脚本）

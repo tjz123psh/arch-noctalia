@@ -1,0 +1,30 @@
+{
+  "magnifier": "屏幕放大镜",
+  "copied": "已复制颜色 {color}",
+  "settings": {
+    "position_mode": {
+      "label": "默认出现位置",
+      "description": "智能避让会将放大镜平滑移到指针的对侧角落；随手悬浮会贴近视口旁跟随（按 M 可随时切换）。",
+      "dodge": "智能对角避让",
+      "follow": "随手悬浮跟随"
+    },
+    "remember_view": {
+      "label": "记住上次倍率与模式",
+      "description": "再次打开时沿用上次退出前的缩放倍率、位置模式和像素网格状态。"
+    },
+    "default_zoom_pct": {
+      "label": "初始缩放倍率 (%)",
+      "description": "首次打开或关闭“记住上次倍率”时使用的默认放大百分比。"
+    },
+    "show_pixel_grid": {
+      "label": "默认开启像素网格",
+      "description": "低倍率下也强制使用像素锐化并尽量显示网格（面板内按 G 可随时切换）。"
+    },
+    "copy_format": {
+      "label": "取色复制格式",
+      "description": "在放大镜内按 C 键复制中心像素颜色时使用的格式。",
+      "hex": "HEX（#RRGGBB）",
+      "rgb": "RGB（rgb(r, g, b)）"
+    }
+  }
+}

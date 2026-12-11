@@ -23,8 +23,16 @@ SRC_DIR="${PLUGINS_DIR}/magnifier/tools/cursor-track"
 plugin_files=(
   "${PLUGINS_DIR}/magnifier/plugin.toml"
   "${PLUGINS_DIR}/magnifier/panel.luau"
+  "${PLUGINS_DIR}/magnifier/service.luau"
+  "${PLUGINS_DIR}/magnifier/translations/en.json"
+  "${PLUGINS_DIR}/magnifier/translations/zh-Hans.json"
   "${PLUGINS_DIR}/magnifier/tools/cursor-track/build.sh"
   "${PLUGINS_DIR}/magnifier/tools/cursor-track/cursor-track.c"
+  "${PLUGINS_DIR}/magnifier/tools/cursor-track/lens.c"
+  "${PLUGINS_DIR}/magnifier/tools/cursor-track/lens.h"
+  "${PLUGINS_DIR}/magnifier/tools/cursor-track/lens_logic.h"
+  "${PLUGINS_DIR}/magnifier/tools/cursor-track/protocols/wlr-layer-shell-unstable-v1.xml"
+  "${PLUGINS_DIR}/magnifier/tools/cursor-track/protocols/wlr-screencopy-unstable-v1.xml"
   # tide-sidebar：Lua 服务层 + 原生 GTK4 前端（缺任何一件侧栏都起不来，这里一并预检）
   "${PLUGINS_DIR}/tide-sidebar/plugin.toml"
   "${PLUGINS_DIR}/tide-sidebar/panel.luau"
@@ -79,7 +87,7 @@ if [[ ! -x "$BIN" ]]; then
   need_build=1
   info "cursor-track: not built yet"
 else
-  newer="$(find "$SRC_DIR" -maxdepth 1 -type f \( -name '*.c' -o -name 'build.sh' \) -newer "$BIN" -print -quit 2>/dev/null || true)"
+  newer="$(find "$SRC_DIR" -maxdepth 1 -type f \( -name '*.c' -o -name '*.h' -o -name 'build.sh' \) -newer "$BIN" -print -quit 2>/dev/null || true)"
   if [[ -n "$newer" ]]; then
     need_build=1
     info "cursor-track: source is newer than the binary"
@@ -90,7 +98,12 @@ if (( need_build == 1 )); then
   have gcc || die "gcc not found — base-devel (stage 03) must be installed"
   have wayland-scanner || die "wayland-scanner not found (wayland package)"
   have pkg-config || die "pkg-config not found (pkgconf package)"
+  pkg-config --exists wayland-client cairo pangocairo xkbcommon \
+    || die "missing cairo / pangocairo / xkbcommon dev headers for cursor-track"
   [[ -f /usr/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml ]] || die "wayland-protocols (xdg-shell.xml) not found"
+  [[ -f /usr/share/wayland-protocols/unstable/xdg-output/xdg-output-unstable-v1.xml ]] || die "wayland-protocols (xdg-output-unstable-v1.xml) not found"
+  [[ -f /usr/share/wayland-protocols/staging/cursor-shape/cursor-shape-v1.xml ]] || die "wayland-protocols (cursor-shape-v1.xml) not found"
+  [[ -f /usr/share/wayland-protocols/staging/ext-background-effect/ext-background-effect-v1.xml ]] || die "wayland-protocols (ext-background-effect-v1.xml) not found"
   info "building cursor-track (gcc + wayland-scanner)"
   if ! ( cd "$SRC_DIR" && bash build.sh install ); then
     rm -rf "${SRC_DIR}/build"

@@ -40,6 +40,7 @@ static int tracker_should_exit(const char *output, const char *heartbeat,
 }
 
 #ifndef CURSOR_TRACK_HEARTBEAT_TEST
+#include "lens.h"
 #include <wayland-client.h>
 #include "wlr-layer-shell-unstable-v1.h"
 
@@ -181,6 +182,9 @@ static void ls_closed(void *d, struct zwlr_layer_surface_v1 *l) { (void)d; (void
 static const struct zwlr_layer_surface_v1_listener ls_listener = { .configure = ls_configure, .closed = ls_closed };
 
 int main(int argc, char **argv) {
+  if (argc >= 2 && !strcmp(argv[1], "--lens")) {
+    return lens_main(argc - 1, argv + 1);
+  }
   const char *path = NULL;
   const char *hb = NULL;
   for (int i = 1; i < argc; i++) {
