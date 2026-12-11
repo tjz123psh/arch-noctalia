@@ -88,8 +88,8 @@ async function runSuite() {
     const operatorKeys = walk(operatorColumn).filter(w => w instanceof Gtk.Button);
     assert(operatorColumn.get_orientation() === Gtk.Orientation.VERTICAL && operatorColumn.get_homogeneous() && operatorKeys.map(buttonText).join(',') === '⌫,÷,×,−,+,=' && operatorKeys.at(-1).has_css_class('equals-button') && operatorKeys.at(-1).has_css_class('primary'), 'Operators must share one ordered vertical column ending in the primary equals button');
     const timerCard = findClass('timer-card');
-    const timerContentPane = findClass('timer-content-pane');
-    assert(timerCard.get_orientation() === Gtk.Orientation.HORIZONTAL && findClass('timer-label-pane').get_parent() === timerCard && timerContentPane.get_parent() === timerCard && timerDisplay.get_parent() === timerContentPane && findClass('timer-presets').get_parent() === findClass('tools-page'), 'Timer must use two horizontal panes with presets outside the card');
+    const timerHeader = findClass('timer-header');
+    assert(timerCard.get_orientation() === Gtk.Orientation.VERTICAL && timerHeader.get_parent() === timerCard && timerDisplay.get_parent() === timerCard && findClass('timer-presets').get_parent() === timerCard, 'Timer must use a unified vertical card with header and embedded presets');
     assert(!walk(timerCard).some(w => w.get_vexpand()),
         'Timer card must not contain a vexpand child: GtkBox propagates the flag and the card swallows every spare pixel of the page');
     assert(!findClass('calc-wave'), 'The tide rule was retired: the keypad is separated by a CSS hairline, not a drawing area');

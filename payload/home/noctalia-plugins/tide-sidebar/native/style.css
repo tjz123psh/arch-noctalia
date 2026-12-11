@@ -95,10 +95,22 @@
 .tide-window .mac-row:hover { background-color: @t_row_hover; }
 .tide-window .mac-label { font-size: 13px; color: @t_fg; }
 .tide-window .mac-value { font-size: 12px; color: @t_fg_dim; font-feature-settings: "tnum"; }
-.tide-window .home-hero { padding: 14px 16px 10px; }
+.tide-window .home-hero {
+  padding: 14px 16px 12px;
+  background-image:
+    radial-gradient(circle at 14% 12%, @t_accent_ghost, transparent 58%),
+    linear-gradient(118deg, @t_sheen 0%, transparent 48%);
+}
 .tide-window .home-hero .home-date-label { font-size: 11px; font-weight: 600; color: @t_fg_dim; letter-spacing: 0.05em; }
-.tide-window .home-hero .home-time-main { font-size: 52px; font-weight: 600; letter-spacing: -0.03em; }
 .tide-window .hub-row { padding: 8px 14px; min-height: 46px; }
+.tide-window .hub-badge {
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 8px;
+  background-color: @t_field;
+  border: 1px solid @t_border;
+}
+.tide-window .hub-sub { font-size: 11px; color: @t_fg_faint; }
 .tide-window .hub-icon-tool { color: @t_mod_tools; }
 .tide-window .hub-icon-link { color: @t_mod_windows; }
 .tide-window .hub-link { background-color: transparent; border: none; box-shadow: none; padding: 0; min-height: 0; }
@@ -145,7 +157,13 @@
 .tide-window .home-page.playing .row-in-8 { animation-delay: 360ms; }
 .tide-window .home-page.playing .row-in-9 { animation-delay: 405ms; }
 .tide-window .home-page.playing .row-in-10 { animation-delay: 450ms; }
-.tide-window .launcher-action-pill { min-height: 28px; padding: 3px 10px; font-size: 11px; border-radius: 8px; }
+.tide-window .launcher-action-pill {
+  min-height: 32px; padding: 4px 10px; font-size: 11px; font-weight: 500; border-radius: 8px;
+  background-color: @t_field; border-color: @t_border; color: @t_fg;
+}
+.tide-window .launcher-action-pill:hover { background-color: @t_field_hover; border-color: @t_border_strong; color: @t_fg; }
+.tide-window .launcher-action-pill.soft-button { background-color: transparent; color: @t_fg_dim; }
+.tide-window .launcher-action-pill.soft-button:hover { background-color: @t_field_hover; color: @t_fg; }
 .tide-window .close-button:hover { background-color: @t_surf2; color: @t_fg; }
 
 /* ---------- type scale ---------- */
@@ -231,30 +249,16 @@
 .tide-window .notes-card { background-color: @t_glass_read; padding: 0; transition: border-color 160ms ease-out; }
 .tide-window .notes-card:focus-within { border-color: @t_accent_soft; }
 .tide-window .tools-card { background-color: @t_group; padding: 0; }
-.tide-window .home-clock-card {
-  background-color: @t_glass_card;
-  /* Hero card: a soft accent glow behind the clock plus the diagonal sheen.
-     Both are static gradients — no frame cost. */
-  background-image:
-    radial-gradient(circle at 16% 8%, @t_accent_ghost, transparent 56%),
-    linear-gradient(118deg, @t_sheen 0%, transparent 46%);
-  padding: 0;
-}
-.tide-window .home-cpu-card,
-.tide-window .home-mem-card,
-.tide-window .home-disk-card,
-.tide-window .home-net-card,
-.tide-window .home-task-card,
-.tide-window .home-launcher-card,
-.tide-window .niri-control-card { background-color: @t_surf1; }
-.tide-window .timer-card { background-color: @t_surf2; padding: 0; }
+.tide-window .niri-control-card { padding: 14px; }
+.tide-window .timer-card { padding: 12px 14px; }
 .tide-window .stopwatch-card { padding: 12px 14px; }
-.tide-window .hotspot-card, .tide-window .window-card { padding: 14px; }
+.tide-window .hotspot-card { padding: 14px; }
+.tide-window .window-card { background-color: @t_glass_card; padding: 14px; }
 
 /* ---------- inputs & text ---------- */
 .tide-window entry, .tide-window spinbutton {
   color: @t_fg;
-  background-color: @t_surf0;
+  background-color: @t_field;
   background-image: none;
   border: 1px solid @t_border;
   border-radius: 9px;
@@ -310,7 +314,7 @@
 .tide-window progressbar, .tide-window progressbar trough, .tide-window progressbar progress {
   min-height: 6px; padding: 0; margin: 0; border: none; box-shadow: none; background-image: none;
 }
-.tide-window progressbar trough { background-color: @t_surf0; border-radius: 999px; }
+.tide-window progressbar trough { background-color: @t_field; border-radius: 999px; }
 .tide-window progressbar progress { min-width: 0; background-color: @t_accent; border-radius: 999px; }
 
 /* ---------- notes ---------- */
@@ -318,12 +322,12 @@
 .tide-window .note-selector > button {
   min-height: 34px;
   padding: 5px 12px;
-  background-color: @t_surf0;
+  background-color: @t_field;
   border: 1px solid @t_border;
   border-radius: 10px;
   box-shadow: none;
 }
-.tide-window .note-selector > button:hover { background-color: @t_surf2; }
+.tide-window .note-selector > button:hover { background-color: @t_field_hover; border-color: @t_border_strong; }
 .tide-window .note-selector > button:checked { background-color: @t_surf2; border-color: @t_border_strong; }
 .tide-window .note-selector image { color: @t_fg_dim; }
 .tide-window .note-selector-title { font-size: 13px; font-weight: 500; color: @t_fg; }
@@ -389,7 +393,7 @@
 
 /* ---------- tools: calculator ---------- */
 .tide-window .tools-page { padding: 0; }
-.tide-window .calc-display-pane { padding: 12px 16px 4px 18px; min-height: 96px; }
+.tide-window .calc-display-pane { padding: 10px 14px 4px 16px; min-height: 88px; }
 .tide-window .calc-display-pane > .caption { min-height: 16px; font-size: 12px; }
 .tide-window .calc-expression {
   background-color: transparent; background-image: none;
@@ -424,22 +428,33 @@
 .tide-window .result-display.committed {
   font-size: 36px; color: @t_fg; opacity: 1; font-weight: 700;
 }
-.tide-window .calc-keypad-pane { padding: 8px 12px 12px; border-top: 1px solid @t_separator; }
+.tide-window .calc-keypad-pane { padding: 6px 12px 10px; border-top: 1px solid @t_separator; }
 .tide-window .key-button {
-  font-size: 19px; font-weight: 500; color: @t_fg;
-  min-height: 34px; border-radius: 10px;
+  font-size: 17px; font-weight: 500; color: @t_fg;
+  min-height: 32px; padding: 3px 8px; border-radius: 10px;
   background-color: @t_key; border: 1px solid @t_key_border;
   transition: background-color 80ms ease-out, border-color 80ms ease-out, box-shadow 80ms ease-out;
 }
 .tide-window .key-button:hover { background-color: @t_accent_ghost; border-color: @t_accent_soft; }
 .tide-window .key-button:active { background-color: @t_surf0; box-shadow: inset 0 2px 4px @t_shadow; }
-.tide-window .operator-column { background-color: transparent; }
-.tide-window .operator-key { color: @t_fg_dim; background-color: transparent; }
-.tide-window .operator-key:hover { background-color: @t_surf2; color: @t_fg; }
-.tide-window .equals-button {
-  background-color: @t_accent; color: @t_accent_fg; font-weight: 700;
+.tide-window .operator-column {
+  background-color: @t_op_bg;
+  border: 1px solid @t_border;
+  border-radius: 12px;
+  padding: 2px;
 }
-.tide-window .equals-button:hover { background-color: @t_accent; box-shadow: 0 2px 10px @t_accent_soft; }
+.tide-window .operator-key {
+  color: @t_accent;
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: 9px;
+}
+.tide-window .operator-key:first-child { color: @t_fg_dim; }
+.tide-window .operator-key:hover { background-color: @t_field_hover; border-color: transparent; color: @t_fg; }
+.tide-window .equals-button {
+  background-color: @t_accent; border-color: @t_accent; color: @t_accent_fg; font-weight: 700;
+}
+.tide-window .equals-button:hover { background-color: @t_accent; border-color: @t_accent; color: @t_accent_fg; box-shadow: 0 2px 10px @t_accent_soft; }
 .tide-window .equals-button:active { background-color: @t_accent; box-shadow: inset 0 2px 3px @t_shadow; }
 .tide-window .tools-history { padding: 2px 12px 8px; }
 .tide-window .history-row { min-height: 34px; background-color: transparent; border-color: transparent; color: @t_fg_dim; }
@@ -449,39 +464,37 @@
 .tide-window expander-widget:hover { color: @t_fg; }
 
 /* ---------- tools: countdown ---------- */
-.tide-window .timer-card { min-height: 206px; }
-.tide-window .timer-label-pane { padding: 14px 4px 14px 14px; min-width: 84px; }
-.tide-window .timer-title { font-size: 13px; font-weight: 600; color: @t_fg; }
+.tide-window .timer-card .section-title { color: @t_fg; }
 .tide-window .timer-status { font-size: 11px; color: @t_fg_dim; }
-.tide-window .timer-content-pane { padding: 14px 14px 12px; }
 .tide-window .timer-display {
-  font-size: 34px; font-weight: 600; color: @t_fg;
+  font-size: 32px; font-weight: 600; color: @t_fg;
   font-feature-settings: "tnum"; letter-spacing: -0.01em;
 }
 .tide-window .timer-duration-row { margin: 0; }
 .tide-window .duration-field {
   min-height: 32px; border-radius: 9px; padding: 2px;
-  background-color: @t_surf0;
+  background-color: @t_field;
   border-color: @t_border;
   font-size: 15px; font-weight: 500;
 }
 .tide-window .timer-duration-row .caption { color: @t_fg_dim; }
 .tide-window .timer-progress, .tide-window .timer-progress trough, .tide-window .timer-progress progress {
-  min-height: 4px; margin: 2px 0 0; padding: 0; border: none; box-shadow: none; background-image: none;
+  min-height: 4px; margin: 0; padding: 0; border: none; box-shadow: none; background-image: none;
 }
-.tide-window .timer-progress trough { background-color: @t_surf0; border-radius: 999px; }
+.tide-window .timer-progress trough { background-color: @t_field; border-radius: 999px; }
 .tide-window .timer-progress progress { background-color: @t_accent; border-radius: 999px; }
-.tide-window .timer-presets { margin-top: 2px; }
+.tide-window .timer-presets { margin-top: 0; }
 .tide-window .preset-button {
-  min-height: 32px; border-radius: 9px; font-size: 12px; font-weight: 500;
+  min-height: 32px; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 500;
   color: @t_fg_dim;
-  background-color: @t_surf0;
+  background-color: @t_field;
   border: 1px solid @t_border;
 }
-.tide-window .preset-button:hover { background-color: @t_surf2; color: @t_fg; border-color: @t_border_strong; }
-.tide-window .preset-button.selected { background-color: @t_accent_ghost; color: @t_accent; border-color: @t_accent_soft; }
+.tide-window .preset-button:hover { background-color: @t_field_hover; color: @t_fg; border-color: @t_border_strong; }
+.tide-window .preset-button.selected { background-color: @t_accent_soft; color: @t_accent; border-color: @t_accent_line; }
 .tide-window .timer-actions .primary { background-color: @t_accent; color: @t_accent_fg; }
 .tide-window .timer-actions .soft-button { background-color: transparent; border-color: @t_border; color: @t_fg_dim; }
+.tide-window .timer-actions .soft-button:hover { background-color: @t_field_hover; color: @t_fg; border-color: @t_border_strong; }
 .tide-window .timer-card.timer-running .timer-display { color: @t_accent; }
 .tide-window .timer-card.timer-running .timer-status { color: @t_accent; }
 
@@ -494,6 +507,7 @@
 .tide-window .stopwatch-status { color: @t_fg_dim; }
 .tide-window .stopwatch-actions .primary { background-color: @t_accent; color: @t_accent_fg; }
 .tide-window .stopwatch-actions .soft-button { background-color: transparent; border-color: @t_border; color: @t_fg_dim; }
+.tide-window .stopwatch-actions .soft-button:hover { background-color: @t_field_hover; color: @t_fg; border-color: @t_border_strong; }
 .tide-window .stopwatch-lap-row { min-height: 30px; border-radius: 7px; color: @t_fg_dim; }
 .tide-window .stopwatch-lap-row:hover { background-color: @t_row_hover; }
 .tide-window .stopwatch-lap-row:active { background-color: @t_row_active; }
@@ -522,15 +536,29 @@
 .tide-window .status-row:active { background-color: @t_row_active; }
 .tide-window .status-row.mac-sep { border-top: 1px solid @t_separator; }
 .tide-window .status-row label { font-size: 12px; }
-.tide-window .segmented { background-color: @t_surf0; border: 1px solid @t_border; border-radius: 10px; padding: 2px; }
+.tide-window .segmented { background-color: @t_field; border: 1px solid @t_border; border-radius: 10px; padding: 2px; }
 .tide-window .segmented > button {
   min-height: 30px; border-radius: 8px; font-size: 12px;
   background-color: transparent; border-color: transparent; color: @t_fg_dim;
 }
-.tide-window .segmented > button:hover { background-color: @t_surf2; color: @t_fg; }
-.tide-window .segmented > button:checked { background-color: @t_accent_ghost; color: @t_accent; }
+.tide-window .segmented > button:hover { background-color: @t_field_hover; color: @t_fg; }
+.tide-window .segmented > button:checked { background-color: @t_accent_soft; color: @t_accent; font-weight: 600; }
 
 /* ---------- windows ---------- */
+.tide-window .search-group { transition: border-color 140ms ease-out, box-shadow 140ms ease-out; }
+.tide-window .search-group:focus-within { border-color: @t_accent_line; box-shadow: 0 0 0 2px @t_accent_ghost; }
+.tide-window .search-row { padding: 2px 6px; min-height: 38px; }
+.tide-window .search-row:hover { background-color: transparent; }
+.tide-window .search-row entry,
+.tide-window .search-row entry:focus,
+.tide-window .search-row entry:focus-within,
+.tide-window .search-row entry:hover,
+.tide-window .search-row entry text,
+.tide-window .search-row entry text:focus {
+  background-color: transparent; background-image: none;
+  border: 0 solid transparent; border-radius: 0;
+  box-shadow: none; outline: none;
+}
 .tide-window .window-row {
   background-color: transparent;
   border: none;
@@ -541,6 +569,19 @@
 .tide-window .window-row:hover { background-color: @t_row_hover; }
 .tide-window .window-row:focus-within { background-color: @t_row_hover; }
 .tide-window .window-row.selected { background-color: @t_accent_ghost; box-shadow: inset 2px 0 0 @t_accent; }
+.tide-window .window-icon-badge {
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 9px;
+  background-color: @t_field;
+  border: 1px solid @t_border;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+.tide-window .window-row.selected .window-icon-badge {
+  background-color: @t_accent_soft;
+  border-color: @t_accent_line;
+}
+.tide-window .window-row.selected .window-icon-badge image { color: @t_accent; }
 .tide-window .window-row .window-focus {
   background-color: transparent; background-image: none;
   border: none; box-shadow: none; padding: 0; min-height: 0;
@@ -549,6 +590,8 @@
 .tide-window .window-row .window-focus:active { background-color: @t_row_active; }
 .tide-window .window-row button { min-height: 30px; }
 .tide-window .window-row button label { font-weight: 500; }
+.tide-window .window-row .icon-button.danger { border-color: transparent; }
+.tide-window .window-row .icon-button.danger:hover { border-color: @t_danger_soft; background-color: @t_danger_soft; }
 .tide-window .window-row .muted { font-size: 12px; color: @t_fg_dim; }
 .tide-window .window-row image { color: @t_fg_dim; }
 .tide-window .window-card .muted { color: @t_fg_dim; }
@@ -571,12 +614,11 @@
 .tide-window .toast.success { border-color: @t_success; }
 
 /* ---------- home ---------- */
-.tide-window .home-page { padding: 0 0 6px; }
 .tide-window .home-clock-content { padding: 14px 16px 10px; }
 .tide-window .home-date-label { font-size: 11px; font-weight: 600; color: @t_fg_dim; letter-spacing: 0.05em; }
 .tide-window .home-live-badge {
   padding: 2px 8px; border-radius: 999px; font-size: 11px;
-  color: @t_fg_dim; background-color: @t_surf0; border: 1px solid @t_border;
+  color: @t_fg_dim; background-color: @t_field; border: 1px solid @t_border;
 }
 .tide-window .home-pulse-dot { color: @t_success; }
 .tide-window .home-time-row { margin-top: 2px; }
@@ -588,13 +630,11 @@
   font-size: 18px; font-weight: 500; color: @t_accent;
   font-feature-settings: "tnum";
 }
-.tide-window .home-hw-value { font-size: 14px; font-weight: 600; color: @t_fg; font-feature-settings: "tnum"; }
 .tide-window .home-hw-sub { font-size: 11px; color: @t_fg_faint; }
-.tide-window .home-temp-label { color: @t_fg_dim; }
+.tide-window .home-temp-label { font-size: 11px; color: @t_fg_dim; font-feature-settings: "tnum"; }
 .tide-window .home-temp-label.warm { color: @t_warning; }
 .tide-window .home-temp-label.hot { color: @t_danger; }
 .tide-window .home-battery-icon { color: @t_success; }
-.tide-window .home-temp-label { font-size: 11px; color: @t_fg_dim; font-feature-settings: "tnum"; }
 .tide-window .home-clock-wave { color: @t_accent; }
 /* Static data is neutral by design: the accent is a state, not a decoration.
    Only the leading task and cores above 70% switch back to accent. */
@@ -620,7 +660,7 @@
 .tide-window .launcher-item-row {
   padding: 6px 8px;
   border-radius: 10px;
-  background-color: @t_surf0;
+  background-color: @t_field;
   border: 1px solid @t_border;
   min-height: 40px;
   transition: background-color 120ms ease-out, border-color 120ms ease-out;
@@ -628,13 +668,12 @@
 .tide-window .launcher-item-row:hover { background-color: @t_row_hover; border-color: @t_border_strong; }
 .tide-window .launcher-item-name { font-size: 13px; font-weight: 600; color: @t_fg; }
 .tide-window .launcher-item-desc { font-size: 11px; color: @t_fg_faint; }
-.tide-window .launcher-action-pill { min-height: 30px; padding: 4px 10px; font-size: 12px; }
 .tide-window .bookmark-pill { min-height: 34px; padding: 6px 10px; font-size: 12px; font-weight: 500; }
 .tide-window .launcher-edit-btn {
   min-width: 32px; min-height: 32px; padding: 6px; border-radius: 9px;
   background-color: transparent; border-color: transparent; color: @t_fg_dim;
 }
-.tide-window .launcher-edit-btn:hover { background-color: @t_surf2; color: @t_fg; }
+.tide-window .launcher-edit-btn:hover { background-color: @t_field_hover; color: @t_fg; }
 
 /* ---------- niri / workspace pills ---------- */
 .tide-window .dev-pill {
@@ -644,12 +683,12 @@
   font-weight: 500;
   border-radius: 9px;
   color: @t_fg_dim;
-  background-color: @t_surf0;
+  background-color: @t_field;
   border: 1px solid @t_border;
   transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
 }
-.tide-window .dev-pill:hover { background-color: @t_surf2; color: @t_fg; border-color: @t_border_strong; }
-.tide-window .dev-pill.selected { background-color: @t_accent_ghost; border-color: @t_accent_soft; color: @t_accent; font-weight: 600; }
+.tide-window .dev-pill:hover { background-color: @t_field_hover; color: @t_fg; border-color: @t_border_strong; }
+.tide-window .dev-pill.selected { background-color: @t_accent_soft; border-color: @t_accent_line; color: @t_accent; font-weight: 600; }
 /* Six equal pills must fit the 330px content column: min-width adds to the
    10px horizontal padding, so 40px per pill pushed the whole panel to 520px. */
 .tide-window .ws-pill { min-width: 30px; padding: 4px 6px; }

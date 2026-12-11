@@ -14,7 +14,7 @@ const DEFAULT_HUB_CONFIG = {
             name: 'arch-noctalia',
             path: '~/Projects/arch-noctalia',
             desc: '系统与侧边栏工程',
-            icon: '🌟'
+            icon: 'applications-development'
         },
         {
             name: '桌面配置',
@@ -237,10 +237,7 @@ function formatSpeed(bytesPerSec) {
 }
 
 
-const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
-
-// Symbolic icon names resolve from Adwaita; emoji stay supported because the
-// workspaces.json contract always allowed them.
+// Symbolic icon names resolve from Adwaita.
 function isSymbolicIcon(value) { return /^[a-z0-9-]+(?:-symbolic)?$/.test(String(value || '')); }
 function symbolicName(value) {
     const raw = String(value || '').trim();
@@ -543,9 +540,19 @@ export function createHome(ctx) {
     }
 
     function hubGlyph(iconName, colorClass) {
-        const glyph = ui.icon(iconName, 18);
+        const badge = ui.box(Gtk.Orientation.HORIZONTAL, 0, ['hub-badge']);
+        badge.set_size_request(28, 28);
+        badge.set_halign(Gtk.Align.START);
+        badge.set_valign(Gtk.Align.CENTER);
+        const glyph = ui.icon(iconName, 15);
+        glyph.set_hexpand(true);
+        glyph.set_halign(Gtk.Align.CENTER);
+        glyph.set_valign(Gtk.Align.CENTER);
         glyph.add_css_class(colorClass);
-        return glyph;
+        badge.append(glyph);
+        // Keep expand inside the 28px badge from propagating up into hub rows.
+        badge.set_hexpand(false);
+        return badge;
     }
 
     function renderHub() {
@@ -556,12 +563,21 @@ export function createHome(ctx) {
         for (const project of data.workspaces || []) {
             addHubRow(row => {
                 const iconName = symbolicName(project.icon) || 'folder-symbolic';
+                row.append(hubGlyph(iconName, 'hub-icon-tool'));
+                const meta = ui.box(Gtk.Orientation.VERTICAL, 1);
+                meta.set_hexpand(true);
+                meta.set_valign(Gtk.Align.CENTER);
                 const name = ui.label(project.name || project.path || '未命名', ['mac-label']);
-                name.set_hexpand(true);
                 name.set_ellipsize(Pango.EllipsizeMode.END);
                 name.set_xalign(0);
-                row.append(hubGlyph(iconName, 'hub-icon-tool'));
-                row.append(name);
+                meta.append(name);
+                if (project.desc) {
+                    const desc = ui.label(project.desc, ['hub-sub']);
+                    desc.set_ellipsize(Pango.EllipsizeMode.END);
+                    desc.set_xalign(0);
+                    meta.append(desc);
+                }
+                row.append(meta);
 
                 const resolved = resolvePath(project.path);
                 if (present('alacritty')) {
@@ -569,7 +585,8 @@ export function createHome(ctx) {
                         if (launch('alacritty --working-directory', resolved)) {
                             if (ctx.toast) ctx.toast('已在终端打开 ' + (project.name || resolved));
                         } else if (ctx.toast) ctx.toast('无法启动终端', true);
-                    }, ['launcher-action-pill', 'icon-button']);
+                    }, ['launcher-action-pill', 'soft-button']);
+                    term.set_valign(Gtk.Align.CENTER);
                     term.set_tooltip_text('在终端打开 ' + resolved);
                     row.append(term);
                 }
@@ -583,6 +600,7 @@ export function createHome(ctx) {
                                 : '无法启动 ' + editor.label, true);
                         }
                     }, ['launcher-action-pill']);
+                    open.set_valign(Gtk.Align.CENTER);
                     open.set_tooltip_text('用 ' + editor.label + ' 打开 ' + resolved);
                     row.append(open);
                 }

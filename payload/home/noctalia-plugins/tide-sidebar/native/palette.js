@@ -181,21 +181,24 @@ export function buildTokens(defines = {}) {
         t_glass_read: rgba(surf1, readAlpha),
         t_sheen: dark ? rgba({r: 255, g: 255, b: 255}, 0.012) : rgba({r: 255, g: 255, b: 255}, 0.25),
         t_vignette: dark ? rgba({r: 0, g: 0, b: 0}, 0.16) : rgba({r: 60, g: 40, b: 30}, 0.05),
-        // macOS-style category colours: fixed by meaning, tuned per mode so they
-        // stay saturated without glowing on dark glass.
-        t_mod_tools: dark ? '#4C86E8' : '#2F6FD0',
-        t_mod_windows: dark ? '#8C6BE8' : '#6D4DD0',
+        // Category accents derived from the live wallpaper palette so hub badges
+        // harmonize with any theme instead of locking to fixed primaries.
+        t_mod_tools: hex(accent),
+        t_mod_windows: hex(mix(accent, fg, dark ? 0.42 : 0.35)),
         // Group plates sit one step above the glass; rows only get hairlines.
         t_group: dark ? rgba({r: 255, g: 255, b: 255}, 0.085) : rgba({r: 255, g: 255, b: 255}, 0.88),
+        t_field: dark ? rgba({r: 0, g: 0, b: 0}, 0.22) : rgba({r: 0, g: 0, b: 0}, 0.045),
+        t_field_hover: dark ? rgba({r: 255, g: 255, b: 255}, 0.085) : rgba({r: 0, g: 0, b: 0}, 0.075),
+        t_op_bg: dark ? rgba({r: 255, g: 255, b: 255}, 0.04) : rgba({r: 0, g: 0, b: 0}, 0.035),
         t_row_hover: dark ? rgba({r: 255, g: 255, b: 255}, 0.04) : rgba({r: 0, g: 0, b: 0}, 0.035),
         t_row_active: dark ? rgba({r: 255, g: 255, b: 255}, 0.085) : rgba({r: 0, g: 0, b: 0}, 0.07),
         t_separator: dark ? rgba({r: 255, g: 255, b: 255}, 0.075) : rgba({r: 0, g: 0, b: 0}, 0.14),
         // Static data ink: neutral on purpose, so the accent stays a state and
         // not a decoration. Peaks switch to @t_accent explicitly.
         t_data: data,
-        // Input keycaps: in light mode the plate is nearly white, so keys need a
-        // white face plus a stronger hairline to still read as raised keys.
-        t_key: dark ? hex(surf2) : hex(mix(card, {r: 255, g: 255, b: 255}, 0.62)),
+        // Input keycaps: translucent smoked-glass caps in dark mode; crisp lifted
+        // ivory faces in light mode so keys always stay separable from the plate.
+        t_key: dark ? rgba(mix(surf2, fg, 0.05), 0.72) : hex(mix(card, {r: 255, g: 255, b: 255}, 0.62)),
         t_key_border: dark ? rgba(line, 0.9) : rgba({r: 0, g: 0, b: 0}, 0.14),
         t_shadow: dark ? rgba({r: 0, g: 0, b: 0}, 0.45) : rgba({r: 60, g: 40, b: 30}, 0.12),
         t_shadow_lift: dark ? rgba({r: 0, g: 0, b: 0}, 0.55) : rgba({r: 60, g: 40, b: 30}, 0.20),

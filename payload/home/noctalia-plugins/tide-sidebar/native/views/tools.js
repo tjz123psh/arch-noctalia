@@ -253,12 +253,15 @@ export function createTools(ctx) {
         }
         focusExpression();
     }
-    const keypadPane = ui.box(Gtk.Orientation.HORIZONTAL, 12, ['calc-keypad-pane']);
-    const numberKeypad = new Gtk.Grid({column_homogeneous: true, row_homogeneous: true, hexpand: true});
+    const keypadPane = ui.box(Gtk.Orientation.HORIZONTAL, 8, ['calc-keypad-pane']);
+    const numberKeypad = new Gtk.Grid({
+        column_homogeneous: true, row_homogeneous: true,
+        column_spacing: 4, row_spacing: 4, hexpand: true,
+    });
     numberKeypad.add_css_class('number-keypad');
-    const operatorColumn = ui.box(Gtk.Orientation.VERTICAL, 0, ['operator-column']);
+    const operatorColumn = ui.box(Gtk.Orientation.VERTICAL, 3, ['operator-column']);
     operatorColumn.set_hexpand(false);
-    operatorColumn.set_size_request(58, -1);
+    operatorColumn.set_size_request(56, -1);
     operatorColumn.set_homogeneous(true);
     const numberKeys = [
         ['C', null, '清空算式'], ['(', '(', '左括号'], [')', ')', '右括号'],
@@ -418,25 +421,23 @@ export function createTools(ctx) {
 
     // This is only a view of the service-owned timer. There is no local ticking
     // source: the backend publishes once per changed second, even when hidden.
-    const timerCard = ui.box(Gtk.Orientation.HORIZONTAL, 0, ['card', 'timer-card', 'rise', 'rise-1']);
-    const timerLabelPane = ui.box(Gtk.Orientation.VERTICAL, 8, ['timer-label-pane']);
-    const timerContentPane = ui.box(Gtk.Orientation.VERTICAL, 8, ['timer-content-pane']);
-    timerContentPane.set_hexpand(true);
+    const timerCard = ui.box(Gtk.Orientation.VERTICAL, 7, ['card', 'timer-card', 'rise', 'rise-1']);
+    const timerHeader = ui.box(Gtk.Orientation.HORIZONTAL, 8, ['timer-header']);
     const timerTitle = ui.label('倒计时', ['section-title', 'timer-title']);
     timerTitle.set_ellipsize(Pango.EllipsizeMode.NONE);
+    timerTitle.set_hexpand(true);
     const timerStatus = ui.label('加载中', ['caption', 'timer-status']);
-    timerLabelPane.append(timerTitle);
-    // No vexpand spacer here: GtkBox propagates a child's expand flag, so the
-    // spacer made the whole timer card swallow every spare pixel of the page.
-    timerLabelPane.append(timerStatus);
-    timerCard.append(timerLabelPane);
-    timerCard.append(timerContentPane);
+    timerHeader.append(timerTitle);
+    // No vexpand spacer here: GtkBox propagates a child's expand flag, so a
+    // spacer would make the card swallow every spare pixel of the page.
+    timerHeader.append(timerStatus);
+    timerCard.append(timerHeader);
     const timerDisplay = ui.label('25:00', ['timer-display']);
     timerDisplay.set_xalign(0.5);
-    timerContentPane.append(timerDisplay);
+    timerCard.append(timerDisplay);
     const progress = new Gtk.ProgressBar({fraction: 1, hexpand: true, show_text: false});
     progress.add_css_class('timer-progress');
-    timerContentPane.append(progress);
+    timerCard.append(progress);
     let lastFraction = 1;
     let timerReady = false;
     let timerModel = {status: 'idle', durationMs: 1500000, remainingMs: 1500000};
@@ -487,7 +488,7 @@ export function createTools(ctx) {
     const durationRow = ui.box(Gtk.Orientation.HORIZONTAL, 8, ['timer-duration-row']);
     durationRow.set_homogeneous(true);
     const fields = ['时', '分', '秒'].map((unit, index) => {
-        const group = ui.box(Gtk.Orientation.VERTICAL, 3);
+        const group = ui.box(Gtk.Orientation.VERTICAL, 2);
         const field = new Gtk.Entry({
             text: index === 1 ? '25' : '00',
             max_length: 2, width_chars: 2, max_width_chars: 2,
@@ -508,8 +509,8 @@ export function createTools(ctx) {
         durationRow.append(group);
         return field;
     });
-    timerContentPane.append(durationRow);
-    const presets = ui.box(Gtk.Orientation.HORIZONTAL, 5, ['timer-presets', 'rise', 'rise-2']);
+    timerCard.append(durationRow);
+    const presets = ui.box(Gtk.Orientation.HORIZONTAL, 5, ['timer-presets']);
     presets.set_homogeneous(true);
     // Fixed pool: the plugin setting can list 1..PRESET_SLOTS lengths, so slots are
     // relabelled in place and every widget keeps its identity across updates.
@@ -567,7 +568,8 @@ export function createTools(ctx) {
         button.set_hexpand(true);
         timerActions.append(button);
     }
-    timerContentPane.append(timerActions);
+    timerCard.append(presets);
+    timerCard.append(timerActions);
     let pendingDuration = null;
     function timerIdentity() {
         return [timerModel.status, timerModel.durationMs, timerModel.deadlineMs ?? ''].join(':');
@@ -588,7 +590,7 @@ export function createTools(ctx) {
     }, ['soft-button', 'timer-apply-duration']);
     applyDurationButton.set_visible(false);
     applyDurationButton.set_tooltip_text('确认后才会替换当前倒计时；只改输入不会改变正在运行或暂停的计时');
-    timerContentPane.append(applyDurationButton);
+    timerCard.append(applyDurationButton);
     const durationConfirmation = new Gtk.Revealer({transition_type: Gtk.RevealerTransitionType.SLIDE_DOWN, transition_duration: ui.DURATION.reveal});
     durationConfirmation.add_css_class('timer-apply-confirmation');
     durationConfirmation.set_visible(false);
@@ -614,19 +616,18 @@ export function createTools(ctx) {
     confirmationActions.append(ui.button('取消', null, cancelDurationReplacement, ['soft-button', 'timer-cancel-start']));
     confirmationBody.append(confirmationActions);
     durationConfirmation.set_child(confirmationBody);
-    timerContentPane.append(durationConfirmation);
+    timerCard.append(durationConfirmation);
     const durationHint = ui.label('', ['caption']);
     durationHint.set_wrap(true);
     durationHint.set_ellipsize(Pango.EllipsizeMode.NONE);
     durationHint.set_visible(false);
-    timerContentPane.append(durationHint);
+    timerCard.append(durationHint);
     const timerError = ui.label('', ['caption', 'status-error']);
     timerError.set_wrap(true);
     timerError.set_ellipsize(Pango.EllipsizeMode.NONE);
     timerError.set_visible(false);
-    timerContentPane.append(timerError);
+    timerCard.append(timerError);
     page.append(timerCard);
-    page.append(presets);
 
     function readDuration() {
         const raw = fields.map(field => field.get_text().trim());

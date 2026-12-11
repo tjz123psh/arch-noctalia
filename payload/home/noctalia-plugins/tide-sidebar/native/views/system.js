@@ -1,4 +1,5 @@
 import Gtk from 'gi://Gtk?version=4.0';
+import Gdk from 'gi://Gdk?version=4.0';
 import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 
@@ -453,8 +454,8 @@ export function createWindows(ctx) {
     const search = ui.classes(new Gtk.SearchEntry({hexpand: true, placeholder_text: '搜索应用或窗口'}), ['field-muted']);
     // Search lives in the same group grammar as everything else instead of
     // floating as a bare field on the glass.
-    const searchGroup = ui.box('vertical', 0, ['mac-group', 'rise', 'rise-0']);
-    const searchRow = ui.box('horizontal', 0, ['mac-row']);
+    const searchGroup = ui.box('vertical', 0, ['mac-group', 'search-group', 'rise', 'rise-0']);
+    const searchRow = ui.box('horizontal', 0, ['mac-row', 'search-row']);
     searchRow.append(search);
     searchGroup.append(searchRow);
     page.append(searchGroup);
@@ -522,6 +523,7 @@ export function createWindows(ctx) {
     confirmation.set_child(confirmCard); page.append(confirmation);
 
     const content = ui.box('vertical', 0, ['mac-group', 'rise', 'rise-2']);
+    content.set_overflow(Gtk.Overflow.HIDDEN);
     function staggerRows() {
         if (reducedMotion) return;
         if (rowStaggerSource) { GLib.source_remove(rowStaggerSource); rowStaggerSource = 0; }
@@ -564,6 +566,43 @@ export function createWindows(ctx) {
         ui.setLabel(confirmName, rows.get(id).data.title || rows.get(id).data.appId || '未命名窗口');
         confirmation.set_reveal_child(true); sensitive(close, true);
     }
+    const WINDOW_ICON_RULES = [
+        [/alacritty|kitty|foot|wezterm|ghostty|konsole|gnome-terminal|tilix|xterm/, 'utilities-terminal-symbolic'],
+        [/chrome|chromium|firefox|zen|brave|vivaldi|edge|qutebrowser|epiphany/, 'web-browser-symbolic'],
+        [/code|codium|zed|neovide|nvim|vim|emacs|jetbrains|cursor|antigravity/, 'applications-development-symbolic'],
+        [/obsidian|logseq|notion|typora|zotero|evince|okular|zathura|libreoffice/, 'document-edit-symbolic'],
+        [/nautilus|thunar|dolphin|nemo|pcmanfm|yazi|files/, 'system-file-manager-symbolic'],
+        [/telegram|discord|slack|wechat|weixin|qq|signal|element/, 'user-available-symbolic'],
+        [/mpv|vlc|spotify|celluloid|obs|kdenlive|gimp|blender|music/, 'multimedia-player-symbolic'],
+        [/pavucontrol|nm-|blueman|noctalia|settings|control/, 'preferences-system-symbolic'],
+    ];
+    let iconTheme;
+    function getIconTheme() {
+        if (iconTheme !== undefined) return iconTheme;
+        try {
+            const display = Gdk.Display.get_default();
+            iconTheme = display ? Gtk.IconTheme.get_for_display(display) : null;
+        } catch (_) {
+            iconTheme = null;
+        }
+        return iconTheme;
+    }
+    function windowIconName(appId, title) {
+        const theme = getIconTheme();
+        const raw = String(appId || '').trim();
+        if (theme && raw) {
+            const tail = raw.includes('.') ? raw.split('.').pop() : raw;
+            const candidates = [raw, raw.toLowerCase(), tail, tail.toLowerCase()];
+            for (const cand of candidates) {
+                if (cand && theme.has_icon(cand + '-symbolic')) return cand + '-symbolic';
+            }
+        }
+        const hay = `${raw} ${title || ''}`.toLowerCase();
+        for (const [pattern, iconName] of WINDOW_ICON_RULES) {
+            if (pattern.test(hay)) return iconName;
+        }
+        return 'focus-windows-symbolic';
+    }
     function makeRow(data) {
         const row = ui.box('horizontal', 8, ['mac-row', 'window-row']);
         const focus = ui.button('', null, () => {
@@ -571,17 +610,28 @@ export function createWindows(ctx) {
         });
         focus.add_css_class('window-focus');
         focus.set_hexpand(true);
-        const inner = ui.box('horizontal', 9);
-        inner.append(ui.icon('apps', 22));
-        const text = ui.box('vertical', 4); text.set_hexpand(true);
+        const inner = ui.box('horizontal', 10);
+        const iconBadge = ui.box('horizontal', 0, ['window-icon-badge']);
+        iconBadge.set_size_request(30, 30);
+        iconBadge.set_valign(Gtk.Align.CENTER);
+        const icon = ui.icon(windowIconName(data.appId, data.title), 16);
+        icon.set_hexpand(true);
+        icon.set_halign(Gtk.Align.CENTER);
+        icon.set_valign(Gtk.Align.CENTER);
+        iconBadge.append(icon);
+        iconBadge.set_hexpand(false);
+        inner.append(iconBadge);
+        const text = ui.box('vertical', 3); text.set_hexpand(true);
         const title = ui.label(''); const subtitle = ui.label('', ['muted']);
         text.append(title); text.append(subtitle); inner.append(text); focus.set_child(inner);
         const remove = ui.iconButton('x', () => openClose(data.id), '关闭此窗口', ['danger']);
         row.append(focus); row.append(remove);
-        return {widget: row, focus, remove, title, subtitle, data};
+        return {widget: row, focus, icon, remove, title, subtitle, data};
     }
     function updateRow(row, data) {
         row.data = data;
+        const resolvedIcon = windowIconName(data.appId, data.title);
+        if (row.icon.get_icon_name() !== resolvedIcon) row.icon.set_from_icon_name(resolvedIcon);
         ui.setLabel(row.title, data.title || data.appId || '未命名窗口');
         const workspace = data.workspaceId ? ' · 工作区 ' + data.workspaceId : '';
         ui.setLabel(row.subtitle, (data.appId || '未知应用') + workspace + (data.focused ? ' · 当前' : ''));
