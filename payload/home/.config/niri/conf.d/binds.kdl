@@ -111,8 +111,8 @@ binds {
     // Mod+Shift+Print: vellum 长截图
     Mod+Shift+Print hotkey-overlay-title="vellum 长截图" { spawn "/home/pang/.local/bin/vellumctl" "long"; }
 
-    // Alt+Print: 截取当前窗口
-    Alt+Print hotkey-overlay-title="截取窗口" { spawn-sh "/home/pang/scripts/desktop/screenshot-sound arm; /home/pang/scripts/desktop/screenshot-clipboard window"; }
+    // Alt+Print: 截取当前窗口（Noctalia 原生：带缩略图通知、标注、回收站）
+    Alt+Print hotkey-overlay-title="截取窗口" { spawn-sh "/home/pang/scripts/desktop/screenshot-sound arm; noctalia msg screenshot-window"; }
     // Ctrl+Print: 截取整个屏幕
     Ctrl+Print hotkey-overlay-title="截取屏幕" { spawn-sh "/home/pang/scripts/desktop/screenshot-sound arm; noctalia msg screenshot-fullscreen"; }
     // Print: 截图（可框选区域，打开截图 UI）
@@ -280,7 +280,7 @@ binds {
     Mod+Tab repeat=false hotkey-overlay-title="打开/关闭窗口概览" { toggle-overview; }
 
     // ===== 录屏与取色 =====
-    Alt+Shift+C hotkey-overlay-title="取色器（屏幕拾色）" { spawn "noctalia" "msg" "plugin" "oldirtty/color_picker:service" "all" "pick"; }
+    Alt+Shift+C hotkey-overlay-title="取色器（屏幕拾色）" { spawn "noctalia" "msg" "color-pick"; }
 
     // ===== 其他工具 =====
     // Ctrl+Shift+R  重命名工作区（niri 有 set-workspace-name，待 fuzzel 提示脚本）
