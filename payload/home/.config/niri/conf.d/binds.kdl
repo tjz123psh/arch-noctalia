@@ -106,8 +106,8 @@ binds {
 
     // ===== 截图 =====
 
-    // Mod+Print: vellum 框选截图
-    Mod+Print hotkey-overlay-title="vellum 框选截图" { spawn "/home/pang/.local/bin/vellumctl" "region"; }
+    // Mod+Shift+S: vellum 框选截图
+    Mod+Shift+S hotkey-overlay-title="vellum 框选截图" { spawn "/home/pang/.local/bin/vellumctl" "region"; }
     // Mod+Shift+Print: vellum 长截图
     Mod+Shift+Print hotkey-overlay-title="vellum 长截图" { spawn "/home/pang/.local/bin/vellumctl" "long"; }
 
