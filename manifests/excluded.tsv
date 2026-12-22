@@ -43,7 +43,7 @@ dir	/home/pang/.local/share/icons/Papirus	运行时生成（Noctalia papirus-ico
 dir	/home/pang/.local/share/icons/Papirus-Dark	运行时生成（同上）
 dir	/home/pang/.local/share/icons/Papirus-Light	运行时生成（同上）
 dir	/home/pang/.local/share/fcitx5/pinyin	输入法用户词库（使用中生成）
-dir	/home/pang/.local/share/Kingsoft	WPS 用户数据（应用自管）
+dir	/home/pang/.config/libreoffice	LibreOffice 用户配置（应用自管）
 dir	/home/pang/.local/share/QtProject	Qt 文档缓存（工具自管）
 dir	/home/pang/.local/share/nautilus/tags	nautilus 标签数据库（运行态）
 dir	/home/pang/.local/share/gvfs-metadata	GVfs 元数据（运行态）
@@ -65,7 +65,6 @@ dir	/home/pang/.local/state/noctalia/plugin-cache	插件缓存（自动重建）
 dir	/home/pang/.config/nautilus	空目录残留
 dir	/home/pang/.config/opencode	空目录残留
 dir	/home/pang/.config/celluloid	空目录残留（celluloid 已删）
-dir	/home/pang/.config/cef_user_data	空目录残留（WPS cef）
 package	linuxqq-nt-bwrap	替换为 linuxqq-wayland-fix（2026-10-05 用户决定：更稳定、Wayland 修复更多）
 package	snapd-xdg-open-git	旧 QQ 包 linuxqq-nt-bwrap 的依赖；QQ 换 linuxqq-wayland-fix 后无人引用（2026-10-05 用户确认移除 aur.tsv 检查行）
 # ——— 2026-10-10 Go 工具链的数据目录（按需重建，不入仓） ———
@@ -84,7 +83,7 @@ package	tesseract-data-chi_sim	手动安装（OCR 中文语言包，约 42MB）
 package	tesseract-data-eng	手动安装（OCR 英文语言包，约 22MB）
 package	unzip	手动安装（通用小工具，按需手动装）
 package	net-tools	手动安装（ifconfig/netstat；rjsupplicant-gui 脚本/文档涉及，按需手动装）
-package	libpulse	无需显式声明：ffmpeg/mpv/gpu-screen-recorder/微信/WPS 等会自动依赖带入
+package	libpulse	无需显式声明：ffmpeg/mpv/gpu-screen-recorder/微信 等会自动依赖带入
 package	iptables	无需显式声明：随 docker 依赖带入；热点放行助手 /usr/local/bin/rice-hotspot-net 用它（没装 docker 时助手直接退出，无副作用）
 dir	/home/pang/scripts/dsh	手动拷贝（DSH 辅助脚本 13 个文件：会话修复/迁移、AnyRouter 代理服务、图标修补）
 dir	/home/pang/scripts/package	手动拷贝（pacman 三件套 pac/pacd/pacr + lib/ + 7 个测试 + 文档）
@@ -167,8 +166,6 @@ dir	/home/pang/Videos	个人视频目录（约 51M）
 dir	/home/pang/.local/state/arch-noctalia	安装器自身状态目录（steps.done 续装记录 + overwritten/ 覆盖备份；安装器自管，不入仓）
 
 # ——— 2026-10-10 决定记录（用户拍板：以后再看到这些，不用再问）———
-# · Office.conf:20 的 keys\priv（1699 字符高熵块）：WPS SDK 自带的设备级 blob，用户确认本人从未配置过 WPS 账号
-#   → 保留在 payload，不视为泄露。该文件本身是纳管项，故这里只写注释、不列 file 行（否则会与 payload 冲突）。
 # · 机型识别不扩展 KVM/QEMU：用户只用 VMware，lib/detect.sh 保持 vmware-only。
 # · 不再补的测试：11-greeter 脚本体的沙箱测试（用户判定性价比低；bootstrap.sh 已于 2026-10-25 移除）。
 # · selfcheck 不加『包必须在 pacman sync db 里存在』：会让自检依赖本机数据库环境。
@@ -192,7 +189,7 @@ dir	/home/pang/.local/state/arch-noctalia	安装器自身状态目录（steps.do
 #   （命令：git show e249e20:payload/home/.config/fish/completions/pi.fish）。
 #   pi 包本身（aur.tsv 的 pi-coding-agent-bin）与 ~/.pi 未动 —— 本轮只删补全文件，没有卸载程序。
 # · 真机对账把两类文件分开（tests/test-machine-reconcile.sh）：
-#   – manifests/runtime-regenerated.tsv 的行只核对存在性（新增 Kingsoft/Office.conf、WPSCloud.conf：WPS 自己改写）；
+#   – manifests/runtime-regenerated.tsv 的行只核对存在性；
 #   – manifests/seed.tsv 的行同样只核存在性（新增 niri/conf.d/touchpad-state.kdl：Fn+F10 开关状态，重跑不得覆盖）。
 #   此后 AN_RECONCILE_STRICT=1 在样本机上应当为 0 漂移；再出现这两类之外的漂移=清单过期或用户新编辑，需要归位。
 # · Noctalia 远端插件（本机启用：oldirtty/color_picker、8bury/mini-docker）由 Noctalia

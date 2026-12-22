@@ -2,12 +2,6 @@
 # repo_path<TAB>target_path<TAB>mode<TAB>md5
 # repo_path：本仓库相对路径；target_path：目标机绝对路径；mode：八进制权限（git 只保留可执行位，部署以本表为准）；md5：payload 文件 md5（与目标机原件一致）
 payload/home/.bash_profile	/home/pang/.bash_profile	644	b731491ce01573c4c946f7266dc7ace3
-payload/home/.config/Kingsoft/Office.conf	/home/pang/.config/Kingsoft/Office.conf	644	5f53702b5cfb3768f84807b0bd972178
-payload/home/.config/Kingsoft/WPSCloud.conf	/home/pang/.config/Kingsoft/WPSCloud.conf	644	bcbd70f9321c201fc1136e6184709d78
-payload/home/.config/Kingsoft/default.ini	/home/pang/.config/Kingsoft/default.ini	644	29f5382ce0fdbd432f57a8e7df3c9097
-payload/home/.config/Kingsoft/proxy.conf	/home/pang/.config/Kingsoft/proxy.conf	644	9d56e8669806b7dea684a1492b1872d5
-payload/home/.config/Kingsoft/qing.conf	/home/pang/.config/Kingsoft/qing.conf	644	ff2b7ea1982a4a2b9c7071516fca1a70
-payload/home/.config/Kingsoft/roamingdevice.conf	/home/pang/.config/Kingsoft/roamingdevice.conf	644	7cd4fe62b3fe4d98f1068f7aebb36f92
 payload/home/.config/btop/btop.conf	/home/pang/.config/btop/btop.conf	644	3a75a246282735b1a30de99150988e79
 payload/home/.config/btop/themes/noctalia.theme	/home/pang/.config/btop/themes/noctalia.theme	644	84c837becc82f7c04be755478fa89ef2
 payload/home/.config/environment.d/10-desktop.conf	/home/pang/.config/environment.d/10-desktop.conf	644	de80ab11ba03ebb877451060254bca23
@@ -36,7 +30,7 @@ payload/home/.config/gtk-4.0/settings.ini	/home/pang/.config/gtk-4.0/settings.in
 payload/home/.config/kdeglobals	/home/pang/.config/kdeglobals	644	5a8213dd3359c4bf1a7c6683809ab1fb
 payload/home/.config/kitty/kitty.conf	/home/pang/.config/kitty/kitty.conf	600	ef353a8bafcf55b6ec70e7641e5ab19e
 payload/home/.config/kitty/themes/noctalia.conf	/home/pang/.config/kitty/themes/noctalia.conf	644	5f316a7b24c98b21efe2bef057a68442
-payload/home/.config/mimeapps.list	/home/pang/.config/mimeapps.list	644	6f4b60e67d76ae167397cd0a76cb4ded
+payload/home/.config/mimeapps.list	/home/pang/.config/mimeapps.list	644	460c43e92443fbdb428780a267f13dfd
 payload/home/.config/mpv/input.conf	/home/pang/.config/mpv/input.conf	644	604af00ad0e5fc4b6a854f114ebf6eb2
 payload/home/.config/mpv/mpv.conf	/home/pang/.config/mpv/mpv.conf	644	a0fa7e33af397e440bfd04355a0c1c82
 payload/home/.config/mpv/script-opts/uosc.conf	/home/pang/.config/mpv/script-opts/uosc.conf	644	791458e60fe45d13f0f9d8c197f08a5c
@@ -77,7 +71,7 @@ payload/home/.config/systemd/user/rice-dnd.timer	/home/pang/.config/systemd/user
 payload/home/.config/user-dirs.dirs	/home/pang/.config/user-dirs.dirs	600	45c96841bc79b35d0d7b60cc328e11b2
 payload/home/.config/user-dirs.locale	/home/pang/.config/user-dirs.locale	644	0d61f8370cad1d412f80b84d143e1257
 payload/home/.config/zellij/config.kdl	/home/pang/.config/zellij/config.kdl	644	82125f67a4c84fd141aede902d48e10c
-payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	e73290bb783a4a29a2c19e127096306b
+payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	e09601c53f6afbdb044ff5aca3537344
 payload/home/.local/share/applications/qq.desktop	/home/pang/.local/share/applications/qq.desktop	644	a93b140354cb6f3ee0c6f3f86a2d9090
 payload/home/.local/share/applications/linuxqq-wayland-fix.desktop	/home/pang/.local/share/applications/linuxqq-wayland-fix.desktop	644	73afa243ba8c4f34e8426bbd1a8ae73d
 payload/home/Pictures/wallpapers/初雪.png	/home/pang/Pictures/wallpapers/初雪.png	600	6ce51e6481a10fba6ee5bcad1cf3b1fd
@@ -98,7 +92,7 @@ payload/home/noctalia-plugins/magnifier/tools/cursor-track/build.sh	/home/pang/n
 payload/home/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	644	f759bf7e2d623abb429c3d36f7d94947
 payload/home/scripts/desktop/fuzzel-askpass	/home/pang/scripts/desktop/fuzzel-askpass	755	f7f9570174741c06b78589b8eade07bc
 payload/home/scripts/desktop/gsudo	/home/pang/scripts/desktop/gsudo	755	7e2ac2fa9516a3335c138319417ea8d7
-payload/home/scripts/desktop/rice-aur	/home/pang/scripts/desktop/rice-aur	755	b23985db28773b90be190f0abcad89eb
+payload/home/scripts/desktop/rice-aur	/home/pang/scripts/desktop/rice-aur	755	027f6d168aed6dc23e795d70c32b7fbc
 payload/home/scripts/desktop/rice-dnd-auto	/home/pang/scripts/desktop/rice-dnd-auto	755	25cf89309f7c7f353ba775acb8374135
 payload/home/scripts/desktop/rice-doctor	/home/pang/scripts/desktop/rice-doctor	711	9d1c43e1ff86f75b046c060940004973
 payload/home/scripts/desktop/rice-fix-wallpaper	/home/pang/scripts/desktop/rice-fix-wallpaper	711	d5895f90482705ca652e06a8d4cb7d71
@@ -402,7 +396,7 @@ payload/system/usr/local/bin/rice-hotspot-net	/usr/local/bin/rice-hotspot-net	75
 payload/system/etc/sudoers.d/rice-hotspot	/etc/sudoers.d/rice-hotspot	440	bf0ac36300ed8661364c99ae9adea380
 payload/system/etc/systemd/system/rice-hotspot-net-sync.service	/etc/systemd/system/rice-hotspot-net-sync.service	644	2b4709eaf6d5918cb57ef9cfda13e4e3
 # ——— 2026-10-12 yazi 文件管理器：手写配置（配色交给 Noctalia 的「Yazi」社区模板，见 runtime-regenerated.tsv）———
-payload/home/.config/yazi/yazi.toml	/home/pang/.config/yazi/yazi.toml	644	f1471155217cb58d5b4a22deb4085ea7
+payload/home/.config/yazi/yazi.toml	/home/pang/.config/yazi/yazi.toml	644	fef22e0dc2a504c2f96fabffef98e456
 payload/home/.config/yazi/keymap.toml	/home/pang/.config/yazi/keymap.toml	644	87af875915d5ddd1c374a30209c5c4e0
 payload/home/.config/fish/functions/y.fish	/home/pang/.config/fish/functions/y.fish	644	5c379f6f90db586936b84985aa499647
 # ——— 以下 3 个是 Noctalia「Yazi」模板的产物（换壁纸/换调色板后重生成；12-verify 只核对存在）———

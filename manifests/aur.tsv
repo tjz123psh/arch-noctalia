@@ -14,9 +14,5 @@ obsidian-bin	aur	explicit
 opencode-bin	aur	explicit	
 papirus-folders	aur	explicit	改 Papirus 文件夹配色（Noctalia 的 papirus-icons 模板会调用它）
 pi-coding-agent-bin	aur	explicit	AI 编码代理 pi（终端 coding agent，预编译包；取代 grok-build-git）
-ttf-wps-fonts	aur	explicit	
 wechat-bin	aur	explicit	官方包重打包（替换 wechat-universal-bwrap）
-wps-office-cn	aur	explicit	
-wps-office-mime-cn	aur	explicit	
-wps-office-mui-zh-cn	aur	explicit	
 alacritty-smooth-cursor-git	aur	explicit	默认终端：Alacritty 平滑光标分支（provides/conflicts alacritty，装前确认未装官方 alacritty）

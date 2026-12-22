@@ -78,6 +78,8 @@ lazygit	extra
 lib32-mesa	multilib	drivers	
 lib32-nvidia-utils	multilib	drivers	
 libnotify	extra		
+libreoffice-fresh	extra		Office 套件
+libreoffice-fresh-zh-cn	extra		LibreOffice 简体中文语言包
 libva-nvidia-driver	extra	drivers	
 libva-utils	extra		
 libxres	extra		Wayland 剪贴板代理识别（linuxqq-wayland-fix 自检项）

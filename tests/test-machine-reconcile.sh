@@ -9,7 +9,7 @@
 #                                   加 AN_RECONCILE_STRICT=1 才判失败（当门禁用）。
 #   * seed 行（manifests/seed.tsv）只核对存在性——用户会编辑，重跑不覆盖；
 #   * runtime 行（manifests/runtime-regenerated.tsv）只核对存在性——安装后由桌面/程序
-#     自己改写（Noctalia 主题产物、WPS 配置…），与快照不同是设计预期：单独计数、不判失败；
+#     自己改写（Noctalia 主题产物、登录背景…），与快照不同是设计预期：单独计数、不判失败；
 #   * 豁免：/boot/*（ESP 未挂载时）、由 hook/ACL 管理的 /etc/nwg-hello/background.png。
 # 这两份名单要和清单同步：新出现的「设计内改写」补进 runtime 列表，否则严格模式会把
 # 预期内的变化当失败（2026-10-12 修：runtime 行此前仍按 md5 对账，严格模式必然失败）。
