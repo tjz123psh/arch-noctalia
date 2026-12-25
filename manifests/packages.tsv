@@ -112,7 +112,9 @@ nvidia-settings	extra	drivers
 nvidia-utils	extra	drivers	
 nwg-hello	extra	desktop	
 nwg-look	extra		
+obsidian	extra		Markdown 知识库/笔记应用（官方 extra 包，使用系统 electron）
 open-vm-tools	extra	vmware-guest	仅 VMware 客户机（module 触发；物理机不装，VM 验收测试用）
+opencode	extra		终端 AI 编程代理（官方 extra 包）
 opencv	extra		
 openssh	core		
 os-prober	extra		

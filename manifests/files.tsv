@@ -71,7 +71,7 @@ payload/home/.config/systemd/user/rice-dnd.timer	/home/pang/.config/systemd/user
 payload/home/.config/user-dirs.dirs	/home/pang/.config/user-dirs.dirs	600	45c96841bc79b35d0d7b60cc328e11b2
 payload/home/.config/user-dirs.locale	/home/pang/.config/user-dirs.locale	644	0d61f8370cad1d412f80b84d143e1257
 payload/home/.config/zellij/config.kdl	/home/pang/.config/zellij/config.kdl	644	82125f67a4c84fd141aede902d48e10c
-payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	44b5427dd8e13b64134d681cba7e8a73
+payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	7f048f95a281c841eb1fc662dd3f4ee3
 payload/home/.local/share/applications/qq.desktop	/home/pang/.local/share/applications/qq.desktop	644	a93b140354cb6f3ee0c6f3f86a2d9090
 payload/home/.local/share/applications/linuxqq-wayland-fix.desktop	/home/pang/.local/share/applications/linuxqq-wayland-fix.desktop	644	73afa243ba8c4f34e8426bbd1a8ae73d
 payload/home/Pictures/wallpapers/初雪.png	/home/pang/Pictures/wallpapers/初雪.png	600	6ce51e6481a10fba6ee5bcad1cf3b1fd
@@ -92,7 +92,7 @@ payload/home/noctalia-plugins/magnifier/tools/cursor-track/build.sh	/home/pang/n
 payload/home/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	/home/pang/noctalia-plugins/magnifier/tools/cursor-track/cursor-track.c	644	f759bf7e2d623abb429c3d36f7d94947
 payload/home/scripts/desktop/fuzzel-askpass	/home/pang/scripts/desktop/fuzzel-askpass	755	f7f9570174741c06b78589b8eade07bc
 payload/home/scripts/desktop/gsudo	/home/pang/scripts/desktop/gsudo	755	7e2ac2fa9516a3335c138319417ea8d7
-payload/home/scripts/desktop/rice-aur	/home/pang/scripts/desktop/rice-aur	755	027f6d168aed6dc23e795d70c32b7fbc
+payload/home/scripts/desktop/rice-aur	/home/pang/scripts/desktop/rice-aur	755	501c4b57a42cc65e8ae8b0ae7b166e4a
 payload/home/scripts/desktop/rice-dnd-auto	/home/pang/scripts/desktop/rice-dnd-auto	755	25cf89309f7c7f353ba775acb8374135
 payload/home/scripts/desktop/rice-doctor	/home/pang/scripts/desktop/rice-doctor	711	9d1c43e1ff86f75b046c060940004973
 payload/home/scripts/desktop/rice-fix-wallpaper	/home/pang/scripts/desktop/rice-fix-wallpaper	711	d5895f90482705ca652e06a8d4cb7d71
@@ -127,7 +127,7 @@ payload/home/scripts/maintenance/pacnew-check	/home/pang/scripts/maintenance/pac
 payload/home/scripts/maintenance/post-update-check	/home/pang/scripts/maintenance/post-update-check	755	50e06145b99553874ef470fc058c5c8a
 payload/home/scripts/maintenance/quickload	/home/pang/scripts/maintenance/quickload	755	ab62341b4dce01b3a1401ea433698fe8
 payload/home/scripts/maintenance/quicksave	/home/pang/scripts/maintenance/quicksave	755	e087cbeef9b62338ae3aead11582f6ed
-payload/home/scripts/maintenance/recommend-check	/home/pang/scripts/maintenance/recommend-check	755	cb67f028461ea9bd3793c9b4d822502b
+payload/home/scripts/maintenance/recommend-check	/home/pang/scripts/maintenance/recommend-check	755	07d545b847e624154a827df71603fd6c
 payload/home/scripts/maintenance/review/README.md	/home/pang/scripts/maintenance/review/README.md	600	1bdf2b9274a0dc01083df4173621356c
 payload/home/scripts/maintenance/review/backup.md	/home/pang/scripts/maintenance/review/backup.md	644	8408e10298ae3bb619d21ab373f9322f
 payload/home/scripts/maintenance/review/diagnostics.md	/home/pang/scripts/maintenance/review/diagnostics.md	644	483d72fafad8fe0803277dba68b4d2cc

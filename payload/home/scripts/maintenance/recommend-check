@@ -319,11 +319,11 @@ main() {
 
   panel "AUR 审查 / AI 可选项" ""
   if have opencode; then
-    ui_panel_stat ok "[可选] opencode-bin — paru-ui AUR 审查"
+    ui_panel_stat ok "[可选] opencode — paru-ui AUR 审查"
     reason_line "paru-ui -c 和 AUR 安装前审查会调用 opencode；官方仓库包不走这套提示词。"
   else
-    ui_panel_stat info "[可选] opencode-bin — paru-ui AUR 审查"
-    reason_line "需要 AUR 审查时安装：paru -S --needed opencode-bin"
+    ui_panel_stat info "[可选] opencode — paru-ui AUR 审查"
+    reason_line "需要 AUR 审查时安装：sudo pacman -S --needed opencode"
   fi
 
   if [[ -f "$HOME/scripts/share/prompts/aur-review.md" ]]; then

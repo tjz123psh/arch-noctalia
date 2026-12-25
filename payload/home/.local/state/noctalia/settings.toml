@@ -162,7 +162,7 @@ pinned = [
     "org.gnome.Nautilus",
     "libreoffice-startcenter",
     "transmission-gtk",
-    "md.obsidian.Obsidian",
+    "obsidian",
     "wechat",
     "linuxqq-wayland-fix",
     "com.follow.clash"

@@ -1,7 +1,7 @@
 #!/bin/bash
 # rice-aur — 从 AUR 安装 / 更新包（不依赖任何 AUR 助手）
 #
-#   rice-aur obsidian-bin           安装或更新
+#   rice-aur wechat-bin             安装或更新
 #   rice-aur -s 关键词               搜索 AUR
 #
 # 说明：本机 pacman 是 7.x（libalpm.so.16），预编译的 paru-bin/yay-bin 都是给
