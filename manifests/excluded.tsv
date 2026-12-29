@@ -145,14 +145,12 @@ file	/home/pang/.bashrc	未自定义（与 /etc/skel 同 md5）
 file	/home/pang/.bash_logout	未自定义（与 /etc/skel 同 md5）
 pattern	/home/pang/.{cache,npm,m2,gradle}/**	各工具自管的缓存与依赖目录（不入仓）
 # ——— 2026-10-10 家目录余项补账（用户决定：均为不纳入管理 / 自行安装）———
-dir	/home/pang/.copilot	自行安装（GitHub Copilot CLI 数据）
-dir	/home/pang/.dotnet	运行时数据（.NET，工具自管）
 dir	/home/pang/.nv	NVIDIA 工具目录（驱动/工具自建）
 dir	/home/pang/.redhat	Red Hat 兼容目录（工具生成，空壳）
 dir	/home/pang/.sts4	自行安装（Spring Tool Suite 4 数据）
 dir	/home/pang/.xwechat	自行安装（微信数据，约 267M）
 dir	/home/pang/.dsh	安全：DSH 会话与附件数据（约 1.6G，含会话内容与凭据，绝不入公开仓库）；其中 ~/.dsh/skills 放 2 个 DSH 专属技能（dsh-upgrade、dsh-plugin-management）
-file	/home/pang/.sys1og.conf	来源不明（疑似工具把 syslog 误写成 sys1og；内容是 UUID+二进制），不入仓
+file	/home/pang/.sys1og.conf	wechat-bin 启动时自动生成的 UUID 文件（删后重启微信会重建），不入仓
 dir	/home/pang/Downloads	个人数据目录（自行维护）
 dir	/home/pang/Projects	个人项目目录（约 3.2G，自行维护；本安装器源码就在其中）
 dir	/home/pang/Videos	个人视频目录（约 51M）

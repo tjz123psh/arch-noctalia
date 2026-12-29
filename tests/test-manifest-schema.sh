@@ -23,7 +23,7 @@ count_lock "$M/packages.tsv" 183 "packages.tsv"
 count_lock "$M/aur.tsv" 11 "aur.tsv"
 count_lock "$M/bin-links.tsv" 19 "bin-links.tsv"
 count_lock "$M/seed.tsv" 36 "seed.tsv"
-count_lock "$M/excluded.tsv" 145 "excluded.tsv"
+count_lock "$M/excluded.tsv" 143 "excluded.tsv"
 count_lock "$M/runtime-regenerated.tsv" 24 "runtime-regenerated.tsv"
 count_lock "$M/machine-local.tsv" 6 "machine-local.tsv"
 
@@ -161,4 +161,4 @@ if [[ -s "$errs" ]]; then
   echo "test-manifest-schema: FAIL ($(wc -l < "$errs") problem(s))"
   exit 1
 fi
-echo "ok: 8 manifests (420/183/11/19/36/145/24/6 rows) match the column/format/value/whitelist rules"
+echo "ok: 8 manifests (420/183/11/19/36/143/24/6 rows) match the column/format/value/whitelist rules"
