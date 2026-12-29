@@ -66,7 +66,6 @@ gvfs-nfs	extra
 gvfs-smb	extra		
 hardinfo2	extra		硬件信息/诊断一体化 GUI（设备树、CPU/内存/磁盘、传感器、跑分，可导出报告）；替代 KDE 信息中心（kinfocenter），自带 iperf3/sysbench/dmidecode/usbutils 后端
 imagemagick	extra		
-inter-font	extra		侧栏界面字体：Inter（cv01/ss03/tnum），中文回落 Noto Sans CJK
 inotify-tools	extra		
 iw	extra		Wi-Fi 排障：iw reg get / iw phy info（热点频段与管制域检查）
 jdk25-openjdk	extra		
@@ -113,7 +112,6 @@ nvidia-utils	extra	drivers
 nwg-hello	extra	desktop	
 nwg-look	extra		
 obsidian	extra		Markdown 知识库/笔记应用（官方 extra 包，使用系统 electron）
-open-vm-tools	extra	vmware-guest	仅 VMware 客户机（module 触发；物理机不装，VM 验收测试用）
 opencode	extra		终端 AI 编程代理（官方 extra 包）
 opencv	extra		
 openssh	core		
