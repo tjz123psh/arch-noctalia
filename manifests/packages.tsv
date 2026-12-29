@@ -164,6 +164,7 @@ vulkan-tools	extra	drivers
 wayland-protocols	extra		
 wayland-utils	extra		
 wf-recorder	extra		
+winc	extra		轻量桌面代码编辑器（官方 extra 包）
 wireless-regdb	extra		5GHz 热点必需：提供 /lib/firmware/regulatory.db，配合 /etc/modprobe.d/cfg80211-regdom.conf 把管制域设为 CN（缺它内核停在 world 域、5GHz 禁主动发射 → AP 随机起不来）
 wireplumber	extra		
 wl-clipboard	extra		
