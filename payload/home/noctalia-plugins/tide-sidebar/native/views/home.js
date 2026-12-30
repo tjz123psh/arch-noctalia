@@ -269,8 +269,8 @@ function editorChoice(config) {
     for (const [bin, label] of [['code', 'Code'], ['codium', 'VSCodium'], ['zed', 'Zed']]) {
         if (present(bin)) return {command: bin, label};
     }
-    if (present('alacritty') && present('nvim')) {
-        return {command: 'alacritty -e nvim', label: 'nvim'};
+    if (present('kitty') && present('nvim')) {
+        return {command: 'kitty -e nvim', label: 'nvim'};
     }
     return null;
 }
@@ -580,9 +580,9 @@ export function createHome(ctx) {
                 row.append(meta);
 
                 const resolved = resolvePath(project.path);
-                if (present('alacritty')) {
+                if (present('kitty')) {
                     const term = ui.button('终端', null, () => {
-                        if (launch('alacritty --working-directory', resolved)) {
+                        if (launch('kitty --directory', resolved)) {
                             if (ctx.toast) ctx.toast('已在终端打开 ' + (project.name || resolved));
                         } else if (ctx.toast) ctx.toast('无法启动终端', true);
                     }, ['launcher-action-pill', 'soft-button']);

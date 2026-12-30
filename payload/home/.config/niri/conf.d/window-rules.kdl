@@ -50,7 +50,7 @@ window-rule {
     default-window-height { fixed 680; }
 }
 
-// 快捷键速查浮层（Super+/ 呼出；alacritty + fzf）
+// 快捷键速查浮层（Super+Shift+/ 呼出；kitty + fzf）
 window-rule {
     match app-id="niri-keys"
     open-floating true
@@ -58,7 +58,7 @@ window-rule {
     default-window-height { fixed 600; }
 }
 
-// 退出确认菜单（Super+Shift+E 呼出；alacritty + fzf）
+// 退出确认菜单（Super+Shift+E 呼出；kitty + fzf）
 window-rule {
     match app-id="niri-quit"
     open-floating true
@@ -68,7 +68,7 @@ window-rule {
     draw-border-with-background false
 }
 
-// 维护菜单（Super+Shift+C 呼出；alacritty + term-menu）
+// 维护菜单（Super+Shift+C 呼出；kitty + term-menu）
 window-rule {
     match app-id="term-menu"
     open-floating true
@@ -89,3 +89,16 @@ window-rule {
     match app-id=r#"^mpv$"#
     open-floating true
 }
+
+// ── niri 26.12 隐私/防抢焦点模板（按需取消注释并填 app-id） ─────────
+// 防止后台应用弹窗抢焦点（可选值："ignore" / "set-urgent" / "focus"）
+// window-rule {
+//     match app-id=r#"^wechat$"#
+//     on-xdg-activate "set-urgent"
+// }
+//
+// 共享屏幕时彻底隐藏窗口（而非黑块；注意底层窗口可能露出，慎用于全屏遮挡敏感信息）
+// window-rule {
+//     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+//     block-out-from "screencast" kind="hide"
+// }

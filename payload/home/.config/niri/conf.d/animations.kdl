@@ -25,29 +25,7 @@ animations {
     window-open {
         duration-ms 460
         curve "linear"
-        custom-shader r"
-            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
-                float t = clamp(niri_clamped_progress, 0.0, 1.0);
-                float u = t * t - 1.0;
-                float grow = 1.0 + 3.3 * u * u * u + 2.3 * u * u;
-
-                vec2 scale = mix(vec2(0.88, 0.84), vec2(1.0), grow);
-                vec2 offset = vec2(0.0, 32.0 * (1.0 - grow) / max(size_geo.y, 1.0));
-                vec2 sample_geo = (coords_geo.xy - vec2(0.5) - offset) / scale + vec2(0.5);
-                coords_geo = vec3(sample_geo, 1.0);
-                vec3 coords_tex = niri_geo_to_tex * coords_geo;
-
-                vec4 color = vec4(0.0);
-                if (0.0 <= coords_geo.x && coords_geo.x <= 1.0
-                        && 0.0 <= coords_geo.y && coords_geo.y <= 1.0) {
-                    color = texture2D(niri_tex, coords_tex.xy);
-                }
-
-                // 约147ms显清楚，余下的舒展和回弹都可见；保持预乘透明度。
-                float opacity = smoothstep(0.0, 0.32, t);
-                return color * opacity;
-            }
-        "
+        custom-shader path="./shaders/window-open.glsl"
     }
 
     // 关闭不是打开倒放：340ms向下轻收，前约75ms保留原不透明度，再连续淡出。
@@ -55,23 +33,7 @@ animations {
     window-close {
         duration-ms 340
         curve "linear"
-        custom-shader r"
-            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
-                float t = clamp(niri_clamped_progress, 0.0, 1.0);
-                float shrink = smoothstep(0.0, 1.0, t);
-
-                vec2 scale = mix(vec2(1.0), vec2(0.84, 0.90), shrink);
-                scale.y -= 0.048 * shrink * (1.0 - shrink);
-                vec2 offset = vec2(0.0, 30.0 * shrink / max(size_geo.y, 1.0));
-                coords_geo = vec3((coords_geo.xy - vec2(0.5) - offset) / scale + vec2(0.5), 1.0);
-                vec3 coords_tex = niri_geo_to_tex * coords_geo;
-                vec4 color = texture2D(niri_tex, coords_tex.xy);
-
-                // 中途仍保留约71%原不透明度，让收拢过程看得清，不留长透明尾巴。
-                float opacity = 1.0 - smoothstep(0.22, 1.0, t);
-                return color * opacity;
-            }
-        "
+        custom-shader path="./shaders/window-close.glsl"
     }
 
     // 本机 resize-v1：最大化/还原及尺寸变化，用更舒展的原生弹簧。

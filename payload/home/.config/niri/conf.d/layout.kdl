@@ -5,6 +5,7 @@ layout {
     center-focused-column "never"
     always-center-single-column
     empty-workspace-above-first
+    fullscreen-backdrop-color "transparent"
 
     default-column-width { proportion 0.5; }
     preset-column-widths {

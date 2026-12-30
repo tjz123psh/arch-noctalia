@@ -6,7 +6,7 @@ binds {
     // ===== 系统工具 =====
 
     // Ctrl+Alt+Delete: 打开任务管理器（btop）
-    Ctrl+Alt+Delete hotkey-overlay-title="任务管理器" { spawn "alacritty" "--class" "btop" "-e" "btop"; }
+    Ctrl+Alt+Delete hotkey-overlay-title="任务管理器" { spawn "kitty" "--class" "btop" "-e" "btop"; }
 
     // --- 应用启动器 ---
     // Super+O: 打开 fuzzel 应用启动器（美化版，两会话通用）
@@ -52,8 +52,8 @@ binds {
     // 调高音量 3%
     XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
 
-    // 触摸板开关（Fn+F10 / XF86TouchpadToggle；改写 touchpad-state.kdl 的 off 行后重载配置）
-    XF86TouchpadToggle allow-when-locked=true hotkey-overlay-title="开关触摸板" { spawn "/home/pang/.config/niri/scripts/niri-touchpad-toggle"; }
+    // 触摸板开关（Fn+F10 / XF86TouchpadToggle；niri 26.12 原生动作，不再改写 touchpad-state.kdl）
+    XF86TouchpadToggle hotkey-overlay-title="开关触摸板" { toggle-touchpad; }
     // 屏幕亮度（Fn 亮度键；brightnessctl，5% 步进）
     XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="调高亮度" { spawn "brightnessctl" "-n" "set" "5%+"; }
     XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="调低亮度" { spawn "brightnessctl" "-n" "set" "5%-"; }
@@ -92,6 +92,9 @@ binds {
     // Super+Ctrl+I/U: 将当前列移到上方/下方工作区
     Mod+Ctrl+I hotkey-overlay-title="将当前列移到上方工作区" { move-column-to-workspace-up; }
     Mod+Ctrl+U hotkey-overlay-title="将当前列移到下方工作区" { move-column-to-workspace-down; }
+    // Super+Ctrl+Shift+U/I: 在上方/下方新建工作区并移入当前列
+    Mod+Ctrl+Shift+U hotkey-overlay-title="移到上方新建工作区" { move-column-to-new-workspace-above; }
+    Mod+Ctrl+Shift+I hotkey-overlay-title="移到下方新建工作区" { move-column-to-new-workspace-below; }
     // Super+Ctrl+滚轮: 将当前列移到下方/上方工作区（滚轮版）
     Mod+Ctrl+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="将当前列移到下方工作区" { move-column-to-workspace-down; }
     Mod+Ctrl+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="将当前列移到上方工作区" { move-column-to-workspace-up; }
@@ -121,8 +124,9 @@ binds {
     // ===== 窗口操作 =====
 
     // --- 关闭窗口 ---
-    // Super+Q: 关闭当前窗口
+    // Super+Q / Alt+F4: 关闭当前窗口
     Mod+Q repeat=false hotkey-overlay-title="关闭当前窗口" { close-window; }
+    Alt+F4 repeat=false hotkey-overlay-title="关闭当前窗口" { close-window; }
     // Super+F4 / Super+Shift+F4: 强杀窗口 / 连进程树（鼠标点击目标）
     Mod+F4 hotkey-overlay-title="强杀窗口" repeat=false { spawn "/home/pang/.config/niri/scripts/niri-force-kill-window"; }
     Mod+Shift+F4 hotkey-overlay-title="强杀进程树" repeat=false { spawn "/home/pang/.config/niri/scripts/niri-force-kill-window" "-f"; }
@@ -140,12 +144,12 @@ binds {
     Mod+BracketRight hotkey-overlay-title="当前窗口向右并排 / 或向右弹出" { consume-or-expel-window-right; }
 
     // --- 终端 ---
-    // Super+Enter: 打开终端（alacritty；kitty 仅作备用终端）
-    Mod+Return hotkey-overlay-title="打开终端" { spawn "alacritty" "-e" "fish"; }
+    // Super+Enter: 打开终端（kitty）
+    Mod+Return hotkey-overlay-title="打开终端" { spawn "kitty" "-e" "fish"; }
     // Super+B: 从剪贴板读 B 站链接并在 mpv 浮动窗口播放
     Mod+B hotkey-overlay-title="B站播放" { spawn-sh "/home/pang/bin/b23"; }
-    // Super+/: 临时浮动终端（alacritty，class=quickterminal 由窗口规则接手）
-    Mod+Slash hotkey-overlay-title="浮动终端" { spawn "alacritty" "--class" "quickterminal"; }
+    // Super+/: 临时浮动终端（独立实例，不干扰当前工作区布局）
+    Mod+Slash hotkey-overlay-title="浮动终端" { spawn "kitty" "--single-instance" "--class" "quickterminal"; }
 
     // --- 居中/展开列 ---
     // Super+C: 居中当前列
@@ -270,23 +274,29 @@ binds {
     // Super+Shift+D: 重新生成测试配置并载入（进“测试模式”：全部快捷键禁用，只留这个键返回）。
     // 具体逻辑在 scripts/niri-vmtest-enter：生成 → 校验 → 载入 → 弹通知；任一步失败都不切换并弹失败通知。
     Mod+Shift+D hotkey-overlay-title="测试模式（重新生成并进入）" { spawn-sh "$HOME/.config/niri/scripts/niri-vmtest-enter"; }
-    // Super+D: 打开/关闭窗口概览（所有窗口一览）
-    Mod+D repeat=false hotkey-overlay-title="打开/关闭窗口概览" { toggle-overview; }
+    // Super 单按松开: 打开/关闭窗口概览（组合键不受影响）
+    Super hotkey-overlay-title="打开/关闭窗口概览" {
+        release { toggle-overview; }
+    }
     // Super+Esc: 切换快捷键抑制模式（临时禁用 niri 快捷键，方便在虚拟机/游戏中使用）
     Mod+Escape allow-inhibiting=false hotkey-overlay-title="切换快捷键抑制模式" { toggle-keyboard-shortcuts-inhibit; }
-    // Super+Shift+/: 快捷键速查（alacritty + fzf：可搜索、分组着色；原版浮层已弃用）
+    // Super+Shift+/: 快捷键速查（kitty + fzf：可搜索、分组着色；原版浮层已弃用）
     Mod+Shift+Slash hotkey-overlay-title="快捷键速查" { spawn-sh "exec ~/.local/bin/niri-keys"; }
-    // Super+Tab: 打开/关闭窗口概览（同 Super+D）
+    // Super+Tab: 打开/关闭窗口概览（备用）
     Mod+Tab repeat=false hotkey-overlay-title="打开/关闭窗口概览" { toggle-overview; }
 
-    // ===== 录屏与取色 =====
+    // ===== 录屏、投屏与取色 =====
     Alt+Shift+C hotkey-overlay-title="取色器（屏幕拾色）" { spawn "noctalia" "msg" "color-pick"; }
+    // 动态录屏/投屏目标（OBS / 会议共享时快速切换）
+    Mod+Alt+M hotkey-overlay-title="投屏目标设为当前显示器" { set-dynamic-cast-monitor; }
+    Mod+Alt+W hotkey-overlay-title="投屏目标设为当前窗口" { set-dynamic-cast-window; }
+    Mod+Alt+C hotkey-overlay-title="清除动态投屏目标" { clear-dynamic-cast-target; }
 
     // ===== 其他工具 =====
     // Ctrl+Shift+R  重命名工作区（niri 有 set-workspace-name，待 fuzzel 提示脚本）
     // Mod+Shift+W   创建窗口规则（DMS 图形编辑器；niri 侧手写规则）
     // Super+Shift+C: 打开维护终端菜单
-    Mod+Shift+C hotkey-overlay-title="维护菜单" { spawn-sh "alacritty --class=term-menu -e $HOME/scripts/maintenance/term-menu"; }
+    Mod+Shift+C hotkey-overlay-title="维护菜单" { spawn-sh "kitty --class=term-menu --override initial_window_width=1600 --override initial_window_height=1000 -e $HOME/scripts/maintenance/term-menu"; }
     // Super+A: 放大镜（原生服务切换；panel-toggle 仍保留兼容）
     Mod+A repeat=false hotkey-overlay-title="放大镜" { spawn "noctalia" "msg" "plugin" "pang/magnifier:service" "all" "toggle"; }
     Alt+F6 hotkey-overlay-title="录屏菜单（fuzzel）" { spawn-sh "$HOME/scripts/media/screenrec-menu"; }

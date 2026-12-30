@@ -137,6 +137,7 @@ rog-control-center	extra	drivers
 rsync	extra		
 rust	extra		
 seatd	extra		
+shader-slang	extra		kitty custom_shaders（cursor-trail-motion-blur）运行时编译所需 slangc
 shellcheck	extra		
 slurp	extra		
 smartmontools	extra		

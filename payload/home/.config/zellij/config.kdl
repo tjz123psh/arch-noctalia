@@ -316,9 +316,9 @@ terminal {
 
 // ── 主题：跟随 Noctalia 壁纸色板 ────────────────────────────────
 // Zellij 0.46 自带的 default 主题把窗格背景画成 #0b0b0b（近黑），
-// 即使 Alacritty 开了透明度也会糊成一块黑底。这里把背景设成与终端
+// 即使终端开了透明度也会糊成一块黑底。这里把背景设成与终端
 // 主题完全相同的 #1a1111，窗格就能透出 Niri 的毛玻璃效果。
-// 颜色取自 ~/.config/alacritty/themes/noctalia.toml（Noctalia 生成）。
+// 颜色取自 Noctalia 生成的终端主题（kitty/themes/noctalia.conf）。
 themes {
     noctalia {
         text_unselected {
