@@ -18,10 +18,10 @@ count_lock() { # $1=file $2=expected $3=label
   local n; n="$(cnt "$1")"
   [[ "$n" == "$2" ]] || note "$3 row count: $n (locked at $2) — intentional changes must update this test"
 }
-count_lock "$M/files.tsv" 421 "files.tsv"
+count_lock "$M/files.tsv" 422 "files.tsv"
 count_lock "$M/packages.tsv" 181 "packages.tsv"
 count_lock "$M/aur.tsv" 10 "aur.tsv"
-count_lock "$M/bin-links.tsv" 19 "bin-links.tsv"
+count_lock "$M/bin-links.tsv" 20 "bin-links.tsv"
 count_lock "$M/seed.tsv" 35 "seed.tsv"
 count_lock "$M/excluded.tsv" 143 "excluded.tsv"
 count_lock "$M/runtime-regenerated.tsv" 24 "runtime-regenerated.tsv"
@@ -161,4 +161,4 @@ if [[ -s "$errs" ]]; then
   echo "test-manifest-schema: FAIL ($(wc -l < "$errs") problem(s))"
   exit 1
 fi
-echo "ok: 8 manifests (421/181/10/19/35/143/24/6 rows) match the column/format/value/whitelist rules"
+echo "ok: 8 manifests (422/181/10/20/35/143/24/6 rows) match the column/format/value/whitelist rules"

@@ -12,19 +12,19 @@ order = [ "default" ]
     border = "primary"
     border_width = 1.0
     capsule = true
-    capsule_border_width = 1.5
-    capsule_fill = "on_secondary"
-    capsule_opacity = 0.36999999172985554
-    capsule_padding = 7.0
-    capsule_thickness = 0.71999998763203621
+    capsule_border_width = 1.0
+    capsule_fill = "surface_container"
+    capsule_opacity = 0.38
+    capsule_padding = 9.0
+    capsule_thickness = 0.76
     center = [ "datetime", "weather" ]
     concave_edge_corners = true
     contact_shadow = false
     enabled = true
     end = [ "group:sys", "group:status", "group:tools", "session" ]
-    font_family = "Noto Serif Tibetan"
+    font_family = "Noto Sans CJK SC"
     font_scale = 1.0
-    font_weight = 500
+    font_weight = 600
     hover_highlight = true
     layer = "auto"
     margin_edge = 8
@@ -43,29 +43,31 @@ order = [ "default" ]
     show_on_workspace_switch = true
     smart_auto_hide = false
     start = [ "launcher", "workspaces", "active_window", "media", "audio_visualizer" ]
-    thickness = 36
-    widget_spacing = 12
+    thickness = 38
+    widget_spacing = 10
 
-        [bar.default.dead_zone]
+        [bar.default.dead_zone.actions]
+        scroll_down = "workspace-switch next"
+        scroll_up = "workspace-switch prev"
 
         [[bar.default.capsule_group]]
-        fill = "on_secondary"
+        fill = "surface_container"
         id = "sys"
         members = [ "cpu", "ram", "disk" ]
-        opacity = 0.36999999172985554
-        padding = 8.0
-        widget_spacing = 6
+        opacity = 0.38
+        padding = 10.0
+        widget_spacing = 12
 
         [[bar.default.capsule_group]]
-        fill = "on_secondary"
+        fill = "surface_container"
         id = "status"
         members = [ "tray", "network", "volume", "brightness", "battery", "bluetooth" ]
-        opacity = 0.36999999172985554
-        padding = 8.0
+        opacity = 0.38
+        padding = 10.0
         widget_spacing = 8
 
         [[bar.default.capsule_group]]
-        fill = "on_secondary"
+        fill = "surface_container"
         id = "tools"
         members = [
             "privacy",
@@ -77,8 +79,8 @@ order = [ "default" ]
             "nightlight",
             "control-center"
         ]
-        opacity = 0.36999999172985554
-        padding = 8.0
+        opacity = 0.38
+        padding = 10.0
         widget_spacing = 8
 
 [control_center]
@@ -475,7 +477,7 @@ wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "starship" ]
-    community_ids = [ "fuzzel", "fcitx5", "fastfetch", "papirus-icons", "yazi" ]
+    community_ids = [ "fuzzel", "fastfetch", "papirus-icons", "yazi" ]
     enable_community_templates = true
 
 [wallpaper]
@@ -502,29 +504,26 @@ show_count = false
 status_mode = "hidden"
 
 [widget.active_window]
-color = "#f0dedecc"
 font_scale = 1.0
-max_length = 210
-min_length = 70
+max_length = 220
+min_length = 60
 type = "active_window"
 
 [widget.audio_visualizer]
-bands = 20
+bands = 18
 color_1 = "primary"
 color_2 = "secondary"
 show_wave = true
 type = "audio_visualizer"
-width = 72
+width = 64
 
 [widget.battery]
 capsule = false
-color = "#f0dedecc"
 show_label = false
 type = "battery"
 
 [widget.bluetooth]
 capsule = false
-color = "#f0dedecc"
 show_label = false
 type = "bluetooth"
 
@@ -535,29 +534,25 @@ type = "brightness"
 
 [widget.clipboard]
 capsule = false
-color = "#f0dedecc"
 type = "clipboard"
 
 [widget.color-picker]
-color = "#f0dedecc"
 glyph = "palette"
 type = "color_picker"
 
 [widget.control-center]
 capsule = false
-color = "#f0dedecc"
 type = "control-center"
 
 [widget.cpu]
 capsule = false
-color = "#f0dedecc"
 font_scale = 1.0
-label_min_width = 36
+label_min_width = 0
 show_glyph = true
 show_value = true
 stat = "cpu_usage"
 type = "sysmon"
-visualization = "gauge"
+visualization = "none"
 
 [widget.datedisp]
 color = "#f0dede94"
@@ -568,20 +563,19 @@ type = "clock"
 
 [widget.datetime]
 font_scale = 1.0
-font_weight = 500
-format = "{:%H:%M}   {:%m/%d %A}"
+font_weight = 600
+format = "{:%H:%M}  {:%m/%d %A}"
 type = "clock"
 
 [widget.disk]
 capsule = false
-color = "#f0dedecc"
 font_scale = 1.0
-label_min_width = 36
+label_min_width = 0
 show_glyph = true
 show_value = true
 stat = "disk_used_pct"
 type = "sysmon"
-visualization = "gauge"
+visualization = "none"
 
 [widget.launcher]
 capsule = false
@@ -589,17 +583,15 @@ type = "launcher"
 
 [widget.media]
 circular_album_art = true
-color = "#f0dedecc"
 font_scale = 1.0
 hide_when_no_media = true
-max_length = 170
+max_length = 190
 min_length = 60
-title_scroll = "while_playing"
+title_scroll = "none"
 type = "media"
 
 [widget.network]
 capsule = false
-color = "#f0dedecc"
 show_label = false
 type = "network"
 
@@ -608,35 +600,30 @@ type = "nightlight"
 
 [widget.notifications]
 capsule = false
-color = "#f0dedecc"
 type = "notifications"
 
 [widget.privacy]
 active_color = "error"
 hide_inactive = true
 icon_spacing = 6
-inactive_color = "#f0dedecc"
 type = "privacy"
 
 [widget.ram]
 capsule = false
-color = "#f0dedecc"
 font_scale = 1.0
-label_min_width = 36
+label_min_width = 0
 show_glyph = true
 show_value = true
 stat = "ram_pct"
 type = "sysmon"
-visualization = "gauge"
+visualization = "none"
 
 [widget.screenshot]
-color = "#f0dedecc"
 glyph = "screenshot"
 type = "screenshot"
 
 [widget.session]
-capsule = false
-color = "#f0dedecc"
+capsule = true
 type = "session"
 
 [widget.tray]
@@ -646,13 +633,11 @@ type = "tray"
 
 [widget.volume]
 capsule = false
-color = "#f0dedecc"
 device = "output"
 show_label = false
 type = "volume"
 
 [widget.weather]
-color = "#209fb5"
 font_scale = 1.0
 max_length = 180
 show_condition = true

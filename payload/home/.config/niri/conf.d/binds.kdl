@@ -145,7 +145,7 @@ binds {
 
     // --- 终端 ---
     // Super+Enter: 打开终端（kitty）
-    Mod+Return hotkey-overlay-title="打开终端" { spawn "kitty" "-e" "fish"; }
+    Mod+Return hotkey-overlay-title="打开终端" { spawn "kitty" "--single-instance" "--instance-group" "main"; }
     // Super+B: 从剪贴板读 B 站链接并在 mpv 浮动窗口播放
     Mod+B hotkey-overlay-title="B站播放" { spawn-sh "/home/pang/bin/b23"; }
     // Super+/: 临时浮动终端（独立实例，不干扰当前工作区布局）
@@ -278,6 +278,8 @@ binds {
     Super hotkey-overlay-title="打开/关闭窗口概览" {
         release { toggle-overview; }
     }
+    // Super+D: 无弹窗直接切回上一个聚焦的窗口（A <-> B 横跳）
+    Mod+D repeat=false hotkey-overlay-title="切回上一个窗口" { focus-window-previous; }
     // Super+Esc: 切换快捷键抑制模式（临时禁用 niri 快捷键，方便在虚拟机/游戏中使用）
     Mod+Escape allow-inhibiting=false hotkey-overlay-title="切换快捷键抑制模式" { toggle-keyboard-shortcuts-inhibit; }
     // Super+Shift+/: 快捷键速查（kitty + fzf：可搜索、分组着色；原版浮层已弃用）

@@ -277,8 +277,8 @@ headerbar > windowhandle { background-color: @headerbar_bg_color; background-ima
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   文件管理器（Nautilus / 文件）—— 和任务中心同一套毛玻璃
-   · 作用域 .nautilus-window，只影响文件管理器，别的 GTK 程序不受影响。
+   文件管理器（Nautilus / 文件 + 外部软件呼出的 FileChooser 选择器）
+   · 作用域 .nautilus-window 与 .nautilus-file-chooser，别的 GTK 程序不受影响。
    · niri 全局窗口规则已有 background-effect { xray true; blur true }，
      这里只是把 Nautilus 自己画的不透明底色改成半透明。
    ══════════════════════════════════════════════════════════════════════ */
@@ -286,57 +286,89 @@ headerbar > windowhandle { background-color: @headerbar_bg_color; background-ima
 /* ① 窗口底色：与任务中心、kitty 同一通透度（调小更透） */
 window.nautilus-window,
 window.nautilus-window.background,
-.nautilus-window.background {
+.nautilus-window.background,
+window.nautilus-file-chooser,
+window.nautilus-file-chooser.background,
+.nautilus-file-chooser.background {
   background-color: alpha(@window_bg_color, 0.78);
   background-image: none;
 }
 
-/* ② 文件列表 / 网格：不画底，露出同一层模糊壁纸 */
+/* ② 文件列表 / 网格 / split_view：不画底，露出同一层模糊壁纸 */
 .nautilus-window .view,
 .nautilus-window listview,
 .nautilus-window columnview,
-.nautilus-window gridview { background-color: transparent; }
+.nautilus-window gridview,
+.nautilus-file-chooser .view,
+.nautilus-file-chooser listview,
+.nautilus-file-chooser columnview,
+.nautilus-file-chooser gridview { background-color: transparent; }
 
 /* ③ 左侧栏：libadwaita 的 .sidebar-pane 默认刷不透明侧栏色（和任务中心同样的坑） */
-.nautilus-window .sidebar-pane {
+.nautilus-window .sidebar-pane,
+.nautilus-file-chooser .sidebar-pane {
   background-color: alpha(@window_fg_color, 0.02);
   color: @window_fg_color;
   box-shadow: inset -1px 0 alpha(@window_fg_color, 0.07);
 }
-.nautilus-window .navigation-sidebar { background-color: transparent; }
+.nautilus-window .navigation-sidebar,
+.nautilus-file-chooser .navigation-sidebar { background-color: transparent; }
 
-/* ④ 顶栏（窗口按钮挂在 windowhandle 上，那才是真正刷底色的节点） */
+/* ④ 顶栏与底栏（窗口按钮挂在 windowhandle 上；选择器另有 bottom-bar/toolbar） */
 .nautilus-window windowhandle,
-.nautilus-window headerbar {
+.nautilus-window headerbar,
+.nautilus-file-chooser windowhandle,
+.nautilus-file-chooser headerbar {
   background-color: transparent;
   background-image: none;
   box-shadow: none;
 }
+.nautilus-file-chooser .bottom-bar,
+.nautilus-file-chooser .toolbar,
+.nautilus-file-chooser toolbarview > .bottom-bar,
+.nautilus-file-chooser toolbarview > revealer > .bottom-bar {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+.nautilus-file-chooser toolbarview > .bottom-bar,
+.nautilus-file-chooser toolbarview > revealer > .bottom-bar {
+  box-shadow: inset 0 1px alpha(@window_fg_color, 0.07);
+}
 
 /* ⑤ 选中 / 悬停：与任务中心一致 —— 淡强调色底 + 左侧细边，而不是整条实心 */
-.nautilus-window row:hover { background-color: alpha(@window_fg_color, 0.05); }
+.nautilus-window row:hover,
+.nautilus-file-chooser row:hover { background-color: alpha(@window_fg_color, 0.05); }
 .nautilus-window .view row:selected,
 .nautilus-window listview row:selected,
-.nautilus-window columnview row:selected {
+.nautilus-window columnview row:selected,
+.nautilus-file-chooser .view row:selected,
+.nautilus-file-chooser listview row:selected,
+.nautilus-file-chooser columnview row:selected {
   background-color: alpha(@accent_bg_color, 0.16);
   color: @window_fg_color;
   box-shadow: inset 3px 0 0 0 alpha(@accent_bg_color, 0.9);
 }
-.nautilus-window .navigation-sidebar row:selected {
+.nautilus-window .navigation-sidebar row:selected,
+.nautilus-file-chooser .navigation-sidebar row:selected {
   background-color: alpha(@accent_bg_color, 0.20);
   color: @accent_color;
   box-shadow: none;
 }
 
 /* ⑥ 滚动条与分隔线：细、淡 */
-.nautilus-window scrollbar { background: transparent; border: none; }
-.nautilus-window scrollbar slider {
+.nautilus-window scrollbar,
+.nautilus-file-chooser scrollbar { background: transparent; border: none; }
+.nautilus-window scrollbar slider,
+.nautilus-file-chooser scrollbar slider {
   background-color: alpha(@window_fg_color, 0.16);
   border-radius: 9999px;
   min-width: 6px;
   min-height: 6px;
   margin: 3px;
 }
-.nautilus-window scrollbar slider:hover { background-color: alpha(@window_fg_color, 0.3); }
-.nautilus-window separator { background-color: alpha(@window_fg_color, 0.08); }
+.nautilus-window scrollbar slider:hover,
+.nautilus-file-chooser scrollbar slider:hover { background-color: alpha(@window_fg_color, 0.3); }
+.nautilus-window separator,
+.nautilus-file-chooser separator { background-color: alpha(@window_fg_color, 0.08); }
 

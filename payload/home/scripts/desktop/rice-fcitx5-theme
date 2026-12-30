@@ -1,0 +1,264 @@
+#!/usr/bin/env bash
+# rice-fcitx5-theme — 从 Noctalia gtk-4.0 色板生成圆角毛玻璃 fcitx5 主题（noctalia-glass）。
+# 由 Noctalia colors_changed hook 调用；也可无参手动运行。
+set -euo pipefail
+umask 022
+
+case ${XDG_CONFIG_HOME:-} in
+  /*) CONFIG_HOME=$XDG_CONFIG_HOME ;;
+  *) CONFIG_HOME="${HOME:?HOME must be set}/.config" ;;
+esac
+case ${XDG_DATA_HOME:-} in
+  /*) DATA_HOME=$XDG_DATA_HOME ;;
+  *) DATA_HOME="${HOME:?HOME must be set}/.local/share" ;;
+esac
+
+SRC="$CONFIG_HOME/gtk-4.0/noctalia.css"
+[[ -f "$SRC" ]] || { printf 'rice-fcitx5-theme: missing %s\n' "$SRC" >&2; exit 0; }
+
+OUT_DIR="$DATA_HOME/fcitx5/themes/noctalia-glass"
+mkdir -p -- "$OUT_DIR"
+OUT_DIR=$(cd -- "$OUT_DIR" && pwd -P)
+LOCK="$OUT_DIR/.render.lock"
+[[ ! -L "$LOCK" && ( ! -e "$LOCK" || -f "$LOCK" ) ]] || exit 1
+exec {lock_fd}>>"$LOCK"
+flock -x "$lock_fd"
+
+# 从 gtk-4.0/noctalia.css 解析 @define-color 令牌，全部校验为 #RRGGBB
+palette=$(LC_ALL=C awk '
+  BEGIN {
+    n=split("popover_bg_color window_fg_color accent_bg_color accent_fg_color", keys, " ")
+    for (i=1; i<=n; i++) req[keys[i]]=1
+  }
+  $1 == "@define-color" && ($2 in req) && !seen[$2]++ {
+    val=$3; sub(/;$/, "", val); colors[$2]=val
+  }
+  END {
+    for (i=1; i<=n; i++) {
+      k=keys[i]
+      if (length(colors[k]) != 7 || colors[k] !~ /^#[0-9a-fA-F]+$/) {
+        print "rice-fcitx5-theme: missing or invalid " k " (" colors[k] ")" > "/dev/stderr"
+        bad=1
+      }
+    }
+    if (bad) exit 1
+    for (i=1; i<=n; i++) print keys[i], colors[keys[i]]
+  }
+' "$SRC")
+
+declare -A c
+while read -r k v; do c["$k"]=$v; done <<<"$palette"
+bg=${c[popover_bg_color]}
+fg=${c[window_fg_color]}
+accent=${c[accent_bg_color]}
+accent_fg=${c[accent_fg_color]}
+
+write_atomic() {
+  local name=$1 content=$2 tmp=''
+  local target="$OUT_DIR/$name"
+  [[ ! -L "$target" && ( ! -e "$target" || -f "$target" ) ]] || exit 1
+  tmp=$(mktemp -- "$OUT_DIR/.${name}.XXXXXXXXXX")
+  printf '%s' "$content" > "$tmp"
+  chmod 644 -- "$tmp"
+  mv -fT -- "$tmp" "$target"
+}
+
+# 主候选框 / 菜单圆角毛玻璃底板（9-patch: Margin=14 保护 rx=12 圆角）
+panel_svg=$(cat <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <rect x="0.5" y="0.5" width="39" height="39" rx="12" ry="12"
+        fill="${bg}" fill-opacity="0.72"
+        stroke="${fg}" stroke-opacity="0.18" stroke-width="1"/>
+</svg>
+EOF
+)
+
+# 模糊遮罩：与 panel.svg 圆角完全一致，避免毛玻璃溢出成直角矩形
+blur_mask_svg=$(cat <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <rect x="0" y="0" width="40" height="40" rx="12" ry="12" fill="#000000"/>
+</svg>
+EOF
+)
+
+# 选中候选词圆角胶囊高亮（rx=6，配合 Margin=8/8/6/6 保证九宫格不变形）
+highlight_svg=$(cat <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <rect x="0" y="0" width="24" height="24" rx="7" ry="7"
+        fill="${accent}" fill-opacity="0.92"/>
+</svg>
+EOF
+)
+
+# 翻页与子菜单极简细线箭头
+prev_svg=$(cat <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="16" viewBox="0 0 14 16">
+  <path d="M9 4.5 L5 8 L9 11.5" fill="none" stroke="${fg}" stroke-opacity="0.65"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+EOF
+)
+
+next_svg=$(cat <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="16" viewBox="0 0 14 16">
+  <path d="M5 4.5 L9 8 L5 11.5" fill="none" stroke="${fg}" stroke-opacity="0.65"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+EOF
+)
+
+arrow_svg=$(cat <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+  <path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="${fg}" stroke-opacity="0.7"
+        stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+EOF
+)
+
+radio_svg=$(cat <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+  <circle cx="6" cy="6" r="3" fill="${accent}"/>
+</svg>
+EOF
+)
+
+theme_conf=$(cat <<EOF
+[Metadata]
+Name=noctalia-glass
+Version=1.0
+Author=local
+Description=Noctalia translucent rounded glass theme with Wayland blur
+ScaleWithDPI=True
+
+[InputPanel]
+NormalColor=${fg}
+HighlightColor=${accent_fg}
+HighlightBackgroundColor=${accent}E8
+HighlightCandidateColor=${accent_fg}
+FullWidthHighlight=False
+PageButtonAlignment=Last Candidate
+EnableBlur=True
+BlurMask=blur-mask.svg
+
+[InputPanel/Background]
+Image=panel.svg
+
+[InputPanel/Background/Margin]
+Left=14
+Right=14
+Top=14
+Bottom=14
+
+[InputPanel/BlurMargin]
+Left=14
+Right=14
+Top=14
+Bottom=14
+
+[InputPanel/Highlight]
+Image=highlight.svg
+
+[InputPanel/Highlight/Margin]
+Left=8
+Right=8
+Top=7
+Bottom=7
+
+[InputPanel/ContentMargin]
+Left=6
+Right=6
+Top=6
+Bottom=6
+
+[InputPanel/TextMargin]
+Left=10
+Right=10
+Top=5
+Bottom=5
+
+[InputPanel/PrevPage]
+Image=prev.svg
+
+[InputPanel/PrevPage/ClickMargin]
+Left=4
+Right=4
+Top=4
+Bottom=4
+
+[InputPanel/NextPage]
+Image=next.svg
+
+[InputPanel/NextPage/ClickMargin]
+Left=4
+Right=4
+Top=4
+Bottom=4
+
+[Menu]
+NormalColor=${fg}
+HighlightColor=${accent_fg}
+HighlightCandidateColor=${accent_fg}
+Spacing=4
+EnableBlur=True
+BlurMask=blur-mask.svg
+
+[Menu/Background]
+Image=panel.svg
+
+[Menu/Background/Margin]
+Left=14
+Right=14
+Top=14
+Bottom=14
+
+[Menu/BlurMargin]
+Left=14
+Right=14
+Top=14
+Bottom=14
+
+[Menu/Highlight]
+Image=highlight.svg
+
+[Menu/Highlight/Margin]
+Left=8
+Right=8
+Top=7
+Bottom=7
+
+[Menu/CheckBox]
+Image=radio.svg
+
+[Menu/SubMenu]
+Image=arrow.svg
+
+[Menu/Separator]
+Color=${fg}26
+
+[Menu/ContentMargin]
+Left=6
+Right=6
+Top=6
+Bottom=6
+
+[Menu/TextMargin]
+Left=10
+Right=10
+Top=5
+Bottom=5
+EOF
+)
+
+write_atomic "panel.svg" "${panel_svg}"$'\n'
+write_atomic "blur-mask.svg" "${blur_mask_svg}"$'\n'
+write_atomic "highlight.svg" "${highlight_svg}"$'\n'
+write_atomic "prev.svg" "${prev_svg}"$'\n'
+write_atomic "next.svg" "${next_svg}"$'\n'
+write_atomic "arrow.svg" "${arrow_svg}"$'\n'
+write_atomic "radio.svg" "${radio_svg}"$'\n'
+write_atomic "theme.conf" "${theme_conf}"$'\n'
+
+busctl --user call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 ReloadAddonConfig s classicui \
+  >/dev/null 2>&1 || true
+
+printf 'fcitx5 glass theme regenerated: %s\n' "$OUT_DIR"

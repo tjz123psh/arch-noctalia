@@ -6,11 +6,11 @@ payload/home/.config/btop/btop.conf	/home/pang/.config/btop/btop.conf	644	3a75a2
 payload/home/.config/btop/themes/noctalia.theme	/home/pang/.config/btop/themes/noctalia.theme	644	84c837becc82f7c04be755478fa89ef2
 payload/home/.config/environment.d/10-desktop.conf	/home/pang/.config/environment.d/10-desktop.conf	644	de80ab11ba03ebb877451060254bca23
 payload/home/.config/fastfetch/arch-logo.png	/home/pang/.config/fastfetch/arch-logo.png	644	4ab360c90d3397b9431166b2b7ea441f
-payload/home/.config/fastfetch/config.jsonc	/home/pang/.config/fastfetch/config.jsonc	644	9ad2cbb498c67f66d8218f8b30264a68
+payload/home/.config/fastfetch/config.jsonc	/home/pang/.config/fastfetch/config.jsonc	644	5d52ac1938e5bf54d06287b6706ba111
 payload/home/.config/fastfetch/logo.png	/home/pang/.config/fastfetch/logo.png	644	a4176ae1a403ab05d82eadd1333a9273
 payload/home/.config/fastfetch/themes/noctalia.jsonc	/home/pang/.config/fastfetch/themes/noctalia.jsonc	644	6ad9c1d26d258b4cef7cca47e3a07de5
 payload/home/.config/fcitx5/conf/chttrans.conf	/home/pang/.config/fcitx5/conf/chttrans.conf	600	ffda3fa22413dd8cc96019742a47783d
-payload/home/.config/fcitx5/conf/classicui.conf	/home/pang/.config/fcitx5/conf/classicui.conf	644	1e3ebc4c7db283a29f047f3b3be98567
+payload/home/.config/fcitx5/conf/classicui.conf	/home/pang/.config/fcitx5/conf/classicui.conf	644	89fe036ffd2cf332781d43e39e777bee
 payload/home/.config/fcitx5/conf/notifications.conf	/home/pang/.config/fcitx5/conf/notifications.conf	600	4d6c030467ef9811e92daa5aaaff362d
 payload/home/.config/fcitx5/conf/pinyin.conf	/home/pang/.config/fcitx5/conf/pinyin.conf	600	2931f5ab129981dfebf2163bf5607c36
 payload/home/.config/fcitx5/conf/punctuation.conf	/home/pang/.config/fcitx5/conf/punctuation.conf	600	c524f85ab97a43fdaf90e56d73a0b715
@@ -24,7 +24,7 @@ payload/home/.config/gtk-3.0/bookmarks	/home/pang/.config/gtk-3.0/bookmarks	644	
 payload/home/.config/gtk-3.0/gtk.css	/home/pang/.config/gtk-3.0/gtk.css	644	911d7779ec37d2ec865ea42b9042b233
 payload/home/.config/gtk-3.0/noctalia.css	/home/pang/.config/gtk-3.0/noctalia.css	644	e3f058f3d4ad0448e17bb28d2a9810a9
 payload/home/.config/gtk-3.0/settings.ini	/home/pang/.config/gtk-3.0/settings.ini	644	81dedcf377cc5df48512d3bde687352b
-payload/home/.config/gtk-4.0/gtk.css	/home/pang/.config/gtk-4.0/gtk.css	644	c876511df62b55a9300b758796102e08
+payload/home/.config/gtk-4.0/gtk.css	/home/pang/.config/gtk-4.0/gtk.css	644	4bff92dc4dcd443509ddef3407641759
 payload/home/.config/gtk-4.0/noctalia.css	/home/pang/.config/gtk-4.0/noctalia.css	644	6e78a06e09330ea3300e38ef9ad59239
 payload/home/.config/gtk-4.0/settings.ini	/home/pang/.config/gtk-4.0/settings.ini	644	1984efc9a529b40a060c055ffc65df31
 payload/home/.config/kdeglobals	/home/pang/.config/kdeglobals	644	5a8213dd3359c4bf1a7c6683809ab1fb
@@ -40,7 +40,7 @@ payload/home/.config/mpv/使用说明.md	/home/pang/.config/mpv/使用说明.md	
 payload/home/.config/niri/conf.d/animations.kdl	/home/pang/.config/niri/conf.d/animations.kdl	644	21fa6d7c0d7883a57ed7305ea940a618
 payload/home/.config/niri/conf.d/shaders/window-open.glsl	/home/pang/.config/niri/conf.d/shaders/window-open.glsl	644	14fee5255a878e9bd1e01038ca337d8f
 payload/home/.config/niri/conf.d/shaders/window-close.glsl	/home/pang/.config/niri/conf.d/shaders/window-close.glsl	644	95fc5de225a6b831a74f19c778044519
-payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	5bd69594eaf62a3c06a215e12fd6a551
+payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	f3005942ef98e943ec02adc3ba4fc62d
 payload/home/.config/niri/conf.d/cursor.kdl	/home/pang/.config/niri/conf.d/cursor.kdl	644	da3d31125409f685f2dd5ffcb3c87cb4
 payload/home/.config/niri/conf.d/environment.kdl	/home/pang/.config/niri/conf.d/environment.kdl	644	a911b178abca4a884dc44461659a0548
 payload/home/.config/niri/conf.d/general.kdl	/home/pang/.config/niri/conf.d/general.kdl	644	4e00543e1ddac2d25b58333982010608
@@ -53,14 +53,14 @@ payload/home/.config/niri/conf.d/overview.kdl	/home/pang/.config/niri/conf.d/ove
 payload/home/.config/niri/conf.d/recent-windows.kdl	/home/pang/.config/niri/conf.d/recent-windows.kdl	644	679c92bd0799770ebcca35d1139167a6
 payload/home/.config/niri/conf.d/startup.kdl	/home/pang/.config/niri/conf.d/startup.kdl	644	cbfa3680cad08778ef3b19340180a37a
 payload/home/.config/niri/conf.d/touchpad-state.kdl	/home/pang/.config/niri/conf.d/touchpad-state.kdl	644	4cf106ec433527fb51ce8be635893a9f
-payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	d9935d6acc5efc34868a871dd2420bf9
+payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	d5ad67b7e334317930f81012427ea5c2
 payload/home/.config/niri/config.kdl	/home/pang/.config/niri/config.kdl	600	c25567cc6b41352a33ec9e9eed9f80a9
 payload/home/.config/niri/scripts/niri-force-kill-window	/home/pang/.config/niri/scripts/niri-force-kill-window	755	1f4fe11f8ae05ed3ecf172f698fd2e46
 payload/home/.config/niri/scripts/niri-quit	/home/pang/.config/niri/scripts/niri-quit	755	b07b12985da06d5c9ff62487b6a3bcf0
 payload/home/.config/niri/scripts/niri-touchpad-toggle	/home/pang/.config/niri/scripts/niri-touchpad-toggle	755	675269243c9bf08cc11a4f7f9c7e00fe
 payload/home/.config/niri/scripts/niri-vmtest-gen	/home/pang/.config/niri/scripts/niri-vmtest-gen	755	148f58e9a01052ed6a97adf1ea499880
 payload/home/.config/niri/scripts/niri-vmtest-enter	/home/pang/.config/niri/scripts/niri-vmtest-enter	755	ebdc3801f5072a9fb93ee1dfc6b80206
-payload/home/.config/noctalia/hooks.toml	/home/pang/.config/noctalia/hooks.toml	644	949788850bc98a9878df6d6e80bd9edf
+payload/home/.config/noctalia/hooks.toml	/home/pang/.config/noctalia/hooks.toml	644	c82ca704ee4b6b1763374d4bf6addb77
 payload/home/.config/noctalia/workspaces.json	/home/pang/.config/noctalia/workspaces.json	644	9ec502c138b9ec2830432f88d7545760
 payload/home/.config/nomacs/Image Lounge.conf	/home/pang/.config/nomacs/Image Lounge.conf	644	8d4a0f214e9bf402c48be6f5b7002b9e
 payload/home/.config/nwg-look/config	/home/pang/.config/nwg-look/config	644	1d7532f1af614a510283dc0b46520eee
@@ -73,7 +73,7 @@ payload/home/.config/systemd/user/rice-dnd.timer	/home/pang/.config/systemd/user
 payload/home/.config/user-dirs.dirs	/home/pang/.config/user-dirs.dirs	600	45c96841bc79b35d0d7b60cc328e11b2
 payload/home/.config/user-dirs.locale	/home/pang/.config/user-dirs.locale	644	0d61f8370cad1d412f80b84d143e1257
 payload/home/.config/zellij/config.kdl	/home/pang/.config/zellij/config.kdl	644	8e66bf940977b630e032772f5026a169
-payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	f7fc1d678be816eb557b1bb2351d3633
+payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	9769fae531ebda5c58f5204f241f36b1
 payload/home/.local/share/applications/qq.desktop	/home/pang/.local/share/applications/qq.desktop	644	a93b140354cb6f3ee0c6f3f86a2d9090
 payload/home/.local/share/applications/linuxqq-wayland-fix.desktop	/home/pang/.local/share/applications/linuxqq-wayland-fix.desktop	644	73afa243ba8c4f34e8426bbd1a8ae73d
 payload/home/Pictures/wallpapers/初雪.png	/home/pang/Pictures/wallpapers/初雪.png	600	6ce51e6481a10fba6ee5bcad1cf3b1fd
@@ -322,6 +322,7 @@ payload/system/etc/systemd/zram-generator.conf	/etc/systemd/zram-generator.conf	
 payload/system/etc/vconsole.conf	/etc/vconsole.conf	644	d7cdb5bf660d946c3499c971055dad20
 # ——— 2026-10-05 btop 主题跟随色板：rice-btop-theme（系统现有 scripts 行在文首段） ———
 payload/home/scripts/desktop/rice-btop-theme	/home/pang/scripts/desktop/rice-btop-theme	755	18a5f112a419b779d3fd4dc478ca2b0e
+payload/home/scripts/desktop/rice-fcitx5-theme	/home/pang/scripts/desktop/rice-fcitx5-theme	755	1215060ff436f3e78bb6144b42c45618
 # ——— 2026-10-07 snapper timeline 每周一次（/etc drop-in 覆盖上游 hourly） ———
 payload/system/etc/systemd/system/snapper-timeline.timer.d/override.conf	/etc/systemd/system/snapper-timeline.timer.d/override.conf	644	38604bf84421d73b154ff25415b2376d
 # ——— 2026-10-09 Mission Center（Super+M「任务中心」）外观：窗口毛玻璃等样式随 gtk.css 部署；
