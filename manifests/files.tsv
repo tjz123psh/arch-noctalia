@@ -28,7 +28,7 @@ payload/home/.config/gtk-4.0/gtk.css	/home/pang/.config/gtk-4.0/gtk.css	644	c876
 payload/home/.config/gtk-4.0/noctalia.css	/home/pang/.config/gtk-4.0/noctalia.css	644	6e78a06e09330ea3300e38ef9ad59239
 payload/home/.config/gtk-4.0/settings.ini	/home/pang/.config/gtk-4.0/settings.ini	644	1984efc9a529b40a060c055ffc65df31
 payload/home/.config/kdeglobals	/home/pang/.config/kdeglobals	644	5a8213dd3359c4bf1a7c6683809ab1fb
-payload/home/.config/kitty/kitty.conf	/home/pang/.config/kitty/kitty.conf	600	9fdf8dc2137795c7f0747c12db0bed42
+payload/home/.config/kitty/kitty.conf	/home/pang/.config/kitty/kitty.conf	600	3237ecdd3f346205edd5f5372126a17b
 payload/home/.config/kitty/themes/noctalia.conf	/home/pang/.config/kitty/themes/noctalia.conf	644	5f316a7b24c98b21efe2bef057a68442
 payload/home/.config/mimeapps.list	/home/pang/.config/mimeapps.list	644	460c43e92443fbdb428780a267f13dfd
 payload/home/.config/mpv/input.conf	/home/pang/.config/mpv/input.conf	644	604af00ad0e5fc4b6a854f114ebf6eb2
