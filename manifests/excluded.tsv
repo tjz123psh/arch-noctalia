@@ -10,7 +10,6 @@ dir	/home/pang/.config/gh	安全：GitHub token（hosts.yml）
 dir	/home/pang/.ssh	安全：SSH 私钥
 dir	/home/pang/.gnupg	安全：GnuPG 密钥环
 dir	/home/pang/.pki	安全：证书库
-dir	/home/pang/.config/obsidian	应用数据（笔记库在 ~/obsidian + 云同步）
 dir	/home/pang/.config/dconf	二进制 dconf 数据库（后续以 dconf load 方式另行处理）
 dir	/home/pang/.config/transmission	应用数据（torrent 状态；首用配置即可）
 dir	/home/pang/.config/ibus	未使用（现役输入法为 fcitx5）
@@ -124,8 +123,8 @@ file	/home/pang/bin/pacd	自行安装或手动拷贝，不入仓
 file	/home/pang/bin/pacr	自行安装或手动拷贝，不入仓
 file	/home/pang/bin/patch-plugin-icon-renames.sh	自行安装或手动拷贝，不入仓
 file	/home/pang/.config/systemd/user/anyrouter-proxy.service	自行安装的服务单元，不入仓
-file	/home/pang/.config/systemd/user/obsidian-sync.service	自行安装的服务单元，不入仓
-file	/home/pang/.config/systemd/user/obsidian-sync.timer	自行安装的服务单元，不入仓
+file	/home/pang/.config/systemd/user/notes-sync.service	自行安装的服务单元，不入仓
+file	/home/pang/.config/systemd/user/notes-sync.timer	自行安装的服务单元，不入仓
 file	/home/pang/.config/systemd/user/wb2api-guard.service	自行安装的服务单元，不入仓
 file	/home/pang/.config/systemd/user/wb2api-guard.timer	自行安装的服务单元，不入仓
 # ——— 2026-10-10 审查补账 2（此前『三处都没账』的项；用户决定：均为不纳入管理）———
@@ -140,7 +139,10 @@ file	/home/pang/.config/systemd/user/vellum.service	Vellum 自带安装器生成
 file	/home/pang/.config/systemd/user/vellum-shortcuts.service	Vellum 自带安装器生成（软链）
 file	/home/pang/.config/systemd/user/vellum-tray.service	Vellum 自带安装器生成（软链）
 dir	/home/pang/md	个人文档目录（自行维护）
-dir	/home/pang/obsidian	个人笔记库（云同步；应用数据在 .config/obsidian）
+dir	/home/pang/笔记	个人笔记库（云同步）
+file	/home/pang/.config/luciole/colors.toml	运行态：由 rice-luciole-theme 按 Noctalia 色板自动生成
+file	/home/pang/.config/luciole/settings.toml	运行态：Luciole 设置界面写入的本地覆盖项
+dir	/home/pang/.local/state/luciole	运行态：Luciole 标签页、目录视图记忆与侧栏状态
 file	/home/pang/.bashrc	未自定义（与 /etc/skel 同 md5）
 file	/home/pang/.bash_logout	未自定义（与 /etc/skel 同 md5）
 pattern	/home/pang/.{cache,npm,m2,gradle}/**	各工具自管的缓存与依赖目录（不入仓）

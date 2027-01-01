@@ -30,7 +30,7 @@ payload/home/.config/gtk-4.0/settings.ini	/home/pang/.config/gtk-4.0/settings.in
 payload/home/.config/kdeglobals	/home/pang/.config/kdeglobals	644	5a8213dd3359c4bf1a7c6683809ab1fb
 payload/home/.config/kitty/kitty.conf	/home/pang/.config/kitty/kitty.conf	600	3237ecdd3f346205edd5f5372126a17b
 payload/home/.config/kitty/themes/noctalia.conf	/home/pang/.config/kitty/themes/noctalia.conf	644	5f316a7b24c98b21efe2bef057a68442
-payload/home/.config/mimeapps.list	/home/pang/.config/mimeapps.list	644	460c43e92443fbdb428780a267f13dfd
+payload/home/.config/mimeapps.list	/home/pang/.config/mimeapps.list	644	1de15dc194a2599bca89a21ceb12eb9f
 payload/home/.config/mpv/input.conf	/home/pang/.config/mpv/input.conf	644	604af00ad0e5fc4b6a854f114ebf6eb2
 payload/home/.config/mpv/mpv.conf	/home/pang/.config/mpv/mpv.conf	644	a0fa7e33af397e440bfd04355a0c1c82
 payload/home/.config/mpv/script-opts/uosc.conf	/home/pang/.config/mpv/script-opts/uosc.conf	644	791458e60fe45d13f0f9d8c197f08a5c
@@ -40,7 +40,7 @@ payload/home/.config/mpv/使用说明.md	/home/pang/.config/mpv/使用说明.md	
 payload/home/.config/niri/conf.d/animations.kdl	/home/pang/.config/niri/conf.d/animations.kdl	644	21fa6d7c0d7883a57ed7305ea940a618
 payload/home/.config/niri/conf.d/shaders/window-open.glsl	/home/pang/.config/niri/conf.d/shaders/window-open.glsl	644	14fee5255a878e9bd1e01038ca337d8f
 payload/home/.config/niri/conf.d/shaders/window-close.glsl	/home/pang/.config/niri/conf.d/shaders/window-close.glsl	644	95fc5de225a6b831a74f19c778044519
-payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	f3005942ef98e943ec02adc3ba4fc62d
+payload/home/.config/niri/conf.d/binds.kdl	/home/pang/.config/niri/conf.d/binds.kdl	644	f49960b215d5d00b5c09c9a35dcfd3d8
 payload/home/.config/niri/conf.d/cursor.kdl	/home/pang/.config/niri/conf.d/cursor.kdl	644	da3d31125409f685f2dd5ffcb3c87cb4
 payload/home/.config/niri/conf.d/environment.kdl	/home/pang/.config/niri/conf.d/environment.kdl	644	a911b178abca4a884dc44461659a0548
 payload/home/.config/niri/conf.d/general.kdl	/home/pang/.config/niri/conf.d/general.kdl	644	4e00543e1ddac2d25b58333982010608
@@ -53,7 +53,7 @@ payload/home/.config/niri/conf.d/overview.kdl	/home/pang/.config/niri/conf.d/ove
 payload/home/.config/niri/conf.d/recent-windows.kdl	/home/pang/.config/niri/conf.d/recent-windows.kdl	644	679c92bd0799770ebcca35d1139167a6
 payload/home/.config/niri/conf.d/startup.kdl	/home/pang/.config/niri/conf.d/startup.kdl	644	cbfa3680cad08778ef3b19340180a37a
 payload/home/.config/niri/conf.d/touchpad-state.kdl	/home/pang/.config/niri/conf.d/touchpad-state.kdl	644	4cf106ec433527fb51ce8be635893a9f
-payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	d5ad67b7e334317930f81012427ea5c2
+payload/home/.config/niri/conf.d/window-rules.kdl	/home/pang/.config/niri/conf.d/window-rules.kdl	644	0e415e34a20163491c48962bf875b225
 payload/home/.config/niri/config.kdl	/home/pang/.config/niri/config.kdl	600	c25567cc6b41352a33ec9e9eed9f80a9
 payload/home/.config/niri/scripts/niri-force-kill-window	/home/pang/.config/niri/scripts/niri-force-kill-window	755	1f4fe11f8ae05ed3ecf172f698fd2e46
 payload/home/.config/niri/scripts/niri-quit	/home/pang/.config/niri/scripts/niri-quit	755	b07b12985da06d5c9ff62487b6a3bcf0
@@ -61,6 +61,13 @@ payload/home/.config/niri/scripts/niri-touchpad-toggle	/home/pang/.config/niri/s
 payload/home/.config/niri/scripts/niri-vmtest-gen	/home/pang/.config/niri/scripts/niri-vmtest-gen	755	148f58e9a01052ed6a97adf1ea499880
 payload/home/.config/niri/scripts/niri-vmtest-enter	/home/pang/.config/niri/scripts/niri-vmtest-enter	755	ebdc3801f5072a9fb93ee1dfc6b80206
 payload/home/.config/noctalia/hooks.toml	/home/pang/.config/noctalia/hooks.toml	644	c82ca704ee4b6b1763374d4bf6addb77
+payload/home/.config/noctalia/templates/luciole.toml	/home/pang/.config/noctalia/templates/luciole.toml	644	34d4122002282ddff6f91da3980bc4e4
+payload/home/.config/luciole/config.toml	/home/pang/.config/luciole/config.toml	644	311a55f1b6cb83ad3f4eb1a8ba1b45ce
+payload/home/.config/xdg-desktop-portal/niri-portals.conf	/home/pang/.config/xdg-desktop-portal/niri-portals.conf	644	3574885fc3fa8d2083424e4c6580e85e
+payload/home/.local/share/luciole/scripts/在kitty中打开	/home/pang/.local/share/luciole/scripts/在kitty中打开	755	a2da8637e5100c46a6de448548a6c5a3
+payload/home/.local/share/luciole/scripts/用Neovim编辑	/home/pang/.local/share/luciole/scripts/用Neovim编辑	755	d4500e4d55ae193fb4552aa80326fdd2
+payload/home/.local/share/luciole/scripts/设为桌面壁纸	/home/pang/.local/share/luciole/scripts/设为桌面壁纸	755	7c141a5066edb255d8b5d1f32f76942e
+payload/home/.local/share/luciole/scripts/复制完整路径	/home/pang/.local/share/luciole/scripts/复制完整路径	755	8e7646ae8f52073c72382af61dfb1e13
 payload/home/.config/noctalia/workspaces.json	/home/pang/.config/noctalia/workspaces.json	644	9ec502c138b9ec2830432f88d7545760
 payload/home/.config/nomacs/Image Lounge.conf	/home/pang/.config/nomacs/Image Lounge.conf	644	8d4a0f214e9bf402c48be6f5b7002b9e
 payload/home/.config/nwg-look/config	/home/pang/.config/nwg-look/config	644	1d7532f1af614a510283dc0b46520eee
@@ -73,7 +80,7 @@ payload/home/.config/systemd/user/rice-dnd.timer	/home/pang/.config/systemd/user
 payload/home/.config/user-dirs.dirs	/home/pang/.config/user-dirs.dirs	600	45c96841bc79b35d0d7b60cc328e11b2
 payload/home/.config/user-dirs.locale	/home/pang/.config/user-dirs.locale	644	0d61f8370cad1d412f80b84d143e1257
 payload/home/.config/zellij/config.kdl	/home/pang/.config/zellij/config.kdl	644	8e66bf940977b630e032772f5026a169
-payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	9769fae531ebda5c58f5204f241f36b1
+payload/home/.local/state/noctalia/settings.toml	/home/pang/.local/state/noctalia/settings.toml	644	8fb254802678876b52bd7b5aac9947c6
 payload/home/.local/share/applications/qq.desktop	/home/pang/.local/share/applications/qq.desktop	644	a93b140354cb6f3ee0c6f3f86a2d9090
 payload/home/.local/share/applications/linuxqq-wayland-fix.desktop	/home/pang/.local/share/applications/linuxqq-wayland-fix.desktop	644	73afa243ba8c4f34e8426bbd1a8ae73d
 payload/home/Pictures/wallpapers/初雪.png	/home/pang/Pictures/wallpapers/初雪.png	600	6ce51e6481a10fba6ee5bcad1cf3b1fd
@@ -106,7 +113,7 @@ payload/home/scripts/desktop/screenshot-sound	/home/pang/scripts/desktop/screens
 payload/home/scripts/desktop/wlrun	/home/pang/scripts/desktop/wlrun	711	b5c6f504a8210ed43a7ef37eed041810
 payload/home/scripts/maintenance/.gitignore	/home/pang/scripts/maintenance/.gitignore	644	f18365b760dc9c8d4a8455051d9e5d2f
 payload/home/scripts/maintenance/HANDOFF-ui-refactor.md	/home/pang/scripts/maintenance/HANDOFF-ui-refactor.md	644	2d97273d7a236229a08eb596f9c6dc97
-payload/home/scripts/maintenance/README.md	/home/pang/scripts/maintenance/README.md	644	26112fdcc0298378126085959a4eb1b9
+payload/home/scripts/maintenance/README.md	/home/pang/scripts/maintenance/README.md	644	92607a96f2fb0df726cc0bfd107e9403
 payload/home/scripts/maintenance/backup-restore	/home/pang/scripts/maintenance/backup-restore	755	86c5e38ce2921b9d9e817ecd437feb73
 payload/home/scripts/maintenance/boot-check	/home/pang/scripts/maintenance/boot-check	755	1b79d542e6c850e989854a50ec905f68
 payload/home/scripts/maintenance/btrfs-scrub	/home/pang/scripts/maintenance/btrfs-scrub	755	bf5a104ebd3c975ca27298603c6292ec
@@ -120,8 +127,8 @@ payload/home/scripts/maintenance/hw-doctor	/home/pang/scripts/maintenance/hw-doc
 payload/home/scripts/maintenance/lib/config.sh	/home/pang/scripts/maintenance/lib/config.sh	644	e1aab3db804b824415b138c27c8c7259
 payload/home/scripts/maintenance/lib/ui.sh	/home/pang/scripts/maintenance/lib/ui.sh	644	30aef4624e356f9f4a11a5bcd8d724cc
 payload/home/scripts/maintenance/log-check	/home/pang/scripts/maintenance/log-check	755	f7eea378bb986bb4c913d2e355565995
-payload/home/scripts/maintenance/migration-pack	/home/pang/scripts/maintenance/migration-pack	755	1639417b304140998a380ba08e8b6c02
-payload/home/scripts/maintenance/migration-profile.example	/home/pang/scripts/maintenance/migration-profile.example	644	4399559551561a26d6de3a5a349f4cc6
+payload/home/scripts/maintenance/migration-pack	/home/pang/scripts/maintenance/migration-pack	755	c7c9b89351481074464e93f314c27692
+payload/home/scripts/maintenance/migration-profile.example	/home/pang/scripts/maintenance/migration-profile.example	644	234e287f46636a83192ceff36c6bbda8
 payload/home/scripts/maintenance/mirror-update	/home/pang/scripts/maintenance/mirror-update	755	4b79ee16d4905ae465d4bf086528933a
 payload/home/scripts/maintenance/offsite-backup	/home/pang/scripts/maintenance/offsite-backup	755	955c09d8594b881e0a43165c995cc353
 payload/home/scripts/maintenance/offsite-backup-schedule	/home/pang/scripts/maintenance/offsite-backup-schedule	755	7dbe26be834b4e1149bb6cc9e9f12356
@@ -168,13 +175,13 @@ payload/home/scripts/maintenance/review1/evidence/ui-lib-smoke.sh	/home/pang/scr
 payload/home/scripts/maintenance/review1/ui-checks.md	/home/pang/scripts/maintenance/review1/ui-checks.md	644	2fd21588181c15aa5cf836abcd927718
 payload/home/scripts/maintenance/review1/update-chain.md	/home/pang/scripts/maintenance/review1/update-chain.md	644	32e729712eacb19227abaf537d58ee30
 payload/home/scripts/maintenance/review1/verify.md	/home/pang/scripts/maintenance/review1/verify.md	644	df8cbf25bcc57632fe23864bf55f5a26
-payload/home/scripts/maintenance/run	/home/pang/scripts/maintenance/run	755	4b6991afc1f0869a6fb7b87c0f3a1903
+payload/home/scripts/maintenance/run	/home/pang/scripts/maintenance/run	755	f348407ff5622d8f3bf720174a8e085e
 payload/home/scripts/maintenance/storage-health	/home/pang/scripts/maintenance/storage-health	755	c5b8c1e6bee73cb780fadfb4be12f4bf
 payload/home/scripts/maintenance/sysup	/home/pang/scripts/maintenance/sysup	755	36c56681e44e362dc3d9065b8f04b197
-payload/home/scripts/maintenance/term-menu	/home/pang/scripts/maintenance/term-menu	755	f7443f782f855210354b6ccfa638d64c
+payload/home/scripts/maintenance/term-menu	/home/pang/scripts/maintenance/term-menu	755	f9f72e73a45f6e2be0ea36534c531706
 payload/home/scripts/maintenance/terminal-tools	/home/pang/scripts/maintenance/terminal-tools	755	26bed46aa9cfbca499e0793a721a9c91
 payload/home/scripts/maintenance/tests/DESTRUCTIVE-VM.md	/home/pang/scripts/maintenance/tests/DESTRUCTIVE-VM.md	644	eb29c8ddf9f234250eb05f479312ce52
-payload/home/scripts/maintenance/tests/run	/home/pang/scripts/maintenance/tests/run	755	e2301d9d0390989948087b3275a76736
+payload/home/scripts/maintenance/tests/run	/home/pang/scripts/maintenance/tests/run	755	81f951ad37433e5d7423cbf2bec261a3
 payload/system/etc/greetd/config.toml	/etc/greetd/config.toml	644	d9b27c5eda5b75a3556502842936612a
 payload/system/etc/nwg-hello/background.png	/etc/nwg-hello/background.png	664	19fa1a7e7a4c21485574e1d46692e9b8
 payload/system/etc/nwg-hello/noctalia-greeter.kdl	/etc/nwg-hello/noctalia-greeter.kdl	644	0cf62f63fb6085d6b912a27b9a230137
@@ -200,7 +207,6 @@ payload/system/var/lib/avatars/pang/.face	/var/lib/avatars/pang/.face	644	fd95e0
 # ——— 2026-10-05 审计补齐：旧样本（VM）中已有、此前未入仓的文件 ———
 payload/home/.local/bin/niri-keys	/home/pang/.local/bin/niri-keys	755	f81a38b1238aa1353afe3206f81fcdc0
 payload/home/.local/share/applications/yazi.desktop	/home/pang/.local/share/applications/yazi.desktop	644	053453ff95416c77c33e3c79e2daeb9c
-payload/home/.local/share/nautilus-python/extensions/rice-menu.py	/home/pang/.local/share/nautilus-python/extensions/rice-menu.py	644	77dd6c5ea8dee5366de35b161beee98a
 payload/home/Templates/C 源文件.c	/home/pang/Templates/C 源文件.c	644	86a0fc89a67f71ee9ed8b417735426fd
 payload/home/Templates/CSS 样式表.css	/home/pang/Templates/CSS 样式表.css	644	d41d8cd98f00b204e9800998ecf8427e
 payload/home/Templates/Dockerfile	/home/pang/Templates/Dockerfile	644	d41d8cd98f00b204e9800998ecf8427e

@@ -497,7 +497,7 @@ _print_preview_body() {
       printf '\033[35m里面有什么\033[0m\n'
       printf 'packages：pacman-explicit、foreign 与 Flatpak 应用清单。\n'
       printf 'services：启用状态和自定义 user unit 定义；恢复时只生成启用建议。\n'
-      printf 'payload/home-config.tar.zst：完整 ~/.config、~/.ssh、Projects、Obsidian、指定图片、scripts 和文档。\n'
+      printf 'payload/home-config.tar.zst：完整 ~/.config、~/.ssh、Projects、笔记、指定图片、scripts 和文档。\n'
       printf 'system：systemd override 与 /etc 审查范围，不会自动恢复系统文件。\n'
       printf 'secrets/references.tsv：仅记录你显式标为 secret 的例外；默认选定内容会原样归档。\n'
       printf 'format.json、manifest 与 SHA256SUMS：描述格式并校验所有归档资料。\n\n'

@@ -86,14 +86,13 @@ linux-lts	core
 linux-lts-headers	core		LTS 备用内核的头文件（nvidia-open-dkms 在 lts 上构建所需）
 linux-zen	extra		
 linux-zen-headers	extra		
+luciole	extra	desktop	原生 Wayland 文件管理器（Noctalia 家族，替代 Nautilus 默认入口与 FileChooser）
 mesa	extra	drivers	
 mesa-utils	extra	drivers	
 mission-center	extra		
 mkinitcpio	core		
 mpv	extra		
 mpv-mpris	extra		
-nautilus-image-converter	extra		
-nautilus-python	extra		
 neovim	extra		
 networkmanager	extra		
 niri	extra	desktop	
@@ -110,7 +109,6 @@ nvidia-settings	extra	drivers
 nvidia-utils	extra	drivers	
 nwg-hello	extra	desktop	
 nwg-look	extra		
-obsidian	extra		Markdown 知识库/笔记应用（官方 extra 包，使用系统 electron）
 opencode	extra		终端 AI 编程代理（官方 extra 包）
 opencv	extra		
 openssh	core		
@@ -143,6 +141,7 @@ smartmontools	extra
 snap-pac	extra		
 snapper	extra		
 sof-firmware	extra	audio	
+sound-theme-freedesktop	extra		screenshot-sound 与 Noctalia 通知/截图音效（camera-shutter.oga）
 starship	extra		
 sudo	core		
 supergfxctl	archlinuxcn	drivers	

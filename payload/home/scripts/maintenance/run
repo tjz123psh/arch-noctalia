@@ -649,14 +649,14 @@ test_migration_v2_profile_plan_and_snapshot_source() {
   local output rc=0
 
   mkdir -p "$live_home/scripts" "$snapshot_home/scripts" "$snapshot_home/Projects" \
-    "$snapshot_home/obsidian" "$snapshot_home/Pictures/背景图片" \
+    "$snapshot_home/笔记" "$snapshot_home/Pictures/背景图片" \
     "$snapshot_home/Pictures/archlinux头像" "$snapshot_home/.ssh" \
     "$snapshot_home/.config/fish" "$snapshot_home/.config/opencode/node_modules" \
     "$snapshot_home/.config/systemd/user" "$snapshot_home/.local/bin" "$bin"
   printf 'live\n' > "$live_home/scripts/source.txt"
   printf 'frozen\n' > "$snapshot_home/scripts/source.txt"
   printf 'project\n' > "$snapshot_home/Projects/project.txt"
-  printf 'vault\n' > "$snapshot_home/obsidian/note.md"
+  printf 'vault\n' > "$snapshot_home/笔记/note.md"
   printf 'wallpaper\n' > "$snapshot_home/Pictures/背景图片/fixture.png"
   printf 'avatar\n' > "$snapshot_home/Pictures/archlinux头像/fixture.png"
   printf 'private fixture\n' > "$snapshot_home/.ssh/id_fixture"

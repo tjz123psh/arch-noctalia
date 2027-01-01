@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# 在 kitty + Neovim 中打开选中文件
+set -euo pipefail
+[ "$#" -gt 0 ] || exit 0
+exec /usr/bin/kitty --single-instance --instance-group main --directory "$PWD" /usr/bin/nvim "$@"

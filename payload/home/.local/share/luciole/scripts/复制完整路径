@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# 复制选中项完整路径（空白处右键则复制当前目录路径）
+set -euo pipefail
+if [ "$#" -gt 0 ]; then
+  printf '%s\n' "$@" | /usr/bin/wl-copy
+else
+  printf '%s\n' "$PWD" | /usr/bin/wl-copy
+fi

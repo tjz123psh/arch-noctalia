@@ -1,0 +1,64 @@
+schema_version = 1
+
+[browser]
+# ── 外观与毛玻璃（与 kitty / Noctalia 统一；配色由 rice-luciole-theme 写入 colors.toml 并热重载）
+color_scheme = "auto"
+background_opacity = 1.0
+corner_radius_scale = 1.15
+density = "comfortable"
+compact_menus = true
+context_menu_icons = true
+show_close_buttons = true
+show_folder_in_title = true
+use_ssd = true
+always_show_status_bar = true
+single_click_location_edit = true
+always_show_full_path = true
+
+# ── 默认视图与排序（保留你原有的网格/显示隐藏/按类型排序习惯）
+view_mode = "grid"
+grid_icon_size = 64
+sort_by = "type"
+sort_descending = false
+directories_first = true
+hidden_last = true
+show_hidden = true
+group_by = "none"
+remember_folder_views = true
+
+# ── 侧边栏与预览窗（图片/文本/PDF/视频即时预览）
+show_sidebar = true
+sidebar_width = 206
+sidebar_tree = false
+show_drives = true
+show_network = true
+show_recent = true
+show_preview = true
+preview_width = 272
+expandable_folders = true
+calculate_folder_sizes = true
+
+# ── 效率与交互（工具栏保持清爽：搜索框按 Ctrl+F 或直接打字呼出，操作按钮仅在任务运行/失败时显示）
+show_search_field = false
+operations_button = "busy"
+date_format = "friendly"
+typing_mode = "filter"
+drop_action = "menu"
+browse_archives = true
+archive_format = "zip"
+archive_compression_level = "balanced"
+switch_to_new_tab = true
+restore_last_window = false
+single_window = false
+terminal_command = "kitty --single-instance --instance-group main"
+confirm_permanent_deletion = true
+confirm_drive_removal = true
+thumbnail_policy = "local"
+
+# ── 文件选择器门户（其他软件打开/保存对话框，独立于主窗口视图）
+chooser_start_folder = "last"
+chooser_view_mode = "list"
+chooser_show_preview = false
+chooser_show_hidden = false
+chooser_directories_first = true
+chooser_hidden_last = true

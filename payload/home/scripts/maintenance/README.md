@@ -106,7 +106,7 @@ migration-pack --check ~/migration
 默认输出始终是单一的 `~/migration/`；生成会先在同级临时目录完成校验，再原子替换旧目录，
 不会在 HOME 内持续累积按时间戳命名的多份迁移包。
 
-默认配置档会原样纳入整个 `~/.config`、`~/.ssh`、`~/obsidian`、`~/Projects`、指定的背景/头像
+默认配置档会原样纳入整个 `~/.config`、`~/.ssh`、`~/笔记`、`~/Projects`、指定的背景/头像
 目录、`scripts`、`md`、本地命令入口和桌面启动器。可复制仓库中的 `migration-profile.example` 到
 `~/.config/maintenance/migration-profile.conf` 后按需调整。配置档只能使用：
 

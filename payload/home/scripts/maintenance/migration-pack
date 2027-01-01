@@ -60,7 +60,7 @@ print_preview() {
       printf '\033[36m说明\033[0m  生成 v2 迁移包\n'
       printf '\033[36m输出\033[0m  %s\n\n' "$DEFAULT_BACKUP_DIR"
       printf '会写入软件包、服务、完整配置归档、路径清单、系统审查项和 SHA256SUMS。\n'
-      printf '默认纳入整个 ~/.config、~/.ssh、Projects、Obsidian、指定图片、命令入口和 scripts。\n'
+      printf '默认纳入整个 ~/.config、~/.ssh、Projects、笔记、指定图片、命令入口和 scripts。\n'
       printf '选定内容会原样归档；请仅复制到你信任且受保护的存储位置，完成后原子替换旧包。\n'
       ;;
     check)
@@ -129,7 +129,7 @@ PROFILE_SOURCE=''
 
 profile_default_entries() {
   PROFILE_INCLUDES=(
-    .config .ssh obsidian Projects Pictures/背景图片 Pictures/archlinux头像
+    .config .ssh 笔记 Projects Pictures/背景图片 Pictures/archlinux头像
     scripts md .local/bin .local/share/applications
   )
   PROFILE_EXCLUDES=()

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# 在 kitty 中打开当前目录（若选中文件夹则打开第一个选中文件夹）
+set -euo pipefail
+target="$PWD"
+if [ "$#" -gt 0 ]; then
+  if [ -d "$1" ]; then
+    target="$1"
+  else
+    target="$(dirname -- "$1")"
+  fi
+fi
+exec /usr/bin/kitty --single-instance --instance-group main --directory "$target"

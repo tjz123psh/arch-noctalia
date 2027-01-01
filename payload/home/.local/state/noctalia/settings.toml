@@ -161,10 +161,9 @@ margin_ends = 16
 pinned = [
     "kitty",
     "google-chrome",
-    "org.gnome.Nautilus",
+    "dev.noctalia.luciole",
     "libreoffice-startcenter",
     "transmission-gtk",
-    "obsidian",
     "wechat",
     "linuxqq-wayland-fix",
     "com.follow.clash"
@@ -479,6 +478,10 @@ wallpaper_scheme = "m3-tonal-spot"
     builtin_ids = [ "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "starship" ]
     community_ids = [ "fuzzel", "fastfetch", "papirus-icons", "yazi" ]
     enable_community_templates = true
+
+        [theme.templates.user.luciole]
+        input_path = "/home/pang/.config/noctalia/templates/luciole.toml"
+        output_path = "/home/pang/.config/luciole/colors.toml"
 
 [wallpaper]
 directory = "/home/pang/Pictures/wallpapers"

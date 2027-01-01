@@ -27,8 +27,8 @@ binds {
     Mod+Y hotkey-overlay-title="更换壁纸" { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
     // Super+X: 打开电源菜单（关机/重启/休眠等）
     Super+X hotkey-overlay-title="电源菜单" { spawn "noctalia" "msg" "panel-toggle" "session"; }
-    // Super+E: 打开文件管理器（nautilus）
-    Mod+E hotkey-overlay-title="文件管理器" { spawn "nautilus"; }
+    // Super+E: 打开文件管理器（luciole）
+    Mod+E hotkey-overlay-title="文件管理器" { spawn "luciole"; }
     // Super+Shift+W: 打开/关闭侧边栏工作台
     Super+Shift+W repeat=false hotkey-overlay-title="侧边栏工作台" { spawn "noctalia" "msg" "plugin" "pang/tide-sidebar:backend" "all" "toggle"; }
     // Super+Shift+C: 打开维护终端菜单
@@ -109,10 +109,10 @@ binds {
 
     // ===== 截图 =====
 
-    // Mod+Shift+S: vellum 框选截图
-    Mod+Shift+S hotkey-overlay-title="vellum 框选截图" { spawn "/home/pang/.local/bin/vellumctl" "region"; }
-    // Mod+Shift+Print: vellum 长截图
-    Mod+Shift+Print hotkey-overlay-title="vellum 长截图" { spawn "/home/pang/.local/bin/vellumctl" "long"; }
+    // Mod+Shift+S: tuojian 框选截图
+    Mod+Shift+S hotkey-overlay-title="拓笺（tuojian）框选截图" { spawn-sh "/home/pang/scripts/desktop/screenshot-sound arm; /home/pang/.local/bin/tuojianctl region"; }
+    // Mod+Shift+Print: tuojian 长截图
+    Mod+Shift+Print hotkey-overlay-title="拓笺（tuojian）长截图" { spawn-sh "/home/pang/scripts/desktop/screenshot-sound arm; /home/pang/.local/bin/tuojianctl long"; }
 
     // Alt+Print: 截取当前窗口（Noctalia 原生：带缩略图通知、标注、回收站）
     Alt+Print hotkey-overlay-title="截取窗口" { spawn-sh "/home/pang/scripts/desktop/screenshot-sound arm; noctalia msg screenshot-window"; }
@@ -302,7 +302,7 @@ binds {
     // Super+A: 放大镜（原生服务切换；panel-toggle 仍保留兼容）
     Mod+A repeat=false hotkey-overlay-title="放大镜" { spawn "noctalia" "msg" "plugin" "pang/magnifier:service" "all" "toggle"; }
     Alt+F6 hotkey-overlay-title="录屏菜单（fuzzel）" { spawn-sh "$HOME/scripts/media/screenrec-menu"; }
-    // Mod+Ctrl+Print  vellum 钉图（vellumctl pin-last，未绑定）
+    // Mod+Ctrl+Print  tuojian 钉图（tuojianctl pin-last，未绑定）
     // Ctrl+XF86AudioLowerVolume / Ctrl+XF86AudioRaiseVolume  媒体音量微调（需 playerctl 小脚本）
 }
 

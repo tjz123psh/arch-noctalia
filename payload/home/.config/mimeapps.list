@@ -1,6 +1,6 @@
 
 [Default Applications]
-inode/directory=org.gnome.Nautilus.desktop
+inode/directory=dev.noctalia.luciole.desktop
 image/png=org.nomacs.ImageLounge.desktop
 image/jpeg=org.nomacs.ImageLounge.desktop
 image/gif=org.nomacs.ImageLounge.desktop
