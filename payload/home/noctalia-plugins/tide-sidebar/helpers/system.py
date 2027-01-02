@@ -7,6 +7,7 @@ CLI (all arguments are separate argv items):
   discard-request PATH
   hotspot on|off|apply [PATH]   # on/apply require a prepared, single-use request
   focus ID | close ID
+  niri-action focus-workspace IDX | fullscreen-window | center-column
   reveal                      # explicit user action ONLY; do not broadcast/log its result
 
 A request contains only optional ssid/password/band keys. An empty password means
@@ -349,10 +350,63 @@ class Backend:
         except (ValueError, TypeError):
             return [], "niri 返回了无法识别的窗口列表。"
 
+    def workspaces(self):
+        result = self._query(["/usr/bin/niri", "msg", "--json", "workspaces"])
+        if result.code:
+            return [], None
+        try:
+            source = json.loads(result.stdout)
+            if not isinstance(source, list):
+                raise ValueError()
+            items = []
+            for row in source[:128]:
+                if not isinstance(row, dict):
+                    continue
+                try:
+                    ident = window_id(row.get("id"))
+                except BackendError:
+                    continue
+                raw_idx = row.get("idx")
+                if isinstance(raw_idx, bool) or not isinstance(raw_idx, int) or raw_idx < 1 or raw_idx > 99:
+                    continue
+                name = display_text(row.get("name"), 64) if isinstance(row.get("name"), str) else None
+                output = display_text(row.get("output"), 64) if isinstance(row.get("output"), str) else None
+                items.append({
+                    "id": ident,
+                    "idx": raw_idx,
+                    "name": name or None,
+                    "output": output or None,
+                    "isActive": row.get("is_active") is True,
+                    "isFocused": row.get("is_focused") is True,
+                })
+            items.sort(key=lambda item: (item["output"] or "", item["idx"], int(item["id"])))
+            return items, None
+        except (ValueError, TypeError):
+            return [], None
+
     def snapshot(self):
         hot = self.hotspot_snapshot()
         windows, error = self.windows()
-        return {"ok": True, "hotspot": hot, "windows": windows, "windowsError": error}
+        workspaces, _ = self.workspaces()
+        return {"ok": True, "hotspot": hot, "windows": windows, "workspaces": workspaces, "windowsError": error}
+
+    def niri_action(self, action, arg=None):
+        if action == "focus-workspace":
+            if isinstance(arg, bool) or not isinstance(arg, (str, int)):
+                raise BackendError("invalid_workspace", "工作区编号必须是 1–99 的整数。")
+            text = str(arg)
+            if not re.fullmatch(r"[0-9]{1,2}", text) or not (1 <= int(text) <= 99):
+                raise BackendError("invalid_workspace", "工作区编号必须是 1–99 的整数。")
+            idx = str(int(text))
+            argv = ["/usr/bin/niri", "msg", "action", "focus-workspace", idx]
+        elif action in ("fullscreen-window", "center-column") and arg is None:
+            argv = ["/usr/bin/niri", "msg", "action", action]
+        else:
+            raise BackendError("invalid_action", "不支持的窗口调度操作。")
+        result = self._query(argv)
+        if result.code:
+            raise BackendError("niri_action_failed", "桌面操作未完成。")
+        return {"ok": True, "action": action}
 
     def window_action(self, action, ident):
         if action not in ("focus", "close"):
@@ -598,6 +652,10 @@ def dispatch(backend, argv):
         return backend.discard_request(argv[1])
     if len(argv) == 2 and argv[0] in ("focus", "close"):
         return backend.window_action(argv[0], argv[1])
+    if len(argv) == 2 and argv[0] == "niri-action":
+        return backend.niri_action(argv[1])
+    if len(argv) == 3 and argv[0] == "niri-action":
+        return backend.niri_action(argv[1], argv[2])
     if len(argv) in (2, 3) and argv[0] == "hotspot":
         return backend.hotspot_action(argv[1], argv[2] if len(argv) == 3 else None)
     raise BackendError("invalid_command", "系统命令格式无效。")

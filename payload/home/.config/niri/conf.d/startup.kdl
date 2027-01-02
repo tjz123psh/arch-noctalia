@@ -1,9 +1,9 @@
 // —— 开机自启（spawn-at-startup / spawn-sh-at-startup） ——
 
 // 桌面壳（自带壁纸与取色，故不再需要 swaybg）
-// 晚 4 秒起 Noctalia：太早的话它的 polkit 认证代理注册会失败（polkitd 还没就绪），
-// 而它不会重试 —— 结果是图形授权弹不出来。
-spawn-sh-at-startup "sleep 4; exec noctalia -d"
+// 等 polkitd（org.freedesktop.PolicyKit1）就绪再起 Noctalia：太早的话它的 polkit
+// 认证代理注册会失败且不会重试；改用 D-Bus 探测替代死等 sleep 4，可主动拉起并立起壳。
+spawn-sh-at-startup "i=0; while [ $i -lt 5 ] && ! busctl --system --timeout=1 call org.freedesktop.PolicyKit1 /org/freedesktop/PolicyKit1/Authority org.freedesktop.DBus.Peer Ping >/dev/null 2>&1; do sleep 0.2; i=$((i+1)); done; exec noctalia -d"
 spawn-at-startup "fcitx5" "-d"
 
 // U 盘自动挂载托盘（与物理机一致）

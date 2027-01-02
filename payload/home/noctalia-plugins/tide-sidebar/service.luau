@@ -71,7 +71,7 @@ local function readConfig()
     timerDefaultMinutes=clampInt(setting("timer_default_minutes",25),25,1,5999),
     timerPresets=presetList(),
     confirmWindowClose=setting("confirm_window_close",true)==true,
-    idleExitMinutes=clampInt(setting("idle_exit_minutes",15),15,0,120),
+    idleExitMinutes=clampInt(setting("idle_exit_minutes",0),0,0,120),
     hotspotDefaultSsid=tostring(setting("hotspot_default_ssid","") or ""),
     hotspotDefaultBand=setting("hotspot_default_band","bg")=="a" and "a" or "bg",
     refreshSeconds=clampInt(setting("system_refresh_seconds",3),3,1,30),
@@ -300,6 +300,22 @@ local function windowAction(kind,id)
     refresh()
   end,5000)
 end
+local function niriAction(kind,idx)
+  local args
+  if kind=="focus-workspace" then
+    local n=tonumber(idx)
+    if not n or n%1~=0 or n<1 or n>99 then feedback(false,"无效工作区编号","windows"); return end
+    args={"niri-action","focus-workspace",tostring(math.floor(n))}
+  elseif kind=="fullscreen-window" or kind=="center-column" then
+    args={"niri-action",kind}
+  else
+    feedback(false,"不支持的窗口调度操作","windows"); return
+  end
+  run(args,function(value,err)
+    if not (value and value.ok==true) then feedback(false,(value and value.message) or err or "桌面操作未完成","windows") end
+    refresh()
+  end,5000)
+end
 local function hotspotAction(kind,path)
   if actionBusy then
     if type(path)=="string" and path~="" then run({"discard-request",path},function() end,5000) end
@@ -422,6 +438,7 @@ command=function(c)
   elseif action=="refresh" then refresh()
   elseif action=="window-focus" then windowAction("focus",c.id)
   elseif action=="window-close" then windowAction("close",c.id)
+  elseif action=="niri-action" then niriAction(c.kind,c.idx)
   elseif action=="hotspot" then hotspotAction(c.kind,c.path)
   elseif action:sub(1,6)=="timer-" then applyTimer(action:sub(7),tonumber(c.durationMs))
   elseif action:sub(1,10)=="stopwatch-" then applyStopwatch(action:sub(11))
@@ -555,7 +572,10 @@ end
 -- API 56：通知按钮回调（宿主按名字调用本 entry 的全局 onAction）。
 function onAction(id, context)
   if id == "open" then
-    noctalia.togglePanel("pang/tide-sidebar:sidebar")
+    -- Use show, not togglePanel: if the sidebar is already visible, toggling
+    -- would hide it when the user explicitly clicked "打开侧栏".
+    command({action="frontend-show"})
+    frontend:flush()
   elseif id == "restart" and type(context) == "number" then
     applyTimer("start", context)
   end

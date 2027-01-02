@@ -558,7 +558,6 @@ export function createHome(ctx) {
     function renderHub() {
         clearBox(projectList);
         const data = loadHubData();
-        const editor = editorChoice(ctx.config?.());
 
         for (const project of data.workspaces || []) {
             addHubRow(row => {
@@ -589,20 +588,6 @@ export function createHome(ctx) {
                     term.set_valign(Gtk.Align.CENTER);
                     term.set_tooltip_text('在终端打开 ' + resolved);
                     row.append(term);
-                }
-                if (editor) {
-                    const open = ui.button(editor.label, null, () => {
-                        if (launch(editor.command, resolved)) {
-                            if (ctx.toast) ctx.toast('已在 ' + editor.label + ' 打开 ' + (project.name || resolved));
-                        } else if (ctx.toast) {
-                            ctx.toast(editor.missing
-                                ? '找不到 ' + editor.label + '：请在插件设置里改“编辑器命令”'
-                                : '无法启动 ' + editor.label, true);
-                        }
-                    }, ['launcher-action-pill']);
-                    open.set_valign(Gtk.Align.CENTER);
-                    open.set_tooltip_text('用 ' + editor.label + ' 打开 ' + resolved);
-                    row.append(open);
                 }
             });
         }

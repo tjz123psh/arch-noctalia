@@ -1,12 +1,12 @@
 # 侧边栏工作台
 
-适配本机 Noctalia 5.4.0 + niri 26.04。界面是**跟随壁纸的悬浮玻璃工作台**：8px 壁纸留边 + 24px 圆角 + 真模糊（niri `background-effect`）+ 壁纸调色板推导的表面阶梯；排印用 Inter（`cv01/ss03/tnum`）＋ 中文回退 Noto Sans CJK，强调色只留给状态与唯一主角。当前视觉基准与改版验收见 [docs/reference-redesign.md](<docs/reference-redesign.md>)，实机图见 [previews/](<previews/>)；[design/](<design/>) 里的平色合成图是 2026-10 的历史参考。
+适配本机 Noctalia 5.8.0 + niri 26.12。界面是**跟随壁纸的悬浮玻璃工作台**：8px 壁纸留边 + 24px 圆角 + 真模糊（niri `background-effect`）+ 壁纸调色板推导的表面阶梯。当前默认前端已迁移为 **纯 Rust `cpui 0.5.0` + `wlr-layer-shell` + `zwp_text_input_v3`**（`ui-cpui/`，编译产出 `native/bin/tide-sidebar-ui`，`4.5M`，零 GTK/Vulkan/LLVM/Cairo/Pango 依赖，动态库仅链接 `libxkbcommon`/`libc`/`libm`/`libgcc_s`）；同时保留 `ui-rs/`（Rust + GTK4 + Vulkan）与 `native/*.js`（GJS）作为可随时回退的备选前端。当前视觉基准与历史改版见 [docs/reference-redesign.md](<docs/reference-redesign.md>)，最新 `cpui` 实渲染预览见 [previews/](<previews/>)；[design/](<design/>) 里的平色合成图是 2026-10 的历史参考。
 
 ## 打开与关闭
 
 **Super + Shift + W**，写在 `~/.config/niri/conf.d/binds.kdl`，改完 `niri validate` 通过即热加载生效。
 
-> 注意：`~/Projects/arch-noctalia` 的安装器会用它的 `payload/.../conf.d/binds.kdl` 覆盖这个文件，**重跑安装器会把这行绑定删掉**。2026-10-15 已经发生过一次。重装后请重新确认，或把同一行也加进安装器源文件。设备按键的真实效果无法用脚本注入验证（wtype 的虚拟键盘不经过 niri 快捷键处理），需要人工按一次确认。
+> 说明：`~/Projects/arch-noctalia` 的 `payload/.../conf.d/binds.kdl` 与 `layer-rules.kdl` 现已同步包含 `tide-sidebar` 绑定与模糊规则。设备按键的真实效果无法用脚本注入验证（wtype 的虚拟键盘不经过 niri 快捷键处理），需要人工按一次确认。
 
 ~~~sh
 # 任意目录都可使用
@@ -35,7 +35,7 @@ bash tide-sidebar/open.sh windows
 - **悬浮玻璃，而不是贴墙板**：面板左/上/下各留 8px，四角 24px 圆角，双层环境阴影 + 1px 内高光；`~/.config/niri/conf.d/layer-rules.kdl` 为 `noctalia-tide-sidebar` 开 `xray blur noise saturation`，玻璃后面是真壁纸。外壳 0.72 不透明度、底色混 11% 前景色；分组板是白色 8.5% 的磨砂层，行只用发丝线。检测不到 `NIRI_SOCKET` 时整体退回 0.97 近不透明，不会在别的合成器上变成脏半透明。
 - **三层玻璃 + 一档阅读面**：外壳 `t_glass`（深色烟玻璃）→ 卡片 `t_glass_card`（磨砂面板）→ 导轨 `t_glass_rail`；便签编辑区与计算器显示区用 `t_glass_read`（≥0.97）保长文可读。浅色壁纸自动加 0.08 不透明度。
 - **强调色只出现在该在的地方**：当前页、主按钮、开关态、当前窗口、置顶星标、危险/警告，以及每页唯一的主角（首页时钟、便签保存状态、工具等号）。静态数据（内存条、CPU 折线、16 核、任务条）全部中性灰阶，只有 >70% 的核与 Top1 任务点回强调色——"艳不艳"由"用得少"决定。
-- 便签：卡片内是原生多行 TextView，字号 14 / 行高宽松；切换列表已并入卡片顶部（不再浮在卡片外面错位）；底部改 8px 细波线，不再用 54px 实心色块。
+- 便签：卡片内固定标题栏、工具栏与底部状态栏，正文多行编辑区内部滚动；切换器使用不透明浮动弹出层（`ui.popover`，含「便签 / 回收站」标签、搜索、左对齐列表与按置顶分组校验的上下排序），不再挤压正文；置顶前缀兼容 `★ ` 与无空格 `★` 且选择器不重复显示星标；底部 `...` 菜单提供「移到回收站」。
 - 计算器：4×6 键盘，按键是深一档的圆角块 + 1px 描边；右侧运算符列单独成组；等号用强调色。
 - 倒计时/秒表：同一套卡片语法，主操作=强调色，次操作=描边按钮。
 - **字体**：`Inter`（`inter-font`，Latin/数字，开 `cv01/ss03/tnum`）＋ 中文回退 `Noto Sans CJK SC`。字阶：微标签 11/600/`+0.05em`、正文 13、卡片标题 15/600、页面标题 18/600、时钟 52/600/`-0.03em`；所有数字 tabular，跳秒不抖。
@@ -46,9 +46,9 @@ bash tide-sidebar/open.sh windows
 
 **首页**：hero 里是数字时钟、日期、电池与运行时长；「系统」分组把 CPU 走势、16 核负载、内存进度、NVMe 与网络双流压成四行发丝线；「进程」是 Top 3 的名称 + 细条 + 百分比；「工作台」是三个工程入口与两个书签。每次打开播放 560ms 入场：hero 浮起、行 45ms 递延、曲线自左向右画出、条与核从 0 长出。
 
-其中 **工作台与书签** 卡片由 `~/.config/noctalia/workspaces.json` 驱动（首次自动生成模板，安装器亦以 seed 形式带一份默认值，重装不覆盖）：`workspaces` 数组里每项是一条工程（`name` / `path` / `desc` / `icon`，`path` 支持 `~/` 展开），右侧「终端」与自动探测到的编辑器（本机为 nvim；按 code → codium → zed → kitty -e nvim 顺序）分别用 kitty `--directory` 与对应命令打开；`bookmarks` 数组里每项是一条网址（`name` / `url` / `icon`），点击用 `xdg-open` 拉起默认浏览器。卡片右上角的铅笔图标直接打开这个 JSON，每次展开侧栏都会重新读取，改完保存即刻生效。
+其中 **工作台与书签** 卡片由 `~/.config/noctalia/workspaces.json` 驱动（首次自动生成模板，安装器亦以 seed 形式带一份默认值，重装不覆盖）：`workspaces` 数组里每项是一条工程（`name` / `path` / `desc` / `icon`，`path` 支持 `~/` 展开），右侧保留「终端」按钮用 kitty `--directory` 打开；`bookmarks` 数组里每项是一条网址（`name` / `url` / `icon`），点击用 `xdg-open` 拉起默认浏览器。卡片右上角的铅笔图标直接打开这个 JSON，每次展开侧栏都会重新读取，改完保存即刻生效。
 
-**便签**：添加、切换、重命名、复制、删除到回收区、恢复、拖动及上下排序。正文停笔后自动保存，切换或收起时请求立即保存。单条正文最多 64 KiB，最多 80 条便签及 80 条可恢复删除，总标题与正文不超过 1 MiB；超限不静默截断。右下角铅笔菜单保留编辑类操作。
+**便签**：添加（到达后自动切换并退出重命名）、切换、重命名（自动剥离前导 `★` 防止重复）、置顶、复制、删除到回收站（含 80 条上限与撤销条）、恢复、按显示顺序与置顶分组校验的上下排序。正文停笔后 `260ms` 自动保存，`Ctrl+S` 立即保存，切换/置顶/重命名/删除/收起前自动 flush。单条正文最多 64 KiB，最多 80 条便签及 80 条可恢复删除。右下角 `...` 菜单集中存放「移到回收站」。
 
 **计算器**：原生输入、选择、粘贴、按键输入、括号、加减乘除、幂、常数 pi/π/e、ans、sqrt、abs、百分比与历史。百分比固定表示除以 100，不是商业计算器加价模式；算式由独立解析器处理，不执行代码。
 
@@ -79,20 +79,19 @@ bash tide-sidebar/open.sh windows
 
 ## 输入法（fcitx5 / Wayland）
 
-原生前端由 `GTK_IM_MODULE=wayland` 启动，便签 `GtkTextView` 也显式设了 `im_module: 'wayland'`，走合成器的 `text-input-v3`。原因：本机全局设了 `GTK_IM_MODULE=fcitx`，而 `fcitx5-gtk4` 模块在 layer-shell 表面上拿不到正确的屏幕坐标，候选窗会算到屏幕底部、把正在输入的拼音挡住；改用 Wayland 原生协议后候选窗严格贴光标下方展开。便签正文底部留了 160px 过底空间（`bottom_margin`）并随光标自动滚动，保证候选窗永远有地方往下放，不会向上翻转盖住输入行。
+纯 Rust `cpui` 前端直接通过 `wayland-protocols` 绑定 **`zwp_text_input_v3`**（配合 `smithay-client-toolkit` 0.20.0 宿主，无需修改 `cpui`），聚焦输入框时按 `ime_area` 上报光标矩形给合成器，由 `fcitx5` 原生弹出候选窗；剪贴板通过带超时保护的异步 `wl-copy` / `wl-paste` 读写，防止异常选区源阻塞界面。回退到 GTK4/GJS 前端时仍保留 `GTK_IM_MODULE=wayland` + `im_module: 'wayland'` 配置与 160px 底部过底空间。
 
 ## 动效和性能
 
-控件只创建一次，状态更新只改必要属性；不再因为每秒计时、悬停或网络刷新而重建整棵界面树。开合、切页和列表展开使用原生过渡：开合是 620ms 伸展 / 560ms 收回的悬浮抽屉（`cubic-bezier(.32,.72,0,1)`），交互 120ms、展开 160ms、切页 220ms；隐藏状态下切页时长 0。首页每次打开播 560ms 入场（hero 浮起、行 45ms 递延、曲线 720ms 自左向右画、条与核从 0 长出），其余四页是 440ms 卡片上浮 + 45ms 递延，切页再叠 260ms 淡入。减少动效时这些时长全部归零。页面收起（`onHide`）即注销入场与采样定时器并冻结 CSS 关键帧，隐藏期不产生绘制与动画开销。
+- **抽屉开合**：`620ms` 伸展 / `560ms` 收回（`cubic-bezier(.32,.72,0,1)`），每帧合并为单次 `surface.frame()` + 单次 `surface.commit()`（兜底轮询 `18ms` 不与 144Hz 帧回调竞态）。
+- **章节切入**：与左侧竖向导航一致的「方向感知交错落位」（`rise_dir`，向下切换从下方上浮，向上切换从上方落入，`cubic-bezier(.22,.61,.36,1)`，标题 `0ms` / 第 1 卡 `35ms` 起手无闪空），配合双弹簧液态指示条（内嵌 `3px` 主题色竖条在底块内 `22px → 42px` 动态拉伸）；计算器「历史记录」使用 `ui.collapsible()` 平滑展开。开启「减少装饰动效」时同步将 `ctx.theme.motion` 设为 `0.0`，所有过渡与弹出层动画归零。
+- **后台采样与无阻塞**：首页 `/proc` 与 `ps` 采样在后台线程执行（首次带 `150ms` 基线差值，秒出 CPU/核心/网络/NVMe 数据），且自动回收启动的终端/编辑器/`xdg-open` 子进程；4 线程软件光栅下五页渲染耗时（含动画中帧）为 **`3.63–5.47ms`**，全部低于 144Hz 的 `6.94ms` 帧预算。
+- **实测内存**（`ui-cpui` release：`fat LTO` + `panic=abort` + `mallopt(M_ARENA_MAX, 2)` + 仅复用桌面共享的 `Regular`/`Bold` 字重，彻底卸载 `4.6 MiB` PSS 的 `ResourceHanRoundedCN-Medium`）：
+  - 隐藏常驻：`12.2 MiB RSS / 5.8 MiB PSS / 2.4 MiB Private_Dirty / SwapPss 0`，静止期 CPU `0.0%`；
+  - 30 轮 5 页连续切换（150 次切换 / 600 帧）后：`27.9 MiB RSS / 12.7 MiB PSS / 4.7 MiB Private_Dirty`（第 5→30 轮仅 `+20 kB` 已封顶，无泄漏）；
+  - 对比历史基线：GJS+GL 开启态 `240.6 / 121.9 / 75.8 MiB`，Rust+GTK4+Vulkan 四轮后 `128.3 / 56.6 / 29.3 MiB`（`cpui` 版 PSS 约为 GTK4 版的 1/4.5、GJS 版的 1/9.6）。
 
-已按用户确认恢复完整动效，并移除了容易误触的侧栏减动效按钮。仍可通过插件设置或命令主动减少动效（**插件设置优先**：设置里打开“减少装饰动效”时，下面的 `motion on` 不会把它恢复）：
-
-~~~sh
-noctalia msg plugin pang/tide-sidebar:backend all motion on
-noctalia msg plugin pang/tide-sidebar:backend all motion off
-~~~
-
-收起满 15 分钟（可在插件设置里改成 0–120，0 为常驻）后前端退出，隐藏期间内存归零；后台服务继续跑便签、倒计时和通知，再打开约 0.4 秒冷启。前端使用会话默认的 GL 渲染，以保证标签页切换的 220ms Stack 滑动稳定在 144fps。本机前端的常驻 RSS 约 207–223 MiB；这是流畅切页与低内存之间的取舍，cairo 路径虽然约 102 MiB，但切页只有 48–72fps。它不是零开销，也不把 CPU 采样冒充 FPS 或输入延迟。
+默认常驻瞬开（`idle_exit_minutes = 0`，可在插件设置里改成 `1–120` 分钟）。重建当前默认前端使用 `./ui-cpui/build.sh`；如需回退 GTK4+Vulkan 前端，运行 `./ui-rs/build.sh`（或切到 `feat/rust-frontend` 分支）；如需回退旧 GJS 前端，设置 `TIDE_SIDEBAR_BACKEND=gjs`。
 
 详见[性能记录及条件](<docs/performance-observation.json>)和[改版验收说明](<docs/reference-redesign.md>)。旧版样本包含开场动画、新版样本预热后才开始，不能据此声称严格减少了50%。
 
@@ -144,20 +143,20 @@ GTK 原生控件保留输入法、选区及撤销能力；离屏测试不代表�
 | 关闭窗口前先确认 | 布尔 | 开 | 关闭时是否先弹确认卡片 |
 | 默认热点名称 | 文本 | 空 | 脚本没有记录名称时预填的名称 |
 | 默认热点频段 | 选择 | 2.4 GHz | 脚本没有记录频段时预选的频段 |
-| 编辑器命令 | 文本 | 空 | 工作台「打开工程/配置」用的命令；留空自动探测 code → codium → zed → kitty -e nvim，都没有则退回 xdg-open |
+| 编辑器命令 | 文本 | 空 | 工作台右上角铅笔按钮「编辑工作区配置」用的命令；留空自动探测 code → codium → zed → kitty -e nvim |
 | 状态刷新间隔 | 整数 1–30 秒（高级） | 3 | 热点/窗口页打开时的状态查询间隔 |
-| 闲置退出 | 整数 0–120 分（高级） | 15 | 收起超过该时长后退出原生前端，隐藏期间不占内存；0 表示常驻，再次打开约需半秒 |
+| 闲置退出 | 整数 0–120 分（高级） | 0 | 0 表示常驻瞬开；设大于 0 时收起超过该时长后退出原生前端释放内存 |
 
 每一项都接到真实行为：宽度改变层壳尺寸，预设决定按钮，默认时长用于空闲倒计时（已在用的倒计时不会被改写），热点默认值只在本机脚本尚未记录时生效。`tests/run_all.py` 会校验清单完整性、翻译键齐全、脚本只读已声明的键，并检查服务发布的每个快照通道都被前端读取。
 
 ## 结构
 
-- [主壳](<native/main.js>)、[玻璃与分组样式](<native/style.css>)、[控件绘制助手](<native/ui.js>)。
-- [便签页](<native/views/notes.js>)、[合并工具页](<native/views/tools.js>)、[热点与窗口页](<native/views/system.js>)。
+- 默认纯 Rust `cpui` 前端（`ui-cpui/`）：[入口与转场](<ui-cpui/src/main.rs>)、[Wayland 层壳宿主](<ui-cpui/src/layer_host.rs>)、[调色板桥接](<ui-cpui/src/palette.rs>)、[私有通道与剪贴板](<ui-cpui/src/bridge.rs>)、[五页视图](<ui-cpui/src/views/>)、[离线构建脚本](<ui-cpui/build.sh>)。
+- 回退前端：Rust+GTK4+Vulkan 版位于 [ui-rs/](<ui-rs/>)；GJS 版位于 [主壳](<native/main.js>)、[玻璃与分组样式](<native/style.css>)、[控件绘制助手](<native/ui.js>)、[便签页](<native/views/notes.js>)、[合并工具页](<native/views/tools.js>)、[热点与窗口页](<native/views/system.js>)。
 - [原后台](<service.luau>)继续负责持久化、倒计时、系统操作；[私有界面桥接](<lib/frontend.luau>)管理原生前端。
 - [便签模型](<lib/notes.luau>)、[计算模型](<lib/calculator.luau>)、[倒计时模型](<lib/countdown.luau>)、[秒表模型](<lib/stopwatch.luau>)沿用可独立测试的逻辑。
 - 每个页面的自测脚本在 [tests/](<tests/>)；当前视觉基准在 [docs/reference-redesign.md](<docs/reference-redesign.md>)，[design/](<design/>) 是历史平色稿。
-- 当前实机截图（跟随壁纸调色板，2026-11 重做）：[首页](<previews/home.png>) · [便签](<previews/notes.png>) · [工具](<previews/tools.png>) · [热点](<previews/hotspot.png>) · [窗口](<previews/windows.png>) · [设置页](<previews/plugin-settings.png>)。
+- 最新 `cpui` 渲染预览（跟随壁纸调色板）：[首页](<previews/home.png>) · [便签](<previews/notes.png>) · [工具](<previews/tools.png>) · [热点](<previews/hotspot.png>) · [窗口](<previews/windows.png>) · [设置页](<previews/plugin-settings.png>)。
 - [系统助手](<helpers/system.py>)不依赖第三方Python包。
 - [SDK 接口笔记](<docs/sdk-notes.md>)、[改版验收](<docs/reference-redesign.md>)、[性能记录](<docs/performance-observation.json>)、[项目复查](<docs/project-review.md>)。
 

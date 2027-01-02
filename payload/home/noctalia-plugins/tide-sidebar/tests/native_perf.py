@@ -29,6 +29,27 @@ def usage(pid):
     tail = Path('/proc/' + str(pid) + '/stat').read_text().rsplit(')', 1)[1].split()
     return int(tail[11]) + int(tail[12]), int(tail[21]) * PAGE / (1024 * 1024)
 
+def find_frontend_pids():
+    for pattern in (
+        '^' + re.escape(str(ROOT / 'native/bin/tide-sidebar-ui')),
+        '^gjs -m ' + re.escape(str(ROOT / 'native/main.js')),
+    ):
+        res = subprocess.run(['pgrep', '-f', pattern], capture_output=True, text=True, check=False)
+        if res.returncode == 0 and res.stdout.split():
+            return [int(item) for item in res.stdout.split()]
+    raise RuntimeError('Required frontend process is not running')
+
+def mem_detail(pid):
+    out = {}
+    try:
+        for line in Path(f'/proc/{pid}/smaps_rollup').read_text().splitlines():
+            key = line.split(':')[0]
+            if key in ('Rss', 'Pss', 'Private_Dirty', 'Shared_Clean', 'SwapPss'):
+                out[key.lower() + '_mib'] = round(int(line.split()[1]) / 1024, 1)
+    except OSError:
+        pass
+    return out
+
 def sample(targets, seconds):
     before = {name: [usage(pid)[0] for pid in values] for name, values in targets.items()}
     started = time.monotonic()
@@ -39,7 +60,10 @@ def sample(targets, seconds):
     for name, values in targets.items():
         after = [usage(pid) for pid in values]
         cpu = sum(item[0] - old for item, old in zip(after, before[name])) / TICKS / elapsed * 100
-        result[name] = {'one_core_cpu_percent': round(cpu, 2), 'rss_mib': round(sum(item[1] for item in after), 1)}
+        entry = {'one_core_cpu_percent': round(cpu, 2), 'rss_mib': round(sum(item[1] for item in after), 1)}
+        if len(values) == 1:
+            entry.update(mem_detail(values[0]))
+        result[name] = entry
         total += cpu
     result['combined_one_core_cpu_percent'] = round(total, 2)
     return result
@@ -57,7 +81,7 @@ try:
     ipc('show', 'tools')
     time.sleep(1.1)  # exclude cold presentation/stylesheet setup from the short sample
     targets = {'noctalia': pids('noctalia', True),
-               'native_ui': pids('^gjs -m ' + re.escape(str(ROOT / 'native/main.js')))}
+               'native_ui': find_frontend_pids()}
     opened = sample(targets, args.seconds)
     ipc('hide')
     time.sleep(0.3)

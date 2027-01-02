@@ -1,10 +1,10 @@
-# Noctalia SDK 核实笔记（5.2.1 实测，宿主已升级 5.6.0）
+# Noctalia SDK 核实笔记（5.2.1 实测，宿主已升级 5.8.0）
 
 > 本笔记的逐项验证是在 noctalia 5.2.1 / plugin_api 32 上完成的。宿主现已为
-> 5.6.0（API 56），插件自 2.4.0 起声明 `plugin_api = 56`：用到了 API 56 的通知按钮
-> （倒计时结束的「再来一次 / 打开侧栏」）；其余新 API（54 的 compositor.subscribe、
-> 55 的 ui.ring 等）暂未使用——前者要改造 GTK 前端的取数路径，后者只适用于 Luau
-> 声明式 UI，而本插件的界面是 gjs/GTK。
+> 5.8.0（API 56），插件自 2.4.0 起声明 `plugin_api = 56`：用到了 API 56 的通知按钮
+> （倒计时结束的「再来一次 / 打开侧栏」）；原生前端自 `feat/rust-frontend` 起优先使用
+> `ui-rs/` 编译的 Rust GTK4 + gtk4-layer-shell 二进制（`native/bin/tide-sidebar-ui`），
+> 保留 `native/*.js` 作为 GJS 回退与 `arch-noctalia` 契约兼容。
 
 结论：可以用原生 Luau 插件做侧栏、编辑、拖放、后台服务和轻量动画；没有 QML 服务对象、通用 canvas/shapes 或可自定义的 CSS 动画。以下按 v5.2.1 实际导出/属性白名单记录，避免套用旧版 Noctalia 或浏览器 API。
 

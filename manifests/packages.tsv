@@ -92,7 +92,6 @@ mesa-utils	extra	drivers
 mission-center	extra		
 mkinitcpio	core		
 mpv	extra		
-mpv-mpris	extra		
 neovim	extra		
 networkmanager	extra		
 niri	extra	desktop	
@@ -177,7 +176,6 @@ xorg-mkfontscale	extra
 xwayland-satellite	extra	desktop	
 yazi	extra		
 yt-dlp	extra		
-zellij	extra		
 zenity	extra		
 zoxide	extra		
 zram-generator	extra		

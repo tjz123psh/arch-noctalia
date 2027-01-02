@@ -178,7 +178,7 @@ local function boot(options)
         return h.disk.files[path]
     end
     host.fileExists = function(path)
-        if options.stream and path:match("^/mock/plugin/native/") then return true end
+        if options.stream and path:match("^/mock/plugin/native/") and not path:match("/bin/tide%-sidebar%-ui$") then return true end
         return h.disk.files[path] ~= nil
     end
     host.renameFile = function(from, to)
@@ -590,7 +590,7 @@ test("countdown finish notification offers restart and open actions", function()
     equal(options.actions[2].id, "open")
 end)
 
-test("notification actions restart the timer and toggle the sidebar", function()
+test("notification actions restart the timer and show the sidebar without toggling it off", function()
     local h = initialized()
     h:send({action="timer-start",durationMs=600000})
     h.env.onAction("restart", 600000)
@@ -598,8 +598,27 @@ test("notification actions restart the timer and toggle the sidebar", function()
     equal(timer.status, "running")
     equal(timer.durationMs, 600000)
     h.env.onAction("open")
-    equal(h.toggledPanel, "pang/tide-sidebar:sidebar")
+    equal(h.toggledPanel, nil)
+    equal(h.values.niri_action, nil)
     h.env.onAction("nonsense")
+end)
+
+test("niri-action validates workspace index and dispatches whitelisted actions", function()
+    local h = initialized()
+    for _, bad in ipairs({0, -1, 100, 1.5, "abc"}) do
+        h:send({action="niri-action", kind="focus-workspace", idx=bad})
+        equal(h.values.feedback.ok, false)
+    end
+    equal(h:count("niri-action"), 0)
+    h:send({action="niri-action", kind="bad-action"})
+    equal(h:count("niri-action"), 0)
+    h:send({action="niri-action", kind="focus-workspace", idx=2})
+    local req = h:reply("niri-action", {ok=true})
+    equal(table.concat(req.argv, "|"), "python3|/mock/plugin/helpers/system.py|niri-action|focus-workspace|2")
+    h:reply("snapshot", systemResult())
+    h:send({action="niri-action", kind="fullscreen-window"})
+    local fs = h:reply("niri-action", {ok=true})
+    equal(fs.argv[4], "fullscreen-window")
 end)
 
 test("expired restart persists completion before notifying once", function()

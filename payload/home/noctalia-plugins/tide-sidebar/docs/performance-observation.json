@@ -207,5 +207,80 @@
       "A bare GJS + GTK4 window already costs ~182 MiB RSS, so the sidebar UI adds ~30 MiB RSS / ~50 MiB private.",
       "Switching to the cairo renderer would drop shared pages but cap page transitions at 48-72fps; rejected."
     ]
+  },
+  "rust_vulkan_mesa": {
+    "date": "2027-01-02",
+    "binary": "ui-rs -> native/bin/tide-sidebar-ui (1.2 MiB, release opt-level=z, thin LTO, stripped, no LD_PRELOAD)",
+    "renderer": "GSK_RENDERER=vulkan + VK_DRIVER_FILES=radeon_icd.json + __EGL_VENDOR_LIBRARY_FILENAMES=50_mesa.json (auto-detected on AMD renderD128)",
+    "baseline_gjs_gl_open": {
+      "rss_mib": 240.6,
+      "pss_mib": 121.9,
+      "private_dirty_mib": 75.8,
+      "notes": "Mapped both Mesa/LLVM and NVIDIA EGL (glvnd order 10_nvidia before 50_mesa)."
+    },
+    "rust_vulkan_fresh_hidden": {
+      "rss_mib": 115.1,
+      "pss_mib": 45.6,
+      "private_dirty_mib": 21.5,
+      "heap_mib": 11.7,
+      "nvidia_pss_mib": 0.0
+    },
+    "rust_vulkan_all_pages_loaded_after_4_cycles": {
+      "rss_mib": 128.3,
+      "pss_mib": 56.6,
+      "private_dirty_mib": 29.3,
+      "heap_mib": 18.6,
+      "nvidia_pss_mib": 0.0,
+      "open_tools_cpu_percent": 0.0,
+      "closed_cpu_percent": 0.25
+    },
+    "scale_leak_fix": "Removing scale(0.99) from CSS @keyframes mac-hero-in eliminated a ~3 MiB/show (Rust) / ~4.8 MiB/show (GJS) permanent heap leak across both Vulkan and GL backends in GTK 4.24.",
+    "idle_exit_default_minutes": 0
+  },
+  "rust_cpui": {
+    "date": "2027-01-02",
+    "binary": "ui-cpui -> native/bin/tide-sidebar-ui (4.5 MiB, cpui 0.5.0 + sctk 0.20.0 + zwp_text_input_v3, opt-level=z, fat LTO, panic=abort, stripped)",
+    "dynamic_libs": [
+      "libxkbcommon.so.0",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libc.so.6"
+    ],
+    "optimizations": [
+      "4-thread software rasterizer (Offscreen::with_threads(4))",
+      "Single surface.frame/commit per slide frame and background async Home sampling with 150ms initial delta",
+      "Drop Medium/SemiBold weights so cpui-render avoids mapping ResourceHanRoundedCN-Medium.ttf (~4.6 MiB PSS)",
+      "mallopt(M_ARENA_MAX, 2) to cap glibc per-thread heap arenas"
+    ],
+    "hidden_resident": {
+      "rss_mib": 12.2,
+      "pss_mib": 5.8,
+      "private_dirty_mib": 2.4,
+      "swap_pss_mib": 0.0,
+      "closed_cpu_percent": 0.0
+    },
+    "stress_30_cycles_150_switches_600_frames": {
+      "before_opt": {
+        "rss_kib": 34436,
+        "pss_kib": 18138,
+        "private_dirty_kib": 5376,
+        "resource_han_medium_mapped": true
+      },
+      "after_opt": {
+        "rss_kib": 28572,
+        "pss_kib": 12971,
+        "private_dirty_kib": 4804,
+        "pss_drift_cycle_5_to_30_kib": 20,
+        "resource_han_medium_mapped": false
+      }
+    },
+    "frame_time_ms_avg_total_paint_threads4": {
+      "home": "steady=5.37/5.26  anim=5.47/5.36",
+      "notes": "steady=3.97/3.93  anim=4.08/4.03",
+      "tools": "steady=4.90/4.76  anim=4.94/4.80",
+      "hotspot": "steady=3.81/3.73  anim=3.63/3.56",
+      "windows": "steady=3.86/3.78  anim=3.90/3.83",
+      "budget_144hz_ms": 6.94
+    }
   }
 }

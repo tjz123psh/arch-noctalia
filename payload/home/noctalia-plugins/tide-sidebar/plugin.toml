@@ -71,7 +71,7 @@ key = "idle_exit_minutes"
 type = "int"
 label_key = "settings.idle_exit_minutes.label"
 description_key = "settings.idle_exit_minutes.description"
-default = 15
+default = 0
 min = 0
 max = 120
 

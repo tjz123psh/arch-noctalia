@@ -132,7 +132,7 @@ export function buildTokens(defines = {}) {
     const line = mix(bg, away, dark ? 0.16 : 0.10);
     const lineStrong = mix(bg, away, dark ? 0.26 : 0.18);
     const accent = boost(accentRaw, 1.18, 0);
-    const success = dark ? {r: 0x6f, g: 0xd0, b: 0x9b} : {r: 0x2c, g: 0x7d, b: 0x52};
+    const success = dark ? {r: 0x6f, g: 0xd0, b: 0x9b} : {r: 0x1f, g: 0x63, b: 0x3f};
     const warning = dark ? {r: 0xe3, g: 0xb3, b: 0x41} : {r: 0x9a, g: 0x6a, b: 0x00};
     const highlight = dark ? rgba({r: 255, g: 255, b: 255}, 0.055) : rgba({r: 255, g: 255, b: 255}, 0.65);
     // Glass is only honest when something actually blurs behind the surface.
@@ -170,6 +170,7 @@ export function buildTokens(defines = {}) {
         t_danger: hex(danger),
         t_danger_soft: rgba(danger, 0.16),
         t_success: hex(success),
+        t_success_soft: rgba(success, 0.16),
         t_warning: hex(warning),
         t_highlight: highlight,
         // Glass surfaces. Shell = the floating card, Card = a panel on top of it,

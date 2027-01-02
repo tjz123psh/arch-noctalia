@@ -5,6 +5,8 @@ layout {
     center-focused-column "never"
     always-center-single-column
     empty-workspace-above-first
+    // 与 nwg-hello 登录界面保持一致的深色底，避免壳加载前的 ~0.5s 露默认灰底
+    background-color "#0b0b12"
     fullscreen-backdrop-color "transparent"
 
     default-column-width { proportion 0.5; }

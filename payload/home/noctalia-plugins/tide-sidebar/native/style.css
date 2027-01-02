@@ -110,7 +110,7 @@
   background-color: @t_field;
   border: 1px solid @t_border;
 }
-.tide-window .hub-sub { font-size: 11px; color: @t_fg_faint; }
+.tide-window .hub-sub { font-size: 11px; color: @t_fg_dim; }
 .tide-window .hub-icon-tool { color: @t_mod_tools; }
 .tide-window .hub-icon-link { color: @t_mod_windows; }
 .tide-window .hub-link { background-color: transparent; border: none; box-shadow: none; padding: 0; min-height: 0; }
@@ -137,8 +137,8 @@
 /* Home entrance: hero settles, rows rise in 45ms steps, charts draw themselves.
    Re-triggered by adding `.playing` on every show (see playIntro). */
 @keyframes mac-hero-in {
-  from { opacity: 0; transform: translateY(12px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes mac-row-in {
   from { opacity: 0; transform: translateY(7px); }
@@ -272,9 +272,12 @@
 .tide-window entry text, .tide-window spinbutton text {
   color: @t_fg; background-color: transparent; background-image: none; caret-color: @t_accent;
 }
-.tide-window entry:focus-within, .tide-window entry:focus, .tide-window spinbutton:focus-within,
-.tide-window entry text:focus, .tide-window entry text:focus-within {
+.tide-window entry:focus-within, .tide-window entry:focus, .tide-window spinbutton:focus-within {
   outline: none; border-color: @t_accent_line; box-shadow: 0 0 0 3px @t_accent_ghost;
+}
+.tide-window entry text, .tide-window entry text:focus, .tide-window entry text:focus-within,
+.tide-window entry entry, .tide-window entry entry:focus, .tide-window entry entry:focus-within {
+  border: none; box-shadow: none; outline: none; background-color: transparent; background-image: none;
 }
 .tide-window entry:disabled, .tide-window entry:disabled text, .tide-window spinbutton:disabled {
   color: @t_fg_faint; background-color: @t_surf0; border-color: @t_border;
@@ -393,7 +396,7 @@
 
 /* ---------- tools: calculator ---------- */
 .tide-window .tools-page { padding: 0; }
-.tide-window .calc-display-pane { padding: 10px 14px 4px 16px; min-height: 88px; }
+.tide-window .calc-display-pane { padding: 12px 14px 6px 16px; min-height: 90px; background-color: @t_glass_read; border-radius: 14px 14px 0 0; }
 .tide-window .calc-display-pane > .caption { min-height: 16px; font-size: 12px; }
 .tide-window .calc-expression {
   background-color: transparent; background-image: none;
@@ -505,13 +508,18 @@
   font-feature-settings: "tnum"; letter-spacing: -0.01em;
 }
 .tide-window .stopwatch-status { color: @t_fg_dim; }
-.tide-window .stopwatch-actions .primary { background-color: @t_accent; color: @t_accent_fg; }
+.tide-window .stopwatch-actions .primary,
+.tide-window .stopwatch-actions .primary-button { background-color: @t_accent_soft; border-color: @t_accent_line; color: @t_accent; }
+.tide-window .stopwatch-actions .primary:hover,
+.tide-window .stopwatch-actions .primary-button:hover { background-color: @t_accent_soft; border-color: @t_accent; box-shadow: none; }
+.tide-window .stopwatch-actions .primary label,
+.tide-window .stopwatch-actions .primary-button label { color: @t_accent; }
 .tide-window .stopwatch-actions .soft-button { background-color: transparent; border-color: @t_border; color: @t_fg_dim; }
 .tide-window .stopwatch-actions .soft-button:hover { background-color: @t_field_hover; color: @t_fg; border-color: @t_border_strong; }
 .tide-window .stopwatch-lap-row { min-height: 30px; border-radius: 7px; color: @t_fg_dim; }
 .tide-window .stopwatch-lap-row:hover { background-color: @t_row_hover; }
 .tide-window .stopwatch-lap-row:active { background-color: @t_row_active; }
-.tide-window .stopwatch-lap-row.lap-fastest { background-color: @t_success; color: @t_bg; font-weight: 600; }
+.tide-window .stopwatch-lap-row.lap-fastest { background-color: @t_success_soft; color: @t_success; font-weight: 600; }
 .tide-window .stopwatch-lap-row.lap-slowest { background-color: @t_danger_soft; color: @t_danger; font-weight: 600; }
 .tide-window .stopwatch-error { color: @t_danger; }
 
@@ -524,8 +532,10 @@
 .tide-window .hotspot-card image { color: @t_fg_dim; }
 .tide-window .hotspot-card .status-summary image { color: @t_accent; }
 .tide-window .hotspot-card.hotspot-active .status-summary image { color: @t_success; }
-.tide-window .hotspot-card button { color: @t_fg; }
-/* The card-wide colour rule above outranks `.danger`, so restate it here. */
+.tide-window .hotspot-card button:not(.primary):not(.primary-button):not(.danger) { color: @t_fg; }
+/* Keep card-wide colour rules from overriding primary/danger button ink. */
+.tide-window .hotspot-card button.primary,
+.tide-window .hotspot-card button.primary-button { color: @t_accent_fg; }
 .tide-window .hotspot-card button.danger { color: @t_danger; border-color: @t_danger_soft; }
 .tide-window .hotspot-card button.danger:hover { background-color: @t_danger_soft; }
 .tide-window .form-row { padding: 6px 0; min-height: 40px; }
@@ -590,7 +600,7 @@
 .tide-window .window-row .window-focus:active { background-color: @t_row_active; }
 .tide-window .window-row button { min-height: 30px; }
 .tide-window .window-row button label { font-weight: 500; }
-.tide-window .window-row .icon-button.danger { border-color: transparent; }
+.tide-window .window-row .icon-button.danger { min-width: 32px; min-height: 32px; padding: 4px; border-color: transparent; }
 .tide-window .window-row .icon-button.danger:hover { border-color: @t_danger_soft; background-color: @t_danger_soft; }
 .tide-window .window-row .muted { font-size: 12px; color: @t_fg_dim; }
 .tide-window .window-row image { color: @t_fg_dim; }
@@ -723,5 +733,4 @@
 .tide-window.sidebar-hidden *,
 .tide-window.sidebar-hidden { animation-play-state: paused; }
 
-.tide-window.reduced-motion *,
 .tide-window.reduced-motion * { transition-duration: 0ms; animation-duration: 0ms; animation-delay: 0ms; }

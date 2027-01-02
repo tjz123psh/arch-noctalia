@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Rust (upcoming native frontend)
+target/
+native/bin/
+
+# Runtime / temporary artifacts
+*.pending
+*.corrupt-*
+*.log
+*.tmp
+
+# Backups / OS / editors
+.backups/
+.DS_Store
+*~
+*.swp
+*.swo

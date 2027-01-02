@@ -40,6 +40,10 @@ class FakeRunner:
         self.operation_result = system.Result()
         self.on_operation = None
         self.action_result = system.Result()
+        self.workspace_rows = [{"id": 8, "idx": 2, "name": None, "output": "eDP-1",
+                                "is_active": True, "is_focused": True},
+                               {"id": 11, "idx": 1, "name": None, "output": "eDP-1",
+                                "is_active": False, "is_focused": False}]
         self.window_rows = [{"id": 23, "title": "Sample app", "app_id": "org.test.App",
                              "workspace_id": 3, "is_focused": True}]
 
@@ -54,6 +58,8 @@ class FakeRunner:
             return self.operation_result
         if argv[:4] == ["/usr/bin/niri", "msg", "--json", "windows"]:
             return self.niri_result or system.Result(stdout=json.dumps(self.window_rows))
+        if argv[:4] == ["/usr/bin/niri", "msg", "--json", "workspaces"]:
+            return system.Result(stdout=json.dumps(self.workspace_rows))
         if argv[:3] == ["/usr/bin/niri", "msg", "action"]:
             return self.action_result
         if argv[0] != "/usr/bin/nmcli":
@@ -431,6 +437,20 @@ class BackendSpec(unittest.TestCase):
         self.runner.niri_result = None
         self.runner.action_result = system.Result(code=1, stderr=FAKE_SECRET)
         self.assert_error("window_action_failed", lambda: self.backend.window_action("focus", "23"))
+
+    def test_workspaces_sorted_by_idx_and_niri_action_whitelisted(self):
+        snap = self.backend.snapshot()
+        self.assertEqual([w["idx"] for w in snap["workspaces"]], [1, 2])
+        self.assertEqual(snap["workspaces"][1]["id"], "8")
+        self.assertTrue(snap["workspaces"][1]["isActive"])
+        self.assertTrue(self.backend.niri_action("focus-workspace", "2")["ok"])
+        self.assertEqual(self.runner.calls[-1][0], ["/usr/bin/niri", "msg", "action", "focus-workspace", "2"])
+        self.assertTrue(self.backend.niri_action("fullscreen-window")["ok"])
+        self.assertTrue(self.backend.niri_action("center-column")["ok"])
+        for bad_idx in ("0", "100", "2;echo", True, 0):
+            self.assert_error("invalid_workspace", lambda: self.backend.niri_action("focus-workspace", bad_idx))
+        self.assert_error("invalid_action", lambda: self.backend.niri_action("quit"))
+        self.assert_error("invalid_action", lambda: self.backend.niri_action("fullscreen-window", "extra"))
 
     def test_invalid_cli_never_runs_actions_or_prints_exception_data(self):
         for argv in (["close"], ["focus"], ["hotspot"], ["state"], ["password"], ["toggle"]):

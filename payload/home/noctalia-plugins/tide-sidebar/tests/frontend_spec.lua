@@ -8,7 +8,7 @@ local api={
  nowMs=function()return clock end, pluginDir=function()return "/mock/plugin" end,
  json={encode=function(value)counter=counter+1;local key="json-"..counter;encoded[key]=copy(value);return key end,
        decode=function(raw)return copy(encoded[raw]) end},
- mkdirAll=function()return true end,fileExists=function()return true end,
+ mkdirAll=function()return true end,fileExists=function(path)return not path:match("/bin/tide%-sidebar%-ui$") end,
  writeFile=function(path,raw)storage[path]=raw;return true end,
  renameFile=function(a,b)storage[b]=storage[a];storage[a]=nil;return true end,
  runAsync=function(args,callback)callback({exitCode=0});return true end,
@@ -52,7 +52,34 @@ local g=Frontend.new(api,"/private-idle",function()end,function()end)
 g.idleExitMs=60000
 g:publish("notes",{ready=true})
 check(g:start(),"idle fixture child starts")
-check(not spawned:find("GSK_RENDERER",1,true),"child uses the session renderer; forcing cairo caps page transitions at 48-72fps")
+check(not spawned:find("GSK_RENDERER",1,true),"without AMD/ICD detection child keeps session renderer")
+local amdApi={
+ nowMs=api.nowMs,pluginDir=api.pluginDir,json=api.json,mkdirAll=api.mkdirAll,writeFile=api.writeFile,
+ renameFile=api.renameFile,runAsync=api.runAsync,runStream=api.runStream,
+ readFile=function(path) if path=="/sys/class/drm/renderD128/device/vendor" then return "0x1002\n" end return nil end,
+ fileExists=function(path)
+  if path=="/usr/share/vulkan/icd.d/radeon_icd.json" or path=="/usr/share/glvnd/egl_vendor.d/50_mesa.json" then return true end
+  if path:match("/native/bin/tide%-sidebar%-ui$") then return true end
+  return true
+ end,
+ getenv=function() return nil end,
+}
+local rust=Frontend.new(amdApi,"/private-rust",function()end,function()end)
+rust:publish("notes",{ready=true})
+check(rust:start(),"rust frontend starts when binary exists")
+check(spawned:find("'GSK_RENDERER=vulkan'",1,true),"AMD/Mesa detection enables Vulkan renderer")
+check(spawned:find("'__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json'",1,true),"Mesa EGL isolates NVIDIA glvnd preload")
+check(spawned:find("tide-sidebar-ui",1,true),"existing Rust binary is preferred over GJS")
+local gjsFallbackApi={
+ nowMs=amdApi.nowMs,pluginDir=amdApi.pluginDir,json=amdApi.json,mkdirAll=amdApi.mkdirAll,
+ writeFile=amdApi.writeFile,renameFile=amdApi.renameFile,runAsync=amdApi.runAsync,runStream=amdApi.runStream,
+ readFile=amdApi.readFile,fileExists=amdApi.fileExists,
+ getenv=function(key) if key=="TIDE_SIDEBAR_BACKEND" then return "gjs" end return nil end,
+}
+local fb=Frontend.new(gjsFallbackApi,"/private-gjs-fb",function()end,function()end)
+fb:publish("notes",{ready=true})
+check(fb:start(),"GJS fallback still starts when forced")
+check(spawned:find("'gjs' '-m'",1,true),"TIDE_SIDEBAR_BACKEND=gjs forces GJS backend")
 local firstInstance=g.instance
 g:control("hide")
 clock=clock+59999;g:pulse()

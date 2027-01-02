@@ -26,8 +26,7 @@
   `z`（fzf 跳文件）/ `Z`（zoxide 跳目录）**不用额外装插件**——它们是 yazi 26.x 内置的，`plugins/` 里看不到。按下后状态栏出现的 `1 left` 是任务计数（首次要在当前目录跑一遍 `fd`，家目录文件多时几秒），扫完才弹出选择器；`Esc` 取消即可，不是卡死。
   fish 里加了 `y` 包装：在 yazi 里逛完按 `q` 退出，终端自动 `cd` 到那个目录（`Q` 退出则不换目录）。
    压缩包：`Shift+O` 菜单三条 —— 解压到当前目录 / 同名文件夹 / 指定位置（弹出 fuzzel 选择器，预填当前目录；`yazi.toml` 的 `[open] prepend_rules` 让认不出类型的 `.zip` 也能解压）。
-- mpv 增强：`aur.tsv` 装了 `mpv-uosc`（现代 UI）、`mpv-thumbfast-git`（进度条悬停缩略图）、`anime4k-git`（画质 shader）。`mpv.conf` 里 `script=` 显式加载 uosc（本体在 `/usr/share/mpv/scripts`，而 mpv 只自动扫 `~/.config/mpv/scripts` 与 `/etc/mpv/scripts`），并设 `osd-fonts-dir`/`sub-fonts-dir` 指向 `/usr/share/mpv/fonts`——**缺这两行 uosc 的图标字体会找不到、控件条会挤成一团**（实测踩过）。uosc 主题在 `script-opts/uosc.conf`（Noctalia 配色 + 圆角 + 半透明 + 顶栏常显 + 菜单打字搜索），列 `seed.tsv`：装完你在机器上改的不会被重跑覆盖。
-  界面：右键 = uosc 菜单，`?` = 键位速查；`Ctrl+o` 打开文件/URL、`Ctrl+l` 加载字幕、`Ctrl+j/a/v` 字幕/音轨/视频轨、`Ctrl+p` 播放列表、`Ctrl+i` 章节、`Ctrl+q` 清晰度、`Ctrl+d` 输出设备、`Ctrl+t` 隐藏界面。Anime4K：`Ctrl+1/2/3` = 模式 A/B/C（1080p/720p/480p 动画），`Ctrl+0` 关闭——**默认关**，开了明显吃 GPU。
+- mpv：仅保留原版 `mpv`（默认 OSC）与精简后的 `mpv.conf` / `input.conf`（`high-quality`、`interpolation`、`deband` 与 `[b23]` profile）；已移除 `mpv-uosc`、`mpv-thumbfast-git`、`anime4k-git`、`mpv-mpris`。
   B 站弹幕：`scripts/bdanmaku.lua`（第三方 MIT，许可证一并纳管 `bdanmaku.LICENSE.txt`）+ `~/bin/biliass` 包装脚本（弹幕 XML → ASS）；真正的 biliass 在 `~/.local/share/mpv-danmaku/venv`（首用自动创建，机器本地不入仓）。播放 B 站链接时弹幕自动出现，`v` 即弹幕开关。
   在线字幕：`scripts/assrt.lua` 从 assrt.net 搜字幕（按 `a` 触发）——上游没有许可证文件，为免版权问题**不入公开仓库**（见 `excluded.tsv`）；需要在 `script-opts/assrt.conf` 填自己的 API token（assrt.net 注册后免费获取）。
 - 显卡模式（supergfxd）：`/etc/supergfxd.conf` 设 `hotplug_type: "Asus"`（上游 / Arch Wiki 建议值）。ASUS 的 `dgpu_disable` 机制下，若该值为 `None`，supergfxd 开机会把「集显」判成状态错乱、强行把 dgpu_disable 写回 0 并回到 Hybrid —— 表现就是「切集显 → 重启 → 又变混合」。该文件列 `files.tsv` + `runtime-regenerated.tsv`（`mode` 字段由 supergfxd 自写，只核存在性）。`hotplug_type` 被 supergfxd 改掉时会重新部署这个文件，但**部署后会把你自己选的 `mode`（iGPU/Hybrid）回填**——否则重跑 07 等于把你切的集显又打回混合。
@@ -58,7 +57,6 @@
 - **没有 CI**：仓库没有 `.github/`，全部验证靠手动跑 —— `tests/run-all.sh`（23 个回归 + 插件套件，多数在 mktemp 沙箱里跑；机器对账在没有 niri 的机器上自动跳过）、`tools/selfcheck.sh`（语法/映射/清单约束/密钥）、`tests/test-machine-reconcile.sh`（本机对账，`AN_RECONCILE_STRICT=1` 可当门禁）。
 - **只在一台物理机 + 一台 VMware 虚拟机上验收**：物理结论来自原机（ASUS TUF A15 + btrfs）；`--machine vm` 分支于 2026-10-26 在 VMware 里完整跑通 12 步、第 12 步自检全绿。仍未在第二台**物理机**上重装过。
 - **VM 上验证不到的东西**：蓝牙、Wi-Fi 热点（虚拟机没有对应硬件）、supergfxd 切卡、内屏 144Hz 固定、NVIDIA 驱动——这些只在物理机上才有意义。
-- **Zellij 窗格为什么是黑底**：日常用的是 `zellij terminal`（0.46 的自带终端窗口），它的背景由 Zellij 自己绘制，`terminal.opacity` 默认 **1.0（完全不透明）**；再叠加 0.46 自带 `default` 主题的近黑背景 `#0b0b0b`，窗格就是一块死黑。现在两处一起改：`terminal { opacity 0.78 }` 让窗口半透明（背后交给 Niri 的全局窗口规则做毛玻璃），自定义 `noctalia` 主题把窗格背景设成与终端一致的 `#1a1111`。这个自带终端的外观参数全都独立于 Alacritty，默认值是 Zellij 内置字体、零内边距、方块光标，需在 `terminal` 段逐项对齐：`font "Maple Mono NF CN"`、`font_size 11.5`、`padding 16`、`cursor_style "bar"`。**换壁纸后若 Noctalia 生成了新配色，这份 Zellij 主题不会自动跟随**，需要手工同步 `terminal_colors` 与 `background`。
 - **yazi 状态栏字段不可配**：26.9.1 的状态栏内容（大小/权限/滚动位置）由版本写死，主题只能改颜色；视频里那套“权限 + 硬链接 + 属主:属组 + 修改时间”得换旧版本才有。
 - **`/boot` 不做快照**：ESP 是 vfat，snapper 无法快照，所以 root/home 的快照不含内核与引导文件。
 - **`assrt.lua` 不入公开仓库**：上游没有许可证文件且要自填 API token（记账见 `excluded.tsv`）；`bdanmaku` 有 MIT 许可证，已连同 `LICENSE` 一起纳管。

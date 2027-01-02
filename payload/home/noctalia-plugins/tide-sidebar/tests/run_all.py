@@ -40,7 +40,7 @@ def check_motion_enums():
 
 
 def check_channel_parity():
-    """Every published snapshot channel must be one the native front end reads."""
+    """Every published snapshot channel must be one the native front ends read."""
     lua = (PLUGIN / "lib/frontend.luau").read_text(encoding="utf-8")
     declared = set(re.findall(r"([a-z_]+)=true", re.search(r"local names=\{([^}]*)\}", lua).group(1)))
     js = (PLUGIN / "native/main.js").read_text(encoding="utf-8")
@@ -52,7 +52,19 @@ def check_channel_parity():
     extra = sorted(bridged - declared)
     if extra:
         raise SystemExit("native/main.js listens to unpublished channels: " + ", ".join(extra))
-    print("PASS: " + str(len(declared)) + " snapshot channels wired to the native front end")
+    for rs_rel in ("ui-rs/src/bridge.rs", "ui-cpui/src/bridge.rs"):
+        rs_bridge = PLUGIN / rs_rel
+        if rs_bridge.exists():
+            rs = rs_bridge.read_text(encoding="utf-8")
+            rs_raw = re.search(r"pub const CHANNELS: &\[&str\] = &\[([^\]]*)\];", rs).group(1)
+            rs_bridged = {item.strip().strip('"') for item in rs_raw.split(",") if item.strip()}
+            rs_missing = sorted(declared - rs_bridged - WRITE_ONLY_CHANNELS)
+            rs_extra = sorted(rs_bridged - declared)
+            if rs_missing:
+                raise SystemExit(rs_rel + " never reads published channels: " + ", ".join(rs_missing))
+            if rs_extra:
+                raise SystemExit(rs_rel + " listens to unpublished channels: " + ", ".join(rs_extra))
+    print("PASS: " + str(len(declared)) + " snapshot channels wired to native front ends")
 
 
 def check_native_lifecycle():
@@ -158,6 +170,8 @@ def check_visual_contracts():
     main = (PLUGIN / "native/main.js").read_text(encoding="utf-8")
     if "min = 440" not in plugin or "450,440,640" not in service or "Math.max(440" not in main:
         raise SystemExit("panel width floor is not the measured 440px in plugin.toml/service.luau/main.js")
+    if "scale(0.99)" in style:
+        raise SystemExit("style.css uses scale(0.99) in keyframes, which leaks ~3 MiB/show in GTK 4.24 GPU renderers")
     print("PASS: row stagger, editor focus ring, danger delete, 32px grip and 440px panel floor")
 
 
@@ -229,6 +243,16 @@ for name in ("native_notes_spec.js", "native_tools_spec.js", "native_system_spec
     run([*native_env, "gjs", "-m", str(PLUGIN / "tests" / name)])
 # Palette-only math: no GTK/window, validates dark/light/fallback text contrast.
 run(["gjs", "-m", str(PLUGIN / "tests" / "native_palette_spec.js")])
+if (PLUGIN / "ui-rs/Cargo.toml").exists():
+    run(["cargo", "test", "--manifest-path", str(PLUGIN / "ui-rs/Cargo.toml"), "--offline"])
+if (PLUGIN / "ui-cpui/Cargo.toml").exists():
+    run(["cargo", "test", "--manifest-path", str(PLUGIN / "ui-cpui/Cargo.toml"), "--offline"])
+if (PLUGIN / "native/bin/tide-sidebar-ui").exists():
+    run(["env", "GDK_BACKEND=wayland", "G_DEBUG=fatal-warnings",
+         "GSK_RENDERER=vulkan",
+         "VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.json",
+         "__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+         str(PLUGIN / "native/bin/tide-sidebar-ui"), "--check"])
 
 sources = ["panel.luau", "service.luau", "widget.luau", "shortcut.luau",
            "lib/notes.luau", "lib/calculator.luau", "lib/countdown.luau",

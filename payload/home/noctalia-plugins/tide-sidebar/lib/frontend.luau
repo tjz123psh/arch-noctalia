@@ -79,15 +79,60 @@ function M.new(api,base,onCommand,onError)
       self:flush()
     end
   end
+  local function gpuEnvArgs()
+    local override=type(api.getenv)=="function" and api.getenv("TIDE_SIDEBAR_RENDERER") or nil
+    if override and override~="" and override~="auto" then
+      if override=="vulkan" then
+        local radeonIcd="/usr/share/vulkan/icd.d/radeon_icd.json"
+        local mesaEgl="/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+        local args={"GSK_RENDERER=vulkan"}
+        if type(api.fileExists)=="function" and api.fileExists(radeonIcd) then
+          table.insert(args,"VK_DRIVER_FILES="..radeonIcd)
+        end
+        if type(api.fileExists)=="function" and api.fileExists(mesaEgl) then
+          table.insert(args,"__EGL_VENDOR_LIBRARY_FILENAMES="..mesaEgl)
+        end
+        return args
+      end
+      return {"GSK_RENDERER="..override}
+    end
+    local radeonIcd="/usr/share/vulkan/icd.d/radeon_icd.json"
+    local mesaEgl="/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+    if type(api.readFile)~="function" or type(api.fileExists)~="function" then return {} end
+    local vendor=api.readFile("/sys/class/drm/renderD128/device/vendor")
+    if type(vendor)=="string" and vendor:find("0x1002",1,true)
+      and api.fileExists(radeonIcd) and api.fileExists(mesaEgl) then
+      return {
+        "GSK_RENDERER=vulkan",
+        "VK_DRIVER_FILES="..radeonIcd,
+        "__EGL_VENDOR_LIBRARY_FILENAMES="..mesaEgl,
+      }
+    end
+    return {}
+  end
+  local function useRustBackend()
+    local forced=type(api.getenv)=="function" and api.getenv("TIDE_SIDEBAR_BACKEND") or nil
+    if forced=="gjs" then return false end
+    local bin=api.pluginDir().."/native/bin/tide-sidebar-ui"
+    if forced=="rust" then return type(api.fileExists)=="function" and api.fileExists(bin) end
+    return type(api.fileExists)=="function" and api.fileExists(bin)
+  end
   function self:start()
     if self.started or self.dead or not self.capable then return false end
     if self.restartPending then
       self.restartPending=false
       self.instance=tostring(math.floor(api.nowMs())).."-"..tostring(math.random(100000,999999))
     end
-    local assets={"main.js","ui.js","palette.js","style.css","views/notes.js","views/tools.js","views/system.js"}
-    for _,name in ipairs(assets) do
-      if type(api.fileExists)=="function" and not api.fileExists(api.pluginDir().."/native/"..name) then self.failed=true;errorMessage("插件文件不完整：native/"..name);return false end
+    local rust=useRustBackend()
+    if rust then
+      if type(api.fileExists)=="function" and not api.fileExists(api.pluginDir().."/native/style.css") then
+        self.failed=true;errorMessage("插件文件不完整：native/style.css");return false
+      end
+    else
+      local assets={"main.js","ui.js","palette.js","transport.mjs","style.css","views/home.js","views/notes.js","views/tools.js","views/system.js"}
+      for _,name in ipairs(assets) do
+        if type(api.fileExists)=="function" and not api.fileExists(api.pluginDir().."/native/"..name) then self.failed=true;errorMessage("插件文件不完整：native/"..name);return false end
+      end
     end
     if not api.mkdirAll(self.dir) then errorMessage("无法创建界面私有通信目录");return false end
     self.started=true;self.startedAt=api.nowMs();self.failed=false
@@ -99,16 +144,26 @@ function M.new(api,base,onCommand,onError)
       self:control(nil,self.page,self.reducedMotion)
       for name,value in pairs(self.latest) do self.pending[name]=value end
       self:flush()
-      -- Session default renderer (GL): the page transition is a 220ms
-      -- Gtk.Stack slide; forcing cairo drops it to 48-72fps, so the smooth
-      -- baseline path wins over the ~100 MiB memory saving here.
+      -- Prefer AMD/Mesa Vulkan when detected to drop the ~9.4 MiB NVIDIA EGL
+      -- glvnd preload and cut GL heap overhead while keeping hardware acceleration.
+      -- Falls back to the session renderer on other machines or when overridden.
       -- API32 runStream accepts a shell string, unlike runAsync's argv overload.
       -- Every argument is a quoted, owned path/constant; no note/password text enters it.
-      local arguments={"env","LD_PRELOAD=/usr/lib/libgtk4-layer-shell.so","GDK_BACKEND=wayland","GTK_IM_MODULE=wayland","gjs","-m",api.pluginDir().."/native/main.js","--bridge-dir",self.dir,"--instance",self.instance}
+      local arguments={"env","GDK_BACKEND=wayland","GTK_IM_MODULE=wayland"}
+      if not rust then table.insert(arguments,"LD_PRELOAD=/usr/lib/libgtk4-layer-shell.so") end
+      for _,item in ipairs(gpuEnvArgs()) do table.insert(arguments,item) end
+      if rust then
+        table.insert(arguments,api.pluginDir().."/native/bin/tide-sidebar-ui")
+      else
+        table.insert(arguments,"gjs"); table.insert(arguments,"-m")
+        table.insert(arguments,api.pluginDir().."/native/main.js")
+      end
+      table.insert(arguments,"--bridge-dir"); table.insert(arguments,self.dir)
+      table.insert(arguments,"--instance"); table.insert(arguments,self.instance)
       local quoted={"exec"}
       for _,argument in ipairs(arguments) do table.insert(quoted,"'"..tostring(argument):gsub("'","'\\''").."'") end
       local callOK,launched=pcall(api.runStream,table.concat(quoted," "),function(line) self:receive(line) end)
-      if not callOK or not launched then self.started=false;self.failed=true;errorMessage("原生侧栏无法启动，请检查 GJS / GTK4");end
+      if not callOK or not launched then self.started=false;self.failed=true;errorMessage(rust and "原生侧栏无法启动，请检查 Rust 前端与 GTK4" or "原生侧栏无法启动，请检查 GJS / GTK4");end
     end,5000)
     if not accepted then self.started=false;errorMessage("无法初始化界面通信目录") end
     return accepted
